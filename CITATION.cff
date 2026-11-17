@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: If you use this dataset or code, please cite the article below.
+title: >-
+  Does deep learning pay off for human liver microsomal stability prediction?
+  A benchmark of eight model families under equal tuning budgets
+authors:
+  - family-names: Wang
+    given-names: Pei-Hua
+    affiliation: National Taiwan University
+  - family-names: Jhong
+    given-names: Yue-Chen
+    affiliation: National Taiwan University
+  - family-names: Hong
+    given-names: Jia-Cheng
+    affiliation: National Taiwan University
+  - family-names: Su
+    given-names: Bo-Han
+    affiliation: Yoda Therapeutics Inc.
+  - family-names: Tseng
+    given-names: Yufeng Jane
+    affiliation: National Taiwan University
+    email: yjtseng@csie.ntu.edu.tw
+keywords:
+  - metabolic stability
+  - human liver microsomes
+  - ADME
+  - QSAR
+  - deep learning
+  - benchmark
+  - applicability domain
+  - external validation
+license: MIT
+repository-code: "https://github.com/CMDM-Lab/HLM_DL_vs_ML"

@@ -1,0 +1,14 @@
+# Regenerable featurisation - rebuilt by src/05_featurize.py
+*.pkl
+features_*.npz
+graphs_*.pkl
+
+# Downloaded model weights - fetched from HuggingFace by prepare_chemberta.py
+chemberta/
+
+# Local caches and scratch
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+logs/

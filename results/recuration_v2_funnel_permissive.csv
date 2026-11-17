@@ -1,0 +1,26 @@
+window,metal_policy,step,origin_letter,scope,criterion,removed,remaining,threshold_inferred
+permissive,parent,R1,pre,record,describes a human microsomal preparation,81708,13301,False
+permissive,parent,R2,a,record,correct species,14,13287,False
+permissive,parent,R3,b,record,liver microsomal matrix,75,13212,False
+permissive,parent,R4,c,record,t1/2 determined and positive,13,13199,False
+permissive,parent,R5,d,record,t1/2 magnitude consistent with the hour unit,41,13158,True
+permissive,parent,R6,-,record,relation is '=' (no censored > or <),3378,9780,False
+permissive,parent,R7,e,record,not Phase II conjugation chemistry,130,9650,False
+permissive,parent,R8,f,record,"whole microsomes, not supersomes or recombinant",3,9647,False
+permissive,parent,R9,g,record,NADPH present,49,9598,False
+permissive,parent,R10,h,record,no inhibitor present,91,9507,False
+permissive,parent,R11,j,record,concentration not reported in mg/mL,78,9429,False
+permissive,parent,R12,k,record,not a single-CYP-isoform assay,18,9411,False
+permissive,parent,R12b,k,record,no ChEMBL data-validity warning,0,9411,False
+permissive,parent,R12c,k,record,SMILES present,2,9409,False
+permissive,parent,R12d,-,structure,SMILES parses,0,9409,False
+permissive,parent,R13,t,structure,no metal inside the parent structure,0,9409,False
+permissive,parent,R14,s,structure,parent neutral after counter-ion stripping,14,9395,False
+permissive,parent,R15,l,structure,t1/2 within 0.001-5.0 h,433,8962,True
+permissive,parent,R15b,m,structure,molecular weight within 150.0-800.0,181,8781,True
+permissive,parent,R16,n,structure,no ring of 12 or more atoms,228,8553,False
+permissive,parent,R17a,i,compound,duplicate parent with identical value (first kept),240,8313,False
+permissive,parent,R17b,p,compound,replicate spread within 15 minutes,442,7871,False
+permissive,parent,R17c,"q,r",compound,replicates averaged to one row per parent,122,7749,False
+permissive,parent,R18,o,compound,substrate concentration 0.1-3.0 uM (permissive),631,7118,False
+permissive,parent,R19,+,compound,"assay not degenerate (>=10 cmpds, <=3 values)",159,6959,False

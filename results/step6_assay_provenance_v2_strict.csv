@@ -1,0 +1,463 @@
+assay_chembl_id,document_chembl_id,assay_description,mentions_NADPH,mentions_albumin,mentions_pooled,mentions_LCMS,mentions_HPLC,mentions_CYP,substrate_uM,incubation_min,protein_mg_per_mL,year
+CHEMBL1111346,CHEMBL1154345,Metabolic stability in human liver microsomes assessed as half life at 1 uM,False,False,False,False,False,False,1.0,,,2009.0
+CHEMBL2160630,CHEMBL2157866,Half life in human liver microsomes at 1 uM after 30 mins by LC-MSD method,False,False,False,True,False,False,1.0,30.0,,2012.0
+CHEMBL2400836,CHEMBL2396628,Half life in human liver microsomes at 1 uM by LC/MS analysis,False,False,False,True,False,False,1.0,,,2013.0
+CHEMBL1103795,CHEMBL1157913,Half life in human liver microsome at 1 uM by LC-MS/MS analysis in presence of NADPH,True,False,False,True,False,False,1.0,,,2010.0
+CHEMBL1110099,CHEMBL1157827,Half life in human liver microsomes at 1 uM after 20 mins,False,False,False,False,False,False,1.0,20.0,,2010.0
+CHEMBL4605645,CHEMBL4602709,Metabolic stability in human liver microsomes assessed as half life at 3 uM measured up to 30 mins in presence of NADPH by LS-MS/MS analysis,True,False,False,False,False,False,3.0,,,2020.0
+CHEMBL4829581,CHEMBL4828724,Metabolic stability in human liver microsomes assessed as half life at 1 uM in the presence of NADPH measured for 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,60.0,,2021.0
+CHEMBL3117196,CHEMBL3112564,Half life in human liver microsomes at 1 uM by reversed phase LC/MS analysis,False,False,False,True,False,False,1.0,,,2014.0
+CHEMBL4125289,CHEMBL4118269,Half life in human liver microsomes at 1 uM preincubated for 5 mins followed by NADPH addition measured up to 45 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,5.0,,2018.0
+CHEMBL4481279,CHEMBL4480402,Degradation half life in human liver microsomes at 0.5 uM in presence of NADPH generating system by LC-MS/MS analysis,True,False,False,True,False,False,0.5,,,2019.0
+CHEMBL6140529,CHEMBL6134902,Metabolic stability in human liver microsomes assessed as half life at 3 uM measured up to 45 mins by LC-MS analysis,False,False,False,True,False,False,3.0,,,2025.0
+CHEMBL5636700,CHEMBL5634124,Metabolic stability in human liver microsomes assessed as half life at 0.5 uM incubated for 45 mins by LC/MS analysis,False,False,False,True,False,False,0.5,45.0,,2023.0
+CHEMBL1285759,CHEMBL1275393,Half life in human liver microsomes at 3 uM by LC-MS/MS analysis,False,False,False,True,False,False,3.0,,,2010.0
+CHEMBL1285760,CHEMBL1275393,Half life in human liver microsomes at 0.5 uM by LC-MS/MS analysis,False,False,False,True,False,False,0.5,,,2010.0
+CHEMBL4043569,CHEMBL4043075,Half life in human liver microsomes at 3 uM up to 45 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,3.0,,,2017.0
+CHEMBL1016139,CHEMBL1153392,Metabolic stability in human liver microsomes assessed as degradation half life at 1 uM,False,False,False,False,False,False,1.0,,,2009.0
+CHEMBL4194129,CHEMBL4190347,Metabolic stability in human liver microsomes assessed as half life at 2 uM by ESI-LC-MS method,False,False,False,True,False,False,2.0,,,2017.0
+CHEMBL4331640,CHEMBL4330084,Half life in human liver microsomes at 1 uM by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2019.0
+CHEMBL3117495,CHEMBL3112552,Half life in human liver microsomes at 0.5 uM in presence of NADPH,True,False,False,False,False,False,0.5,,,2014.0
+CHEMBL1942641,CHEMBL1938233,Half life in human liver microsomes at 2 uM after 2 mins by LC/MS/MS analysis,False,False,False,True,False,False,2.0,2.0,,2011.0
+CHEMBL3122435,CHEMBL3120106,Half life in human liver microsomes at 1 uM by LC/MS/MS analysis,False,False,False,True,False,False,1.0,,,2014.0
+CHEMBL5045804,CHEMBL5042546,Stability in human liver microsomes assessed as half life at 1 uM in presence of NADPH by mass spectrometry,True,False,False,True,False,False,1.0,,,2022.0
+CHEMBL4036459,CHEMBL4033731,Half life in human hepatic microsomes at 0.1 uM by HPLC-MS/MS method,False,False,False,True,True,False,0.1,,,2017.0
+CHEMBL4432659,CHEMBL4431361,Half life in human liver microsomes at 3 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,3.0,,,2016.0
+CHEMBL1685472,CHEMBL1681704,Half life in human liver microsomes at 1 uM,False,False,False,False,False,False,1.0,,,2011.0
+CHEMBL2016096,CHEMBL2010661,Half life in human liver microsomes at 1 uM,False,False,False,False,False,False,1.0,,,2012.0
+CHEMBL1646058,CHEMBL1641460,Half life in human liver microsomes at 1 uM by LC/MS/MS analysis,False,False,False,True,False,False,1.0,,,2011.0
+CHEMBL1659144,CHEMBL1649335,Half life in human liver microsomes at 1 uM by HPLC-MS/MS analysis,False,False,False,True,True,False,1.0,,,2010.0
+CHEMBL5503791,CHEMBL5500393,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 120 mins in presence of NADPH by LC-MS analysis,True,False,False,True,False,False,1.0,,,2024.0
+CHEMBL6139737,CHEMBL6134887,Metabolic stability in human liver microsomes assessed as half-life at 1 uM measured up to 30 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2025.0
+CHEMBL1686106,CHEMBL1681706,Half life in human liver microsomes at 1 uM,False,False,False,False,False,False,1.0,,,2011.0
+CHEMBL3860217,CHEMBL3860026,Half life in human liver microsomes at 3 uM by LC-MS/MS method,False,False,False,True,False,False,3.0,,,2016.0
+CHEMBL5576668,CHEMBL5576054,Metabolic stability in human liver microsomes assessed as half life at 1 uM incubated upto 60 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2024.0
+CHEMBL1120494,CHEMBL1155536,Half life in human liver microsome at 1 uM,False,False,False,False,False,False,1.0,,,2010.0
+CHEMBL3993169,CHEMBL3992510,Half life in human liver microsomes at 1.5 uM in presence of NADPH by liquid chromatography/tandem mass spectrometric analysis,True,False,False,True,False,False,1.5,,,2017.0
+CHEMBL1785619,CHEMBL1782019,Half life in human liver microsome at 1 uM by LC/MS/MS analysis,False,False,False,True,False,False,1.0,,,2009.0
+CHEMBL827020,CHEMBL1142769,Half life period after 1 hour in human liver microsomes at 37 degree C an incubation concentration of 1 uM,False,False,False,False,False,False,,,,2005.0
+CHEMBL4233085,CHEMBL4229412,Elimination half life in human liver microsomes at 1 uM incubated for 5 mins followed by NADPH addition by liquid chromatography tandem mass spectrometric method,True,False,False,True,False,False,1.0,5.0,,2018.0
+CHEMBL1816475,CHEMBL1811752,Half life in human liver microsomes at 3 uM by LC-MS/MS analysis,False,False,False,True,False,False,3.0,,,2011.0
+CHEMBL1832426,CHEMBL1828578,Metabolic stability of the compound in human liver microsomes assessed as half life at 1 uM by LC-MS analysis,False,False,False,True,False,False,1.0,,,2011.0
+CHEMBL1838315,CHEMBL1833934,Half life in human liver microsomes at 1 uM by LC-MS/MS analysis in presence of NADPH,True,False,False,True,False,False,1.0,,,2011.0
+CHEMBL1862761,CHEMBL1857833,DNDI: half life in human liver microsomes at a concentration of 1uM ,False,False,False,False,False,False,,,,
+CHEMBL1067067,CHEMBL1156857,Half life in human liver microsomes at 2 uM,False,False,False,False,False,False,2.0,,,2010.0
+CHEMBL4189164,CHEMBL4184311,Half life in human liver microsomes at 1 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2018.0
+CHEMBL2090435,CHEMBL2086384,Half life in human liver microsomes at 1 uM after 1 hr in presence of NADPH,True,False,False,False,False,False,1.0,60.0,,2012.0
+CHEMBL5336921,CHEMBL5335796,Metabolic stability in human intestine microsomes assessed as half life at 2.5 uM measured upto 120 mins in presence of NADPH by LC-MS analysis,True,False,False,True,False,False,2.5,,,2024.0
+CHEMBL2014246,CHEMBL2010641,Half life in human liver microsomes at 2 uM,False,False,False,False,False,False,2.0,,,2012.0
+CHEMBL6127358,CHEMBL6127017,Metabolic stability in human liver microsomes assessed as half life at 1 uM incubated upto 60 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2024.0
+CHEMBL4627576,CHEMBL4627251,Half life in human liver microsomes at 1 uM measured up to 120 mins in presence of NADPH by LC/MS analysis,True,False,False,True,False,False,1.0,,,2020.0
+CHEMBL4621896,CHEMBL4619794,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 60 mins by HPLC-MS/MS analysis,False,False,False,True,True,False,1.0,,,2020.0
+CHEMBL2050703,CHEMBL2046362,Half life in human liver microsomes at 1 uM measured 5 to 60 mins post dose by LC-MS/MS nethod,False,False,False,True,False,False,1.0,,,2012.0
+CHEMBL2033118,CHEMBL2029239,Half life in human liver microsomes at 1 uM,False,False,False,False,False,False,1.0,,,2012.0
+CHEMBL2033129,CHEMBL2029230,Half life in human liver microsomes at 1 uM,False,False,False,False,False,False,1.0,,,2012.0
+CHEMBL2045649,CHEMBL2040800,Half life in human liver microsomes at 1 uM,False,False,False,False,False,False,1.0,,,2012.0
+CHEMBL2061413,CHEMBL2057155,Half life in human liver microsomes at 1 uM,False,False,False,False,False,False,1.0,,,2012.0
+CHEMBL2065558,CHEMBL2062501,Half life in human liver microsomes at 0.5 uM,False,False,False,False,False,False,0.5,,,2012.0
+CHEMBL4184606,CHEMBL4184085,Half life in human liver microsomes at 1 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2018.0
+CHEMBL4678994,CHEMBL4673354,Half life in human liver microsomes at 1 uM measured up to 60 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2021.0
+CHEMBL2411124,CHEMBL2407056,Half life in human liver microsomes at 1 uM by LC-MS analysis,False,False,False,True,False,False,1.0,,,2013.0
+CHEMBL5253357,CHEMBL5252523,Microsomal stability in human liver microsomes assessed as half life at 0.5 uM preincubated followed by NADPH addition and measured upto 30 mins by LC-MS/MS analysis,True,False,False,True,False,False,0.5,,,2016.0
+CHEMBL4409668,CHEMBL4406867,Half life in human liver microsomes at 1 uM in presence of NADPH generating system measured for 10 to 90 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2019.0
+CHEMBL3820762,CHEMBL3817843,Half life in human liver microsomes assessed as CYP-mediated compound degradation at 1 uM by LC-MS analysis,False,False,False,True,False,True,1.0,,,2016.0
+CHEMBL869287,CHEMBL1149515,Stability in human liver microsome at 1uM,False,False,False,False,False,False,1.0,,,2006.0
+CHEMBL2169137,CHEMBL2163272,Half life in human liver microsomes at 1 uM,False,False,False,False,False,False,1.0,,,2012.0
+CHEMBL2175653,CHEMBL2169830,Half life in human liver microsomes at 1 uM,False,False,False,False,False,False,1.0,,,2012.0
+CHEMBL5712037,CHEMBL5705908,Microsomal stability in human liver microsome assessed as half life at 3 uM incubated for 60 mins by LC-MS analysis,False,False,False,True,False,False,3.0,60.0,,2019.0
+CHEMBL2186639,CHEMBL2176970,Half life in human liver microsomes at 1 uM by LC/MS/MS,False,False,False,True,False,False,1.0,,,2012.0
+CHEMBL2188735,CHEMBL2176874,Half life in human liver microsomes at 1 uM by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2012.0
+CHEMBL2184653,CHEMBL2176971,Half life in human liver microsomes at 1 uM,False,False,False,False,False,False,1.0,,,2012.0
+CHEMBL3061922,CHEMBL3046242,Half life in Homo sapiens (human) liver microsomes at 1 uM by LC/MS/MS analysis,False,False,False,True,False,False,1.0,,,2012.0
+CHEMBL916111,CHEMBL1139865,Metabolic stability in human liver microsomes at 1 uM,False,False,False,False,False,False,1.0,,,2007.0
+CHEMBL889147,CHEMBL1145365,Half life in human liver microsome at 1 uM,False,False,False,False,False,False,1.0,,,2007.0
+CHEMBL2320541,CHEMBL2311318,Half life in human liver microsomes at 1 uM in presence of NADPH,True,False,False,False,False,False,1.0,,,2013.0
+CHEMBL2328073,CHEMBL2321720,Half life in human liver microsomes at 3 uM by LCMS/MS analysis,False,False,False,True,False,False,3.0,,,2013.0
+CHEMBL4195613,CHEMBL4190400,Half life in human liver microsomes at 1 uM after 60 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,60.0,,2018.0
+CHEMBL5332689,CHEMBL5331073,Metabolic stability in human liver microsomes assessed as half life at 1 uM preincubated for 5 mins followed by NADPH addition and measured for 60 mins by LC/MS analysis,True,False,False,True,False,False,1.0,5.0,,2023.0
+CHEMBL4123152,CHEMBL4118192,Apparent half life in human liver microsomes at 3 uM,False,False,False,False,False,False,3.0,,,2018.0
+CHEMBL2379908,CHEMBL2375293,Half life in human liver microsomes at 1 uM by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2013.0
+CHEMBL4314368,CHEMBL4311986,Half life in human liver microsomes at 1 uM measured for 5 to 30 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2019.0
+CHEMBL5139994,CHEMBL5137030,Half life in human liver microsomes at 2 uM in presence of NADPH by LC/MS/MS analysis,True,False,False,True,False,False,2.0,,,2022.0
+CHEMBL2389139,CHEMBL2384944,Half life in human liver microsomes at 1 uM in presence of NADPH,True,False,False,False,False,False,1.0,,,2013.0
+CHEMBL2405384,CHEMBL2401666,Half life in human liver microsomes at 2 uM,False,False,False,False,False,False,2.0,,,2013.0
+CHEMBL940857,CHEMBL1139794,Metabolic stability in human liver microsomes assessed as half life at 1 uM,False,False,False,False,False,False,1.0,,,2007.0
+CHEMBL3364623,CHEMBL3351767,Half life in human liver microsomes at 1 uM in presence of NADPH by LC-MS method,True,False,False,True,False,False,1.0,,,2015.0
+CHEMBL2421988,CHEMBL2417522,Half life in human liver microsomes at 1 uM by LC-MS analysis,False,False,False,True,False,False,1.0,,,2013.0
+CHEMBL2427289,CHEMBL2424574,Half life in human liver microsomes at 1 uM,False,False,False,False,False,False,1.0,,,2013.0
+CHEMBL3381708,CHEMBL3351831,Half life in human liver microsomes at 1 uM after 30 mins in presence of NADPH,True,False,False,False,False,False,1.0,30.0,,2014.0
+CHEMBL2432693,CHEMBL2429844,Half life in human liver microsomes at 1 uM by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2013.0
+CHEMBL2433993,CHEMBL2429861,Half life in human liver microsomes at 1 uM after 1 to 60 mins by UHPLC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2013.0
+CHEMBL936618,CHEMBL1142226,Metabolic stability in human liver microsomes assessed as half life at 1 uM,False,False,False,False,False,False,1.0,,,2007.0
+CHEMBL5359401,CHEMBL5357025,Metabolic stability in pooled human liver microsomes assessed as half-life at 1 uM preincubated with compound followed by NADPH addition and measured upto 45 mins by LC-MS/MS analysis,True,False,True,True,False,False,1.0,,,2024.0
+CHEMBL3428933,CHEMBL3425497,Half life in human liver microsomes at 3 uM after 30 mins by HPLC-UV analysis,False,False,False,False,True,False,3.0,30.0,,2015.0
+CHEMBL3096259,CHEMBL3091398,Half life in human liver microsomes at 2 uM,False,False,False,False,False,False,2.0,,,2013.0
+CHEMBL3750372,CHEMBL3745712,Half life in human liver microsomes at 1 uM after 30 mins by LC-MS analysis,False,False,False,True,False,False,1.0,30.0,,2015.0
+CHEMBL3119281,CHEMBL3112478,Half life in human liver microsomes at 1 uM after 60 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,60.0,,2014.0
+CHEMBL3123457,CHEMBL3120127,Half life in human liver microsomes at 1 uM by LC-MS analysis,False,False,False,True,False,False,1.0,,,2014.0
+CHEMBL3128531,CHEMBL3124859,Half life in human liver microsomes at 1 uM after 5 mins by LC/MS/MS analysis,False,False,False,True,False,False,1.0,5.0,,2014.0
+CHEMBL3131498,CHEMBL3124833,Half life in human liver microsomes at 1 uM by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2014.0
+CHEMBL3128352,CHEMBL3124791,Half life in human liver microsomes at 1 uM by LC-MS analysis,False,False,False,True,False,False,1.0,,,2014.0
+CHEMBL4411125,CHEMBL4406921,Half life in human liver microsomes at 3 uM,False,False,False,False,False,False,3.0,,,2019.0
+CHEMBL3376652,CHEMBL3352656,Half life in human liver microsomes at 1 uM in presence of NADPH by LC-MS/MS method,True,False,False,True,False,False,1.0,,,2015.0
+CHEMBL3268919,CHEMBL3259625,Half life in human liver microsomes at 1 uM by LC-MS/MS analysis in presence of NADPH,True,False,False,True,False,False,1.0,,,2014.0
+CHEMBL3270303,CHEMBL3259702,Half life in human liver microsomes at 3 uM by LC/MS/MS analysis,False,False,False,True,False,False,3.0,,,2014.0
+CHEMBL3291675,CHEMBL3286342,Half life in human liver microsomes at 1 uM preincubated for 5 mins followed by beta-NADPH addition,True,False,False,False,False,False,1.0,5.0,,2014.0
+CHEMBL5520750,CHEMBL5518206,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 30 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2024.0
+CHEMBL4610800,CHEMBL4610007,Metabolic stability in human liver microsomes assessed as half life at 0.2 uM incubated for 60 mins by UPLC-MS/MS analysis,False,False,False,True,False,False,0.2,60.0,,2020.0
+CHEMBL3373575,CHEMBL3352390,Half life in human liver microsomes at 1 uM by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2015.0
+CHEMBL3812064,CHEMBL3808367,Half life in human liver microsomes at 1 uM by LC-MS analysis,False,False,False,True,False,False,1.0,,,2016.0
+CHEMBL3370141,CHEMBL3351419,Half life in human liver microsomes at 1 uM by LC-MS analysis,False,False,False,True,False,False,1.0,,,2014.0
+CHEMBL3405126,CHEMBL3400146,Half life in human liver microsomes at 0.1 uM in presence of NADPH by LC/MS/MS method,True,False,False,True,False,False,0.1,,,2015.0
+CHEMBL3406630,CHEMBL3399936,Half life in human liver microsomes at 1 uM by LC/MS/MS analysis,False,False,False,True,False,False,1.0,,,2015.0
+CHEMBL3406639,CHEMBL3400098,Half life in human liver microsomes at 2 uM,False,False,False,False,False,False,2.0,,,2015.0
+CHEMBL4384336,CHEMBL4382241,Half life in human liver microsomes at 1 uM by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2019.0
+CHEMBL3412640,CHEMBL3407472,Half life in human liver microsomes at 2 uM,False,False,False,False,False,False,2.0,,,2015.0
+CHEMBL3423615,CHEMBL3421610,Half life in human liver microsomes at 1 uM by LC/MS analysis,False,False,False,True,False,False,1.0,,,2015.0
+CHEMBL3635951,CHEMBL3632606,Half life in human liver microsomes at 2 uM by LC-MS/MS analysis,False,False,False,True,False,False,2.0,,,2015.0
+CHEMBL5391943,CHEMBL5390254,Metabolic stability in human liver microsomes assessed as half life at 3 uM incubated upto 90 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,3.0,,,2023.0
+CHEMBL3614359,CHEMBL3611981,Half life in human microsomes at 1 uM in presence of NADPH,True,False,False,False,False,False,1.0,,,2015.0
+CHEMBL3620186,CHEMBL3616374,Degradation half-life in human liver microsomes at 0.1 uM by LC-MS/MS analysis,False,False,False,True,False,False,0.1,,,2015.0
+CHEMBL4388058,CHEMBL4387704,Metabolic stability in human liver microsomes assessed as half life at 1 uM preincubated for 10 mins followed by NADPH addition measured upto 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,10.0,,2019.0
+CHEMBL3626176,CHEMBL3621074,Half life in human liver microsomes at 1 uM in presence of NADPH by LC-MS/MS method,True,False,False,True,False,False,1.0,,,2015.0
+CHEMBL4261074,CHEMBL4257584,Half life in human liver microsomes at 1 uM preincubated for 5 mins followed by NADPH addition and measured by LC/MS/MS analysis,True,False,False,True,False,False,1.0,5.0,,2018.0
+CHEMBL4037384,CHEMBL4033782,Half life in human liver microsomes at 0.1 uM up to 60 mins by LC-MS/MS analysis,False,False,False,True,False,False,0.1,,,2018.0
+CHEMBL5345037,CHEMBL5344415,Metabolic stability in pooled human liver microsomes assessed as half life at 2 uM measured over 40 mins in presence of NADPH-cofactor system by HPLC-MS/MS analysis,True,False,True,True,True,False,2.0,40.0,,2023.0
+CHEMBL4311531,CHEMBL4308901,Half life in human liver microsomes at 1 uM preincubated at 37 degC for 1 hr followed by NADPH addition and measured after 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,60.0,,2019.0
+CHEMBL4332397,CHEMBL4330115,Half life in human liver microsomes at 1 uM after 60 mins by LC-MS analysis,False,False,False,True,False,False,1.0,60.0,,2019.0
+CHEMBL3757624,CHEMBL3751830,Half life in human liver microsomes at 1 uM by LC/MS/MS analysis,False,False,False,True,False,False,1.0,,,2016.0
+CHEMBL3761495,CHEMBL3758104,Half life in human liver microsomes at 1 uM by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2016.0
+CHEMBL3761715,CHEMBL3758163,Half-life in human liver microsomes at 3 uM by LC-MS/MS analysis,False,False,False,True,False,False,3.0,,,2016.0
+CHEMBL3762387,CHEMBL3758157,Half life in human liver microsomes at 1 uM preincubated for 10 mins followed by NADPH addition measured for 30 to 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,10.0,,2016.0
+CHEMBL4152547,CHEMBL4152188,Elimination half life in human liver microsomes at 0.1 uM pre-incubated with compound followed by NADPH addition and measured after 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,0.1,60.0,,2018.0
+CHEMBL3768968,CHEMBL3763022,Half life in human liver microsomes at 1 uM by LC/MS analysis,False,False,False,True,False,False,1.0,,,2016.0
+CHEMBL3778346,CHEMBL3774389,Half life in human liver microsomes at 0.5 uM by LC-MS/MS analysis in presence of NADPH,True,False,False,True,False,False,0.5,,,2016.0
+CHEMBL3789774,CHEMBL3785031,Half life in human liver microsomes at 1 uM by HPLC-MS/MS analysis,False,False,False,True,True,False,1.0,,,2016.0
+CHEMBL3792258,CHEMBL3784995,Metabolic stability in human liver microsomes at 0.5 uM by LC-MS/MS analysis in presence of NADPH,True,False,False,True,False,False,0.5,,,2016.0
+CHEMBL3804649,CHEMBL3797193,Half life in human liver microsomes at 3 uM preincubated for 5 mins followed by NADPH addition by UPLC-MS/MS analysis,True,False,False,True,False,False,3.0,5.0,,2016.0
+CHEMBL3806947,CHEMBL3804824,Half life in human liver microsomes at 1 uM by LC-MS/MS analysis in presence of NADPH,True,False,False,True,False,False,1.0,,,2016.0
+CHEMBL3824854,CHEMBL3822388,Half life in human liver microsomes at 3 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,3.0,,,2016.0
+CHEMBL3829950,CHEMBL3826911,Half life in human liver microsomes at 3 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,3.0,,,2016.0
+CHEMBL3859968,CHEMBL3856288,Half life in human liver microsomes at 0.1 uM in presence of NADPH-regenerating system by HPLC MS/MS method,True,False,False,False,True,False,0.1,,,2016.0
+CHEMBL5346659,CHEMBL5344477,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 90 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2024.0
+CHEMBL2327418,CHEMBL2321852,Half life in human liver microsomes at 3 uM by LC-MS/MS analysis,False,False,False,True,False,False,3.0,,,2013.0
+CHEMBL3861549,CHEMBL3860088,Half life in human liver microsomes at 1 uM preincubated for 10 mins followed by NADPH addition measured for 30 to 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,10.0,,2016.0
+CHEMBL3863720,CHEMBL3862021,Primary phase half life in human liver microsomes at 1 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2016.0
+CHEMBL3863799,CHEMBL3862029,Half life in human liver microsomes at 1 uM by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2016.0
+CHEMBL5350924,CHEMBL5346961,Metabolic stability in human liver microsomes assessed as half life at 1 uM in presence of NADPH-regenerating system by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2023.0
+CHEMBL4828695,CHEMBL4825782,Metabolic stability in human liver microsome assessed as half-life at 1 uM in presence of NADPH incubated up to 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2021.0
+CHEMBL949075,CHEMBL1141620,Metabolic stability in human liver microsomes at 3 uM,False,False,False,False,False,False,3.0,,,2008.0
+CHEMBL5387122,CHEMBL5385865,Metabolic stability in human liver microsomes assessed as half life at 1 uM in presence of NADPH by LC-MS analysis,True,False,False,True,False,False,1.0,,,2023.0
+CHEMBL3867287,CHEMBL3865845,Half life in human liver microsomes at 1 uM in presence of NADPH by LC/MS/MS analysis,True,False,False,True,False,False,1.0,,,2016.0
+CHEMBL4016557,CHEMBL4014340,Half life in human liver microsomes aat 0.5 uM preincubated for 6 mins followed by NADPH addition measured after 10 mins by LC-MS/MS analysis,True,False,False,True,False,False,0.5,6.0,,2017.0
+CHEMBL4050139,CHEMBL4049397,Half life in human liver microsomes at 0.5 uM by LC-MS/MS method,False,False,False,True,False,False,0.5,,,2017.0
+CHEMBL3992817,CHEMBL3992492,Half life in human liver microsomes at 1 uM in presence of NADPH by LC-MS/MS method,True,False,False,True,False,False,1.0,,,2017.0
+CHEMBL4020512,CHEMBL4017542,Half life in human liver microsomes at 1 uM measured up to 60 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2017.0
+CHEMBL4021614,CHEMBL4020742,Half life in human liver microsomes at 1 uM preincubated for 5 mins followed by NADPH addition measured up to 30 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,5.0,,2017.0
+CHEMBL4036035,CHEMBL4033711,Half life in human liver microsomes at 0.1 uM in presence of NADPH by HPLC-MS/MS analysis,True,False,False,True,True,False,0.1,,,2017.0
+CHEMBL4021686,CHEMBL4020747,Half life in human liver microsomes at 1 uM pretreated up to 45 mins followed by NADPH addition by LC/MS/MS analysis,True,False,False,True,False,False,1.0,,,2017.0
+CHEMBL4010091,CHEMBL4007453,Half life in human liver microsomes at 1 uM by LC-MS analysis,False,False,False,True,False,False,1.0,,,2017.0
+CHEMBL3999126,CHEMBL3997803,Half-life in human liver microsomes at 1 uM in presence of NADPH by HPLC-MS/MS method,True,False,False,True,True,False,1.0,,,2017.0
+CHEMBL4677812,CHEMBL4673307,Metabolic stability in human liver microsomes assessed as half life at 1 uM incubated for 60 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,60.0,,2021.0
+CHEMBL4040210,CHEMBL4038313,Half life in human liver microsomes at 0.1 uM in presence of NADPH by HPLC-MS/MS method,True,False,False,True,True,False,0.1,,,2017.0
+CHEMBL3998649,CHEMBL3997785,Half life in human liver microsomes at 1 uM in presence of NADPH by LC-MS method,True,False,False,True,False,False,1.0,,,2017.0
+CHEMBL4046305,CHEMBL4043178,Half life in human pooled liver microsomes at 1 uM in presence of NADPH by LC/MS/MS method,True,False,True,True,False,False,1.0,,,2017.0
+CHEMBL4033388,CHEMBL4028914,Half life in human liver microsomes at 1 uM preincubated for 10 mins followed by NADPH addition measured after 1 hr by LC-MS/MS method,True,False,False,True,False,False,1.0,10.0,,2018.0
+CHEMBL3995529,CHEMBL3994609,Half life in human liver microsomes at 3 uM measured by LC-MS/MS analysis,False,False,False,True,False,False,3.0,,,2017.0
+CHEMBL4002347,CHEMBL4000252,Half life in human liver microsomes at 1.5 uM by LC-MS analysis,False,False,False,True,False,False,1.5,,,2017.0
+CHEMBL4158211,CHEMBL4152369,Half life in human liver microsomes at 1 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2018.0
+CHEMBL4017358,CHEMBL4014354,Half life in human liver microsomes at 1 uM by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2017.0
+CHEMBL4040762,CHEMBL4038332,Half life in human liver microsomes at 1 uM by HPLC-MS/MS analysis,False,False,False,True,True,False,1.0,,,2017.0
+CHEMBL4027664,CHEMBL4024779,Half life in human liver microsomes at 2 uM after 60 mins in presence of NADPH by LC-MS/MS method,True,False,False,True,False,False,2.0,60.0,,2018.0
+CHEMBL4618644,CHEMBL4616677,Half life in human liver microsomes at 1 uM in presence of NADPH by LC-MS analysis,True,False,False,True,False,False,1.0,,,2020.0
+CHEMBL4014069,CHEMBL4011656,Half life in human microsomes at 0.5 uM,False,False,False,False,False,False,0.5,,,2017.0
+CHEMBL897259,CHEMBL1148857,Metabolic stability in human liver microsome at 0.5 uM,False,False,False,False,False,False,0.5,,,2007.0
+CHEMBL4125349,CHEMBL4118273,Half life in human liver microsomes at 0.1 uM after 60 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,0.1,60.0,,2018.0
+CHEMBL4123457,CHEMBL4118195,Drug degradation in human liver microsomes assessed as compound half life at 1 uM by UPLC-MS method,False,False,False,True,False,False,1.0,,,2018.0
+CHEMBL4122260,CHEMBL4118144,Half life in human liver microsomes at 3 uM preincubated for 5 mins followed by NADPH addition by LC-MS/MS analysis,True,False,False,True,False,False,3.0,5.0,,2018.0
+CHEMBL4137498,CHEMBL4130634,Half life in human liver microsomes at 1 uM preincubated for 10 mins followed by NADP addition after 20 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,10.0,,2018.0
+CHEMBL4185431,CHEMBL4184143,Half life in human liver microsomes at 1 uM by LC/MS method,False,False,False,True,False,False,1.0,,,2017.0
+CHEMBL4718823,CHEMBL4715760,Metabolic stability in pooled human liver microsomes assessed as half life at 3 uM measured up to 45 mins in presence of NADPH by LC-MS/MS analysis,True,False,True,True,False,False,3.0,,,2016.0
+CHEMBL4356554,CHEMBL4354822,Metabolic stability in human liver microsomes at 1 uM measured up to 45 mins in presence of NADPH by LC/MS/MS analysis,True,False,False,True,False,False,1.0,,,2019.0
+CHEMBL4132424,CHEMBL4130375,Half life in human liver microsomes at 1.11 uM preincubated for 5 mins followed by NADPH addition by LC-MS/MS analysis,True,False,False,True,False,False,1.11,5.0,,2017.0
+CHEMBL4231573,CHEMBL4229365,Half life in human liver microsomes at 1.11 uM preincubated for 10 mins followed by NADPH addition by LC-MS/MS analysis,True,False,False,True,False,False,1.11,10.0,,2018.0
+CHEMBL4198472,CHEMBL4196075,Half life in human liver microsomes at 1 uM preincubated for 5 mins followed by NADPH addition by LC-MS/MS analysis,True,False,False,True,False,False,1.0,5.0,,2018.0
+CHEMBL4201563,CHEMBL4196199,Stability in human hepatic microsomes assessed as half life at 1 uM by LC-MS/MS method,False,False,False,True,False,False,1.0,,,2018.0
+CHEMBL4739460,CHEMBL4732263,Half life in human liver microsomes at 1 uM up to 60 mins in presence of NADPH,True,False,False,False,False,False,1.0,,,2021.0
+CHEMBL4197063,CHEMBL4196019,Half life in human liver microsomes at 1.11 uM preincubated for 5 mins followed by NADPH addition by LC-MS/MS analysis,True,False,False,True,False,False,1.11,5.0,,2018.0
+CHEMBL4187198,CHEMBL4184198,Half life in human liver microsomes at 1 uM by LC/MS analysis,False,False,False,True,False,False,1.0,,,2018.0
+CHEMBL4197814,CHEMBL4196046,Half life in human liver microsomes at 1 uM preincubated for 10 mins followed by NADPH addition measured after 30 to 60 mins by LC-MS/MS method,True,False,False,True,False,False,1.0,10.0,,2018.0
+CHEMBL4189501,CHEMBL4184320,Half life in human liver microsomes at 1 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2018.0
+CHEMBL4182893,CHEMBL4177739,Elimination half life in human liver microsomes at 0.1 umol/L in presence of NADPH by LC/MS/MS method,True,False,False,True,False,False,0.1,,,2018.0
+CHEMBL4198937,CHEMBL4196089,Half life in human liver microsomes at 1 uM preincubated for 10 mins followed by NADPH addition measured up to 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,10.0,,2018.0
+CHEMBL4197185,CHEMBL4196022,Half life in human liver microsomes at 0.1 uM preincubated for 5 mins followed by NDAPH addition measured up to 60 mins by HPLC-MS/MS analysis,False,False,False,True,True,False,0.1,5.0,,2018.0
+CHEMBL4223477,CHEMBL4219213,Half life in human liver microsomes at 0.5 uM in presence of NADPH by LC-MS/MS method,True,False,False,True,False,False,0.5,,,2018.0
+CHEMBL4221365,CHEMBL4219096,Half life in human liver microsomes at 1 uM,False,False,False,False,False,False,1.0,,,2018.0
+CHEMBL4221111,CHEMBL4219085,Elimination half life in human hepatic microsomes at 1 uM up to 90 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2018.0
+CHEMBL5577012,CHEMBL5576071,Metabolic stability in human liver microsomes assessed as half life at 1 uM preincubated for 5 mins followed by NADPH addition measured for 5 to 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,5.0,,2024.0
+CHEMBL4234723,CHEMBL4229469,Half life in human liver microsomes at 1 uM,False,False,False,False,False,False,1.0,,,2018.0
+CHEMBL4256506,CHEMBL4251741,Half life in human liver microsomes at 0.1 uM in presence of NADPH-generating system by HPLC-MS/MS analysis,True,False,False,True,True,False,0.1,,,2018.0
+CHEMBL4253815,CHEMBL4251607,Half life in human liver microsomes at 0.1 uM,False,False,False,False,False,False,0.1,,,2018.0
+CHEMBL4271675,CHEMBL4270520,Half life in human liver microsomes at 0.1 uM by HPLC-MS/MS analysis,False,False,False,True,True,False,0.1,,,2018.0
+CHEMBL4255844,CHEMBL4251700,Half life in human liver microsomes at 2 uM by LC-MS/MS analysis,False,False,False,True,False,False,2.0,,,2018.0
+CHEMBL4267858,CHEMBL4265926,Half life in human liver microsomes at 1.5 uM in presence of NADPH by LC-MS analysis,True,False,False,True,False,False,1.5,,,2018.0
+CHEMBL6093800,CHEMBL6092174,Metabolic stability in human liver microsomes assessed as half life at 1 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2024.0
+CHEMBL5588433,CHEMBL5584344,Metabolic stability in human liver microsomes assessed as half life at 1.0 uM measured upto 120 mins in presence of NADPH by LC/MS analysis,True,False,False,True,False,False,1.0,,,2024.0
+CHEMBL936683,CHEMBL1143086,Metabolic stability assessed as half life in human liver microsomes at 1 uM,False,False,False,False,False,False,1.0,,,2008.0
+CHEMBL4329325,CHEMBL4325902,Half life in human liver microsomes at 1 uM preincubated for 10 mins followed by NADPH addition measured up to 60 mins by LC/MS/MS analysis,True,False,False,True,False,False,1.0,10.0,,2019.0
+CHEMBL4352694,CHEMBL4350967,Half life in human liver microsomes at 3 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,3.0,,,2019.0
+CHEMBL4358253,CHEMBL4354845,Stability in human liver microsomes assessed as half life at 1 uM incubated for 60 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,60.0,,2020.0
+CHEMBL4391985,CHEMBL4390668,Half life in human liver microsomes at 1 uM by LC-MS analysis,False,False,False,True,False,False,1.0,,,2019.0
+CHEMBL4368514,CHEMBL4364343,Metabolic stability in human liver microsomes assessed as half life at 1 uM incubated for 30 mins,False,False,False,False,False,False,1.0,30.0,,2019.0
+CHEMBL4308765,CHEMBL4304837,Half life in human liver microsomes at 0.5 uM measured up to 45 mins by LC-MS/MS analysis,False,False,False,True,False,False,0.5,,,2019.0
+CHEMBL4370390,CHEMBL4368915,Half life in human liver microsomes at 2 uM by LC-MS/MS analysis,False,False,False,True,False,False,2.0,,,2019.0
+CHEMBL4341719,CHEMBL4340539,Half life in human liver microsomes at 1 uM in presence of NADPH incubated for 15 mins by LC/MS/MS method,True,False,False,True,False,False,1.0,15.0,,2019.0
+CHEMBL5534406,CHEMBL5532664,Metabolic stability in human liver microsomes assessed as half life at 1 uM incubated for 5 mins in presence of NADPH regenerating system,True,False,False,False,False,False,1.0,5.0,,2024.0
+CHEMBL4397091,CHEMBL4396867,Half-life in human liver microsomes at 1 uM in presence of NADPH regenerating system by LC/MS analysis,True,False,False,True,False,False,1.0,,,2019.0
+CHEMBL4410460,CHEMBL4406888,Half life in human liver microsomes at 1 uM preincubated for 5 mins followed by NADPH addition and measured for 45 mins by LC/MS analysis,True,False,False,True,False,False,1.0,5.0,,2019.0
+CHEMBL4405051,CHEMBL4402585,Half life in human liver microsomes at 0.1 uM preincubated for 10 mins followed by NADPH addition and measured up to 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,0.1,10.0,,2020.0
+CHEMBL4388220,CHEMBL4387707,Half life in human liver microsomes at 1 uM by UPLC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2019.0
+CHEMBL4364978,CHEMBL4364254,Half life in human liver microsomes at 1 uM in presence of NADPH by chromatographic method,True,False,False,False,False,False,1.0,,,2019.0
+CHEMBL4422480,CHEMBL4421731,Stability in human liver microsomes assessed as half life at 1 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2016.0
+CHEMBL4394259,CHEMBL4393662,Half life in human liver microsomes at 1 uM,False,False,False,False,False,False,1.0,,,2019.0
+CHEMBL4404760,CHEMBL4402574,Half-life in human liver microsomes at 1 uM measured over 60 mins in presence of NADPH-regenerating system by UPLC/MS analysis,True,False,False,True,False,False,1.0,60.0,,2020.0
+CHEMBL4405216,CHEMBL4402587,Half life in human liver microsomes at 1 uM in presence of NADPH,True,False,False,False,False,False,1.0,,,2020.0
+CHEMBL4373135,CHEMBL4371072,Half life in human liver microsomes at 0.1 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,0.1,,,2019.0
+CHEMBL4410701,CHEMBL4406900,Half life in human liver microsomes at 1 uM in presence of NADPH generating system measured for 10 to 90 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2019.0
+CHEMBL4768751,CHEMBL4765284,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 60 mins by LC-MS anlaysis,False,False,False,True,False,False,1.0,,,2020.0
+CHEMBL4364409,CHEMBL4364239,Half life in human liver microsomes at 0.5 uM in presence of NADPH by LC/MS/MS analysis,True,False,False,True,False,False,0.5,,,2019.0
+CHEMBL4314057,CHEMBL4311976,Half life in human liver microsomes at 1 uM measured up to 1 hr by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2019.0
+CHEMBL4379772,CHEMBL4376840,Half life in human liver microsomes at 1 uM up to 45 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2020.0
+CHEMBL4401097,CHEMBL4400523,Half life in human liver microsomes at 1 uM by LC-MS analysis,False,False,False,True,False,False,1.0,,,2019.0
+CHEMBL4415479,CHEMBL4414574,Half life in human liver microsomes at 1 uM preincubated for 5 mins followed by NADPH addition and measured after 5 to 30 mins by LC/MS/MS analysis,True,False,False,True,False,False,1.0,5.0,,2019.0
+CHEMBL4368014,CHEMBL4364313,Half life in human liver microsomes at 1 uM measured for 5 to 60 mins under shaking condition in presence of NADPH by LCMS analysis,True,False,False,True,False,False,1.0,,,2019.0
+CHEMBL4353180,CHEMBL4350983,Half-life in human liver microsomes at 1 uM after 15 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,15.0,,2019.0
+CHEMBL5609181,CHEMBL5608183,Metabolic stability in human liver microsome assessed as half life at 1 uM by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2024.0
+CHEMBL4308144,CHEMBL4304813,Microsomal stability in human liver microsomes assessed as half-life at 1 uM in presence of NADPH/phosphate buffer by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2019.0
+CHEMBL4387107,CHEMBL4385641,Half life in human liver microsomes at 1 uM by mass mass spectrometric method,False,False,False,True,False,False,1.0,,,2019.0
+CHEMBL4401275,CHEMBL4400531,Half life in human liver microsomes at 1 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2019.0
+CHEMBL4354476,CHEMBL4351018,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured for 0.025 to 2 hrs in presence of betaNADPH by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2019.0
+CHEMBL4315455,CHEMBL4312003,Stability in human liver microsomes assessed as half life at 1.5 uM preincubated for 5 mins with NADPH and measured after 45 mins by LC/MS analysis,True,False,False,True,False,False,1.5,5.0,,2020.0
+CHEMBL4331175,CHEMBL4330071,Half life in human liver microsomes at 1 uM after 5 to 60 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2019.0
+CHEMBL4413951,CHEMBL4411327,Half life in human liver microsomes at 0.1 uM preincubated with MgCl2 for 10 mins followed by NADPH addition by LC-MS/MS analysis,True,False,False,True,False,False,0.1,10.0,,2019.0
+CHEMBL4477888,CHEMBL4477199,Half life in human liver microsomes at 3 uM preincubated with compound followed by NADPH addition by LC-MS/MS analysis,True,False,False,True,False,False,3.0,,,2016.0
+CHEMBL4478673,CHEMBL4477217,Half life in human liver microsomes at 1 uM in presence of NADPH by LC/MS/MS analysis,True,False,False,True,False,False,1.0,,,2016.0
+CHEMBL4396783,CHEMBL4393740,Half life in human liver microsomes at 1 uM pre-incubated for 5 mins followed by NADP+ addition and measured up to 20 mins by LC-MS analysis,False,False,False,True,False,False,1.0,5.0,,2019.0
+CHEMBL4347651,CHEMBL4346670,Half life in human liver microsomes at 1 uM in presence of NADPH cofactor for phase 1 metabolism and measured upto 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2019.0
+CHEMBL6157040,CHEMBL6153114,Metabolic stability in human liver microsome assessed as half life at 1 uM measured upto 60 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2025.0
+CHEMBL4377592,CHEMBL4376814,Half life in human liver microsomes at 2 uM in presence of NADPH measured up to 1 hr by HPLC analysis,True,False,False,False,True,False,2.0,,,2019.0
+CHEMBL4325408,CHEMBL4321875,Stability in human liver microsomes assessed as half life at 1 uM incubated for 120 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,120.0,,2020.0
+CHEMBL4400024,CHEMBL4396947,Half life in human microsomes at 1 uM in presence of NADPH,True,False,False,False,False,False,1.0,,,2019.0
+CHEMBL5554238,CHEMBL5550209,Metabolic stability in human liver microsomes assessed as half life at 0.1 uM measured upto 60 mins by HLPC/MS analysis,False,False,False,False,False,False,0.1,,,2024.0
+CHEMBL5339381,CHEMBL5338715,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 45 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2022.0
+CHEMBL4842055,CHEMBL4840365,Stability in human liver microsomes assessed as half life at 0.5 uM measured up to 45 mins in the presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,0.5,,,2021.0
+CHEMBL4605267,CHEMBL4602698,Metabolic stability in human liver microsomes assessed as half life at 0.1 uM incubated for 60 mins by LC/MS-MS analysis,False,False,False,True,False,False,0.1,60.0,,2020.0
+CHEMBL5538254,CHEMBL5537130,Metabolic stability in human liver microsomes assessed as half life at 1 uM preincubated with compound for 10 mins followed by NADPH addition and measured upto 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,10.0,,2024.0
+CHEMBL4610461,CHEMBL4609990,Half life in human liver microsomes at 1 uM in presence of NADPH by LC-MS/MS,True,False,False,True,False,False,1.0,,,2020.0
+CHEMBL4618555,CHEMBL4616675,Half life in human liver microsomes at 1 uM by by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2020.0
+CHEMBL4618327,CHEMBL4616670,Half life in human liver microsomes at 1 uM incubated prior to NADPH addition by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2020.0
+CHEMBL4602787,CHEMBL4602604,Half life in human liver microsomes at 1 uM by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2019.0
+CHEMBL4606284,CHEMBL4602727,Half life in human liver microsomes at 1 uM in presence of NADP by LC-MS,False,False,False,True,False,False,1.0,,,2020.0
+CHEMBL4615015,CHEMBL4613263,Metabolic stability in human liver microsomes assessed as half life at 1 uM incubated for 60 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,60.0,,2020.0
+CHEMBL4626909,CHEMBL4622982,Half life in human liver microsomes at 1 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2020.0
+CHEMBL4610423,CHEMBL4609986,Half life in human liver microsomes at 1 uM preincubated for 10 mins followed by NADPH addition and measured up to 40 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,10.0,,2020.0
+CHEMBL4606399,CHEMBL4602729,Half life in human liver microsomes at 1 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2020.0
+CHEMBL4400022,CHEMBL4396947,Half life in human microsomes at 1 uM incubated for 5 to 60 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2019.0
+CHEMBL4737350,CHEMBL4732183,Metabolic stability in human liver microsomes assessed as half life at 1 uM incubated for 30 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,30.0,,2021.0
+CHEMBL4672659,CHEMBL4665888,Half life in human liver microsomes at 1 uM,False,False,False,False,False,False,1.0,,,2020.0
+CHEMBL4708423,CHEMBL4706506,Metabolic stability in human liver microsomes assessed as half life in presence of NADPH at 0.5 uM measured after 4 hrs by LC/MS method,True,False,False,True,False,False,0.5,240.0,,2020.0
+CHEMBL4709395,CHEMBL4706536,Half life in human liver microsomes at 1 uM in presence of NADPH preincubated for 15 mins followed by NADPH addition and measured up to 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,15.0,,2020.0
+CHEMBL4701064,CHEMBL4699450,Half life in human liver microsomes at 1 uM in presence of NADPH-regenerating system,True,False,False,False,False,False,1.0,,,2020.0
+CHEMBL4734956,CHEMBL4732110,Metabolic stability at phase 1 in human liver microsomes assessed as half life at 2 uM measured up to 60 mins in presence of NADPH by LC/MS analysis,True,False,False,True,False,False,2.0,,,2021.0
+CHEMBL4718595,CHEMBL4715748,Half life in pooled human liver microsomes assessed as parent compound remaining at 2.5 uM measured up to 45 mins in presence of NADPH by LC-MS analysis,True,False,True,True,False,False,2.5,,,2016.0
+CHEMBL4683234,CHEMBL4680142,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 1 hrs by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2020.0
+CHEMBL4708873,CHEMBL4706519,Half life in human liver microsomes at 0.1 uM in presence of NADPH by LC/MS/MS analysis,True,False,False,True,False,False,0.1,,,2020.0
+CHEMBL4722388,CHEMBL4715832,Half life in human liver microsomes at 2 uM,False,False,False,False,False,False,2.0,,,2020.0
+CHEMBL4725056,CHEMBL4715925,Metabolic stability in human liver microsomes assessed as half life at 1 uM incubated for 30 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,30.0,,2021.0
+CHEMBL4727608,CHEMBL4725317,Half life in human liver microsomes at 1 uM measured at 10 mins in presence of NADPH,True,False,False,False,False,False,1.0,,,2020.0
+CHEMBL4685861,CHEMBL4680220,Half life in human liver microsomes at 1 uM preincubated for 3 mins followed by NADPH addition and measured up to 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,3.0,,2020.0
+CHEMBL4678951,CHEMBL4673353,Metabolic stability of compound in human liver microsomes assessed as elimination half-life at 0.2 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,0.2,,,2020.0
+CHEMBL983543,CHEMBL1144237,Metabolic stability in human liver microsomes at 1 uM,False,False,False,False,False,False,1.0,,,2008.0
+CHEMBL4770534,CHEMBL4765334,Metabolic stability at phase 1 in human liver microsomes assessed as half life at 1 uM by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2020.0
+CHEMBL4707023,CHEMBL4706476,Half life in human liver microsomes at 1 uM preincubated for 5 mins followed by NADPH addition and measured up to 120 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,5.0,,2016.0
+CHEMBL4775766,CHEMBL4765487,Half life in human liver microsomes at 1 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2021.0
+CHEMBL4767824,CHEMBL4765257,Half life in human liver microsomes at 0.5 uM measured upto 60 mins in presence of NADPH,True,False,False,False,False,False,0.5,,,2020.0
+CHEMBL4701969,CHEMBL4699492,Half life in human liver microsomes at 1.5 uM preincubated for 5 mins followed by NADPH addition and measured up to 45 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.5,5.0,,2020.0
+CHEMBL6089559,CHEMBL6087448,Metabolic stability in pooled human liver microsomes assessed as half-life at 1 uM preincubated with compound followed by NADPH addition and measured upto 45 mins by LC-MS/MS analysis,True,False,True,True,False,False,1.0,,,2025.0
+CHEMBL4770601,CHEMBL4765336,Metabolic stability in human liver microsomes assessed as half life at 1 uM incubated up to 60 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2020.0
+CHEMBL4769569,CHEMBL4765307,Half life in human liver microsomes at 1 uM by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2020.0
+CHEMBL4771806,CHEMBL4765370,Half life in human microsomes at 1 uM up to 120 mins by HPLC/MS-MS analysis,False,False,False,True,True,False,1.0,,,2020.0
+CHEMBL4773479,CHEMBL4765416,Half life in human liver microsomes at 1 uM peincubated for 10 mins followed by NADPH addition and measured 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,10.0,,2020.0
+CHEMBL4683718,CHEMBL4680156,Half life in human liver microsomes at 1 uM up to 60 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2020.0
+CHEMBL4828553,CHEMBL4825767,Half life in human liver microsomes at 2 uM in presence of NADPH measured up to 40 mins,True,False,False,False,False,False,2.0,,,2021.0
+CHEMBL4808613,CHEMBL4808170,Metabolic stability in human liver microsomes assessed as half life at 1 uM,False,False,False,False,False,False,1.0,,,2021.0
+CHEMBL4823536,CHEMBL4823248,Half life in human pooled liver microsomes at 1 uM incubated up to 120 mins in presence of NADPH by LC-MS analysis,True,False,True,True,False,False,1.0,,,2021.0
+CHEMBL4813395,CHEMBL4811298,Half life in human liver microsomes at 1 uM measured after 60 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,60.0,,2021.0
+CHEMBL4835813,CHEMBL4834430,Half life in human liver microsomes at 1 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2021.0
+CHEMBL4838832,CHEMBL4837227,Metabolic stability in human liver microsomes assessed as half-life at 1 uM measured for 60 mins in presence of NADPH regenerating system by LC-MS analysis,True,False,False,True,False,False,1.0,60.0,,2021.0
+CHEMBL5152653,CHEMBL5150028,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 60 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2022.0
+CHEMBL4845221,CHEMBL4842387,Half life in human liver microsomes at 1 uM in presence of NADPH measured up to 60 mins by UFLC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2021.0
+CHEMBL4833225,CHEMBL4831527,Half life in human liver microsomes at 1 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2021.0
+CHEMBL4826394,CHEMBL4825680,Metabolic stability in human liver microsomes assessed as half life at 0.1 uM preincubated for 10 mins followed by NADPH addition and measured upto 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,0.1,10.0,,2021.0
+CHEMBL5370512,CHEMBL5365554,Microsomal stability in human liver microsomes assessed as half life at 3 uM measured by LC-MS/MS analysis,False,False,False,True,False,False,3.0,,,2023.0
+CHEMBL4840976,CHEMBL4840323,Half life in human liver microsomes at 1 uM measured up to 60 mins in presence of NADPH by LC-MS/SM analysis,True,False,False,True,False,False,1.0,,,2021.0
+CHEMBL4811820,CHEMBL4811228,Half life in human liver microsomes at 0.1 uM preincubated for 10 mins followed by NADPH addition and measured up to 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,0.1,10.0,,2021.0
+CHEMBL5546329,CHEMBL5543124,Half life in human liver microsomes at 1 uM incubated for 30 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,30.0,,2024.0
+CHEMBL4810679,CHEMBL4808226,Metabolic stability in human liver microsomes assessed as half life at 2 uM measured up to 30 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,2.0,,,2021.0
+CHEMBL1072839,CHEMBL1157683,Half life in human liver microsomes at 1 uM,False,False,False,False,False,False,1.0,,,2010.0
+CHEMBL953070,CHEMBL1141685,Metabolic stability in human liver microsomes at 1 uM,False,False,False,False,False,False,1.0,,,2008.0
+CHEMBL5352692,CHEMBL5352386,Metabolic stability in human liver microsomes assessed as half life at 1 uM incubated upto 60 mins in presence of NADPH by LC/MS/MS analysis,True,False,False,True,False,False,1.0,,,2022.0
+CHEMBL5050655,CHEMBL5046318,Metabolic stability in human liver microsomes assessed as half life at 1 uM preincubated for 10 mins followed by NADPH addition and further incubated upto 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,10.0,,2022.0
+CHEMBL5035344,CHEMBL5034022,Half life in human liver microsomes at 1 uM measured up to 60 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2021.0
+CHEMBL5053347,CHEMBL5052845,Half-life in human liver microsomes at 1 uM incubated for 60 mins followed by NADPH generating system addition and measured by LC-MS/MS analysis,True,False,False,True,False,False,1.0,60.0,,2021.0
+CHEMBL5050885,CHEMBL5050827,Half-life in human liver microsomes at 1 uM after 15 mins in presence of NADPH by LC-MS analysis,True,False,False,True,False,False,1.0,15.0,,2020.0
+CHEMBL5049326,CHEMBL5046290,Metabolic stability in human liver microsome assessed half life at 0.5 uM by LC-MS/MS analysis,False,False,False,True,False,False,0.5,,,2022.0
+CHEMBL5035697,CHEMBL5034031,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 90 mins in presence of NADPH regenerating system by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2021.0
+CHEMBL5039305,CHEMBL5038581,Metabolic stability in human liver microsomes assessed as half life in presence of NADPH at 1 uM by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2021.0
+CHEMBL5046651,CHEMBL5046222,Metabolic stability in human liver microsomes assessed as terminal half life at 0.1 uM incubated upto 60 min,False,False,False,False,False,False,0.1,,,2021.0
+CHEMBL5055456,CHEMBL5053556,Microsomal stability in human liver microsomes assessed as half life at 1 uM measured upto 120 mins in presence of NADPH by LC-MS analysis,True,False,False,True,False,False,1.0,,,2021.0
+CHEMBL5049178,CHEMBL5046285,Microsomal stability in human liver microsomes assessed as half life at 0.5 uM incubated upto 60 mins in presence of NADPH by LC/MS/MS analysis,True,False,False,True,False,False,0.5,,,2022.0
+CHEMBL5056416,CHEMBL5055639,Metabolic stability in human liver microsomes assessed as half life at 3 uM measured up to 30 min in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,3.0,,,2021.0
+CHEMBL5054595,CHEMBL5053527,Microsomal stability in human liver microsomes assessed as half life at 1 uM in presence of NADPH measured up to 15 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2021.0
+CHEMBL5045030,CHEMBL5042530,Metabolic stability in human liver microsomes assessed as half life at 1 uM presence of NADPH measured up to 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2022.0
+CHEMBL5043560,CHEMBL5042493,Metabolic stability in human liver microsome assessed as half life at 1 uM measured after 60 min in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,60.0,,2022.0
+CHEMBL5039475,CHEMBL5038583,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 45 mins in presence of NADPH by LC/MS/MS analysis,True,False,False,True,False,False,1.0,,,2021.0
+CHEMBL5043982,CHEMBL5042505,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured up to 45 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2022.0
+CHEMBL5034289,CHEMBL5033998,Metabolic stability in human liver microsomes assessed as half life at 1 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2021.0
+CHEMBL5133042,CHEMBL5131401,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured up to 60 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2021.0
+CHEMBL5109565,CHEMBL5107998,Metabolic stability in pooled human liver microsomes assessed as half life at 1 uM incubated for 60 mins in presence of NADPH by LC-MS/MS analysis,True,False,True,True,False,False,1.0,60.0,,2022.0
+CHEMBL5105095,CHEMBL5104109,Metabolic stability in human liver microsomes assessed as half life at 0.3 uM and measured upto 1 hrs,False,False,False,False,False,False,0.3,,,2022.0
+CHEMBL5148365,CHEMBL5143706,Metabolic stability in human liver microsomes assessed as half life at 1 uM preincubated for 5 mins followed by NADPH addition and measured upto 60 mins by HPLC-MS/MS analysis,True,False,False,True,True,False,1.0,5.0,,2022.0
+CHEMBL5108590,CHEMBL5107954,Metabolic stability in human liver microsomes assessed as half-life at 1 uM measured upto 15 mins in the presence of NADPH as co-factor by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2021.0
+CHEMBL5162314,CHEMBL5154811,Metabolic stability in human liver microsomes assessed as half life at 1 uM preincubated for 5 mins followed by NADPH addition by LC-MS/MS analysis,True,False,False,True,False,False,1.0,5.0,,2022.0
+CHEMBL5136575,CHEMBL5131564,Metabolic stability in human liver microsomes assessed as half life at 1 uM by LC/MS/MS analysis,False,False,False,True,False,False,1.0,,,2022.0
+CHEMBL5097940,CHEMBL5096186,Metabolic stability in human liver microsome assessed as elimination half life at 0.1 uM in presence of NADPH incubated upto 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,0.1,,,2021.0
+CHEMBL5106181,CHEMBL5104161,Half-life in human liver microsomes at 1 uM preincubated for 10 mins and measured up to 60 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,10.0,,2022.0
+CHEMBL5148062,CHEMBL5143690,Metabolic stability in human liver microsomes assessed as half life at 1 uM preincubated for 5 mins in presence of NADPH incubated up to 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,5.0,,2022.0
+CHEMBL5125285,CHEMBL5120922,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 60 mins in presence of NADPH,True,False,False,False,False,False,1.0,,,2022.0
+CHEMBL5156597,CHEMBL5154675,Half life in human liver microsomes at 1 uM incubated for 45 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,45.0,,2022.0
+CHEMBL5520106,CHEMBL5518196,Metabolic stability in human liver microsomes assessed as half-life at 0.1 uM preincubated for 10 mins followed by NADPH addition and measured upto 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,0.1,10.0,,2024.0
+CHEMBL5099119,CHEMBL5096214,Half life in human liver microsomes at 1 uM in presence of beta-NADPH measured for 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,60.0,,2022.0
+CHEMBL5135934,CHEMBL5131521,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 60 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2022.0
+CHEMBL5136500,CHEMBL5131559,Metabolic stability in human liver microsomes assessed as parent compound disappearance by measuring half life at 0.5 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,0.5,,,2022.0
+CHEMBL5144855,CHEMBL5143546,Metabolic stability in human liver microsome assessed as half life at 1 uM by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2022.0
+CHEMBL5118334,CHEMBL5113494,Metabolic stability in human liver microsomes assessed as half life at 1 uM upto 60 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2022.0
+CHEMBL5100472,CHEMBL5096242,Microsomal stability in human liver microsomes assessed as half life at 3 uM incubated for 120 mins by LC-MS/MS analysis,False,False,False,True,False,False,3.0,120.0,,2022.0
+CHEMBL5123468,CHEMBL5120850,Half life in human liver microsomes at 1 uM by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2022.0
+CHEMBL5238917,CHEMBL5236606,Metabolic stability in human liver microsomes assessed as half life at 0.5 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,0.5,,,2022.0
+CHEMBL5136084,CHEMBL5131537,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured up to 45 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2022.0
+CHEMBL5124211,CHEMBL5120869,Half life in human liver microsome at 1 uM in presence of NADPH incubated up to 60 mins by HPLC-MS/MS analysis,True,False,False,True,True,False,1.0,,,2022.0
+CHEMBL5162547,CHEMBL5154816,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured up to 60 mins in presence of NADPH by HPLC-MS/MS analysis,True,False,False,True,True,False,1.0,,,2022.0
+CHEMBL5217522,CHEMBL5214977,Metabolic stability in human liver microsomes assessed as half life at 1 uM incubated upto 60 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2022.0
+CHEMBL5241982,CHEMBL5241082,Metabolic stability in human liver microsomes assessed as half life at 1 uM by HPLC-MS/MS analysis,False,False,False,True,True,False,1.0,,,2021.0
+CHEMBL5261081,CHEMBL5260797,Metabolic stability in human liver microsomes assessed as half life at 1 uM by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2017.0
+CHEMBL5256336,CHEMBL5252644,Metabolic stability in human liver microsomes assessed as half life at 1 uM incubated for 45 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,45.0,,2023.0
+CHEMBL5238428,CHEMBL5236592,Metabolic stability in pooled human liver microsomes assessed as half life at 1 uM preincubated for 10 mins followed by NADPH addition and measured for 60 mins by LC-MS/MS analysis,True,False,True,True,False,False,1.0,10.0,,2022.0
+CHEMBL5239511,CHEMBL5236615,Metabolic stability in human liver microsomes assessed as half life at 1 uM by LC/MS analysis,False,False,False,True,False,False,1.0,,,2022.0
+CHEMBL5238074,CHEMBL5236584,Half life in human liver microsomes at 1 uM preincubated for 5 mins followed by NADPH addition and measured for 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,5.0,,2022.0
+CHEMBL5234220,CHEMBL5233234,Half life in human liver microsomes at 1 uM measured up to 30 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2020.0
+CHEMBL5251443,CHEMBL5247650,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 60 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2023.0
+CHEMBL4428607,CHEMBL4428041,Half life in human liver microsomes at 0.1 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,0.1,,,2016.0
+CHEMBL5369090,CHEMBL5365501,Stability in human liver microsomes assessed as half life at 0.5 uM incubated up to 45 min in the presence of NADPH regenerating system by LC MS/MS analysis,True,False,False,False,False,False,0.5,,,2023.0
+CHEMBL5318949,CHEMBL5316320,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 45 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2023.0
+CHEMBL5329471,CHEMBL5329155,Metabolic stability in human liver microsome assessed as half life at 1 uM preincubated for 5 mins followed by NADPH addition and measured after 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,5.0,,2023.0
+CHEMBL5365566,CHEMBL5365393,Microsomal stability in human liver microsomes assessed as half life at 0.1 uM incubated for 60 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,0.1,60.0,,2023.0
+CHEMBL5388164,CHEMBL5385891,Half life in human liver microsomes at 1 uM incubated for 2 to 60 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2023.0
+CHEMBL5392450,CHEMBL5390273,Metabolic stability in human liver microsomes assessed as half life at 1 uM and measured upto 60 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2023.0
+CHEMBL5336919,CHEMBL5335796,Metabolic stability in human liver microsomes assessed as half life at 2.5 uM measured upto 120 mins in presence of NADPH by LC-MS analysis,True,False,False,True,False,False,2.5,,,2024.0
+CHEMBL5361514,CHEMBL5360536,Metabolic stability in human liver microsomes assessed as half life at 1 uM preincubated for 5 mins followed by NADPH addition measured upto 60 mins by LC/MS analysis,True,False,False,True,False,False,1.0,5.0,,2023.0
+CHEMBL5328217,CHEMBL5325483,Metabolic stability in human microsomes assessed as half life at 1 uM measured upto 60 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2023.0
+CHEMBL5344087,CHEMBL5338823,Stability in human liver microsomes assessed as half-life at 1 uM measured upto 60 mins in the presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2023.0
+CHEMBL5329596,CHEMBL5329160,Metabolic stability in human liver microsomes assessed as half life at 1 uM preincubated for 60 mins followed by NADPH addition and measured after 60 mins,True,False,False,False,False,False,1.0,60.0,,2023.0
+CHEMBL5319662,CHEMBL5316332,Metabolic stability in human liver microsomes assessed as half life at 2 uM and mesured upto 60 mins in presence of NADPH by UHPLC-MS analysis,True,False,False,True,False,False,2.0,,,2023.0
+CHEMBL6090616,CHEMBL6087464,Metabolic stability in human liver microsomes assessed as half-life at 1 uM measured upto 240 mins,False,False,False,False,False,False,1.0,,,2025.0
+CHEMBL5320447,CHEMBL5316351,Half life in human liver microsomes at 1 uM by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2023.0
+CHEMBL5329669,CHEMBL5329164,Stability in human liver microsomes assessed as half life at 1 uM preincubated for 10 mins followed by reaction initiation measured upto 60 mins in presence of NADPH,True,False,False,False,False,False,1.0,10.0,,2023.0
+CHEMBL5337478,CHEMBL5335814,Microsomal stability in human liver microsomes assessed as half life at 1 uM preincubated for 5 mins followed by NADPH addition and measured upto 60 mins by LC-MS analysis,True,False,False,True,False,False,1.0,5.0,,2024.0
+CHEMBL5385011,CHEMBL5380860,Half-life in human liver microsomes at 1 uM measured for 60 mins by LC-MS analysis,False,False,False,True,False,False,1.0,60.0,,2023.0
+CHEMBL5335934,CHEMBL5335768,Half life in human liver microsomes at 1 uM preincubated with NADP+ for 5 mins prior to compound addition by HPLC-MRM-MS analysis,False,False,False,False,True,False,1.0,5.0,,2023.0
+CHEMBL5393096,CHEMBL5390300,Half life in human liver microsomes at 1 uM in presence of NADPH by LC/MS/MS analysis,True,False,False,True,False,False,1.0,,,2023.0
+CHEMBL5350758,CHEMBL5346955,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 120 mins by UPLC/MS/MS analysis,False,False,False,True,False,False,1.0,,,2023.0
+CHEMBL5371726,CHEMBL5370548,Metabolic stability in human liver microsomes assessed as half life at 1 uM preincubated for 5 mins followed by NADPH addition and measured upto 60 min by LC-MS/MS analysis,True,False,False,True,False,False,1.0,5.0,,2023.0
+CHEMBL5374923,CHEMBL5370657,Metabolic stability in human liver microsomes assessed as half life at 1 uM and measured upto 60 mins in presence of NADPH by LC/MS analysis,True,False,False,True,False,False,1.0,,,2023.0
+CHEMBL5363305,CHEMBL5360580,Metabolic stability in human liver microsomes assessed as half life at 1 uM preincubated with compound followed by NADPH addition measured upto 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2023.0
+CHEMBL5351581,CHEMBL5346969,Metabolic stability in human liver microsomes assessed as half life at 1 uM incubated upto 60 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2023.0
+CHEMBL5321038,CHEMBL5316375,Microsomal stability in human liver microsomes assessed as half life at 1 uM measured for 60 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,60.0,,2023.0
+CHEMBL5345478,CHEMBL5344428,Metabolic stability in human liver microsomes assessed as half-life at 1 uM incubated for 60 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,60.0,,2023.0
+CHEMBL5321708,CHEMBL5321203,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 60 mins by UPLC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2023.0
+CHEMBL5328727,CHEMBL5325501,Metabolic stability in human liver microsomes assessed as half-life at 2 uM preincubated for 10 mins in the presence of NADPH followed by compound addition and measured after 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,2.0,10.0,,2023.0
+CHEMBL5501752,CHEMBL5500358,Metabolic stability in human liver microsomes assessed as elimination half life at 1 uM by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2024.0
+CHEMBL5327046,CHEMBL5325434,Metabolic stability in human liver microsomes assessed as half life at 1 uM incubated for 60 mins in presence of NADPH regenerating system by LC-MS/MS analysis,True,False,False,True,False,False,1.0,60.0,,2023.0
+CHEMBL5326744,CHEMBL5325427,Stability in human liver microsomes assessed as half life at 1 uM in presence of NADPH by LC-MS-MS analysis,True,False,False,True,False,False,1.0,,,2023.0
+CHEMBL5328495,CHEMBL5325493,Metabolic stability in human liver microsomes assessed as half life at 0.1 uM incubated for 1 hr by LC-MS/MS analysis,False,False,False,True,False,False,0.1,60.0,,2023.0
+CHEMBL1060831,CHEMBL1153064,Metabolic stability in human liver microsomes at 3 uM after 45 mins,False,False,False,False,False,False,3.0,45.0,,2009.0
+CHEMBL5502903,CHEMBL5500378,Metabolic stability in human liver microsomes assessed as half life at 2 uM incubated for 60 mins by LC-MS/MS analysis,False,False,False,True,False,False,2.0,60.0,,2024.0
+CHEMBL5504678,CHEMBL5500410,Metabolic stability in human liver microsomes assessed as half-life at 0.5 uM incubated for 30 mins,False,False,False,False,False,False,0.5,30.0,,2024.0
+CHEMBL5504190,CHEMBL5500401,Metabolic stability in human liver microsomes assessed as half life at 1 uM preincubated for 5 mins followed by NADPH addition measured for 60 mins,True,False,False,False,False,False,1.0,5.0,,2024.0
+CHEMBL5510666,CHEMBL5506039,Metabolic stability in pre-warmed pooled human liver microsomes assessed as half life at 1 uM measured upto 60 mins by LC-MS analysis,False,False,True,True,False,False,1.0,,,2024.0
+CHEMBL5520095,CHEMBL5518195,Stability in human liver microsomes assessed as half life at 1 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2024.0
+CHEMBL5501916,CHEMBL5500360,Metabolic stability in human liver microsomes assessed as half-life at 1 uM incubated for 45 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,45.0,,2024.0
+CHEMBL5509822,CHEMBL5506021,Metabolic stability in human liver microsomes assessed as half-life at 1.5 uM preincubated for 5 mins followed by NADPH addition and measured after 10 mins by LC/MS analysis,True,False,False,True,False,False,1.5,5.0,,2024.0
+CHEMBL5517571,CHEMBL5512696,Metabolic stability in human liver microsomes assessed as half life at 1 uM incubated for 60 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,60.0,,2024.0
+CHEMBL5534665,CHEMBL5532667,Metabolic clearance in human liver microsomes assessed as half life at 1 uM measured upto 60 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2024.0
+CHEMBL5541188,CHEMBL5537193,Metabolic stability in human liver microsomes assessed as half-life at 1 uM measured upto 40 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2024.0
+CHEMBL5531654,CHEMBL5528082,Metabolic stability in human liver microsomes assessed as half life at 3 uM measured for 120 mins by LC-MS/MS analysis,False,False,False,True,False,False,3.0,120.0,,2024.0
+CHEMBL5535550,CHEMBL5532688,Stability in pooled human liver microsomes assessed as half-life at 3 uM preincubated for 5 mins followed by NADPH addition and measured upto 45 mins by LC-MS analysis,True,False,True,True,False,False,3.0,5.0,,2024.0
+CHEMBL5546364,CHEMBL5543125,Metabolic stability in human liver microsomes assessed as half life at 1 uM preincubated for 1 hr followed by NADPH addition and measured upto 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,60.0,,2024.0
+CHEMBL5551161,CHEMBL5550123,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 60 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2024.0
+CHEMBL5550378,CHEMBL5550088,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 60 mins in presence of NADPH regenerating system by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2024.0
+CHEMBL5553865,CHEMBL5550204,Metabolic stability in human liver microsomes assessed as half life at 1 uM incubated upto 45 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2024.0
+CHEMBL5530111,CHEMBL5528050,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 60 mins in presence of NADPH regenerating system by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2024.0
+CHEMBL5543855,CHEMBL5543075,Metabolic stability in human liver microsomes assessed as half life at 3 uM measured upto 45 min in presence of NADPH regenerating system by LC-MS analysis,True,False,False,True,False,False,3.0,,,2024.0
+CHEMBL2157477,CHEMBL2150944,Half life in human liver microsomes at 1 uM after 60 mins,False,False,False,False,False,False,1.0,60.0,,2012.0
+CHEMBL5583161,CHEMBL5579895,Stability in human liver microsomes assessed as half life at 1 uM incubated upto 180 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2024.0
+CHEMBL5586792,CHEMBL5584307,Stability in human liver microsomes assessed as half life at 1 uM measured upto 60 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2024.0
+CHEMBL5579177,CHEMBL5576143,Metabolic stability in human liver microsome assessed as half-life at 1 uM preincubated for 5 mins followed by NADPH addition and measured upto 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,5.0,,2024.0
+CHEMBL5581772,CHEMBL5579850,Half-life in human liver microsomes assessed as parent compound remaining at 1 uM by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2024.0
+CHEMBL5588141,CHEMBL5584339,Metabolic stability in human liver microsomes assessed as half-life at 2 uM preincubated for 60 mins followed by NADPH addition and measured upto 60 mins by LC-MS analysis,True,False,False,True,False,False,2.0,60.0,,2024.0
+CHEMBL5616764,CHEMBL5614420,Metabolic stability in human liver microsomes assessed as half life at 1 uM incubated upto 60 mins by HPLC-MS/MS analysis,False,False,False,True,True,False,1.0,,,2024.0
+CHEMBL5621489,CHEMBL5620366,Microsomal stability in human liver microsomes assessed as half life at 1 uM preincubated for 5 mins followed by NADPH addition measured for 45 mins by LC/MS analysis,True,False,False,True,False,False,1.0,5.0,,2023.0
+CHEMBL5623514,CHEMBL5620421,Half life in human liver microsomes at 3 uM incubated for 5 to 45 min in presence of NADPH by LC-MS analysis,True,False,False,True,False,False,3.0,,,2023.0
+CHEMBL5623463,CHEMBL5620420,Microsomal stability in human liver microsome assessed as half life at 0.1 uM,False,False,False,False,False,False,0.1,,,2023.0
+CHEMBL5620998,CHEMBL5620353,Metabolic stability in human liver microsomes assessed as half life at 1 uM preincubated for 10 mins followed by NADPH addition and measured upto 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,10.0,,2023.0
+CHEMBL5626073,CHEMBL5625173,Metabolic stability in human liver microsomes assessed as half life at 3 uM incubated for 45 mins by HPLC-MS analysis,False,False,False,True,True,False,3.0,45.0,,2023.0
+CHEMBL5635582,CHEMBL5634101,Stability in human liver microsomes assessed as half-life at 1.5 uM measured upto 45 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.5,,,2023.0
+CHEMBL5635890,CHEMBL5634110,Metabolic stability in human liver microsomes assessed as half life at 1 uM incubated for 60 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,60.0,,2023.0
+CHEMBL1039019,CHEMBL1156115,Half life in human liver microsomes at 3 uM,False,False,False,False,False,False,3.0,,,2009.0
+CHEMBL6093739,CHEMBL6092173,Metabolic stability in human liver microsomes assessed as half life at 0.5 uM preincubated for 15 mins followed by NADPH addition and measured for 60 mins by LC-MS analysis,True,False,False,True,False,False,0.5,15.0,,2024.0
+CHEMBL6077890,CHEMBL6074716,Metabolic stability in human liver microsomes assessed as half life at 1 uM preincubated for 5 mins followed by NADPH addition measured for 5 to 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,5.0,,2025.0
+CHEMBL6120041,CHEMBL6115056,Metabolic stability in human liver microsomes assessed as half life at 0.1 uM,False,False,False,False,False,False,0.1,,,2025.0
+CHEMBL3607914,CHEMBL3603824,Half-life in human liver microsomes at 1 uM by LC-MS/MS analysis,False,False,False,True,False,False,1.0,,,2015.0
+CHEMBL6072682,CHEMBL6071157,Metabolic stability in human liver microsomes assessed as half life at 1 uM preincubated for 10 mins followed by NADPH addition and measured after 5 to 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,10.0,,2024.0
+CHEMBL6073863,CHEMBL6071199,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 60 mins in presence of NADPH,True,False,False,False,False,False,1.0,,,2024.0
+CHEMBL6073763,CHEMBL6071194,Stability in human liver microsomes assessed as half life at 3 uM pretreated for 5 mins followed by NADPH addition measured upto 120 mins by LC-MS/MS analysis,True,False,False,True,False,False,3.0,5.0,,2024.0
+CHEMBL6071302,CHEMBL6071123,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 45 mins in presence of NADPH by HPLC-MS/MS analysis,True,False,False,True,True,False,1.0,,,2024.0
+CHEMBL6076646,CHEMBL6074674,Half life of the compound in human liver microsomes at 1 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2024.0
+CHEMBL6077900,CHEMBL6074717,Half life in human liver microsomes at 1 uM in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2025.0
+CHEMBL6073208,CHEMBL6071172,Metabolic stability in pooled human liver microsomes assessed as half-life at 1 uM by LC-MS/MS analysis,False,False,True,True,False,False,1.0,,,2024.0
+CHEMBL6081651,CHEMBL6078700,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured for 60 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,60.0,,2025.0
+CHEMBL6076810,CHEMBL6074678,Metabolic stability in human liver microsomes assessed as half life at 1.25 uM preincubated for 5 mins followed by NADPH addition measured upto 120 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.25,5.0,,2024.0
+CHEMBL6088392,CHEMBL6087408,Metabolic stability in human liver microsomes assessed as half life at 1 uM preincubated for 5 mins followed by NADPH addition measured upto 45 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,5.0,,2025.0
+CHEMBL6107685,CHEMBL6103639,Metabolic stability in human liver microsomes assessed as half life at 0.1 uM measured upto 60 mins by LC/MS-MS analysis,False,False,False,True,False,False,0.1,,,2025.0
+CHEMBL6138073,CHEMBL6134848,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured up to 45 mins by LC/MS/MS analysis,False,False,False,True,False,False,1.0,,,2025.0
+CHEMBL6086980,CHEMBL6083288,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 60 mins in presence of NADPH by HPLC-MS/MS analysis,True,False,False,True,True,False,1.0,,,2024.0
+CHEMBL6115964,CHEMBL6114964,Metabolic stability in human liver microsomes assessed as elimination half-life at 1 uM measured upto 60 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2025.0
+CHEMBL6123935,CHEMBL6120989,Metabolic stability in human liver microsomes assessed as half-life at 0.5 uM incubated for 30 mins,False,False,False,False,False,False,0.5,30.0,,2025.0
+CHEMBL6129621,CHEMBL6127085,Metabolic stability in human liver microsomes assessed as half life at 1 uM preincubated for 5 mins followed by NADPH addition and measured after 5 to 60 mins by LC-MS analysis,True,False,False,True,False,False,1.0,5.0,,2024.0
+CHEMBL6085486,CHEMBL6083251,Metabolic stability in human liver microsomes assessed as half life at 1 uM incubated for 60 mins by LC-MS/MS analysis,False,False,False,True,False,False,1.0,60.0,,2024.0
+CHEMBL6085720,CHEMBL6083259,Metabolic stability in human liver microsomes assessed as half-life at 1 uM measured upto 120 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2024.0
+CHEMBL6140096,CHEMBL6134892,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured after 5 to 45 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2025.0
+CHEMBL6131582,CHEMBL6127133,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 60 mins in presence of NADPH by HPLC-MS/MS analysis,True,False,False,True,True,False,1.0,,,2024.0
+CHEMBL6113759,CHEMBL6109148,Stability in human liver microsomes assessed as half life at 1 uM preincubated for 10 mis followed by NADPH addition measured for 15 to 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2025.0
+CHEMBL6111563,CHEMBL6109114,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured up to 60 mins in presence of NADPH regenerating system by LC-MS/MS analysis,True,False,False,True,False,False,1.0,,,2025.0
+CHEMBL6124137,CHEMBL6120996,Microsomal stability in human liver microsomes assessed as half life at 0.1 uM by LC-MS/MS analysis,False,False,False,True,False,False,0.1,,,2025.0
+CHEMBL6124916,CHEMBL6121017,Metabolic stability in human liver microsomes assessed as half life at 1 uM measured upto 60 mins in presence of NADPH regenerating system by LC-MS/MS,True,False,False,True,False,False,1.0,,,2025.0
+CHEMBL6156162,CHEMBL6153087,Metabolic stability in human liver microsomes assessed as half-life at 1 uM measured after 1 hrs by LC-MS/MS analysis,False,False,False,True,False,False,1.0,60.0,,2025.0
+CHEMBL6141228,CHEMBL6134917,Metabolic stability in human liver microsomes assessed as half life at 1 uM incubated for 60 mins in presence of NADPH by UPLC-MS/MS analysis,True,False,False,True,False,False,1.0,60.0,,2025.0
+CHEMBL6155300,CHEMBL6153069,Metabolic stability in pooled human liver microsomes assessed as half-life at 1 uM compound preincubated with NADPH for 5 mins followed by microsomes addition and measured upto 60 mins by LC/MS analysis,True,False,True,True,False,False,1.0,5.0,,2025.0
+CHEMBL6125854,CHEMBL6121048,Metabolic stability in human liver microsomes assessed as half life at 1 uM incubated for 5 mins in presence of NADPH by LC-MS/MS analysis,True,False,False,True,False,False,1.0,5.0,,2025.0
+CHEMBL6123112,CHEMBL6120973,Metabolic stability in human liver microsomes assessed as half-life at 0.1 uM preincubated for 10 mins followed by NADPH addition and measured upto 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,0.1,10.0,,2024.0
+CHEMBL6157202,CHEMBL6153117,Metabolic stability in human liver microsomes assessed as half life at 0.1 uM preincubated for 10 mins followed by NADPH addition and measured after 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,0.1,10.0,,2025.0
+CHEMBL6181038,CHEMBL6177987,Metabolic stability in human liver microsome assessed as half life at 1 uM preincubated for 5 mins followed by NADPH regeneration system and measured up to 60 mins by LC-MS/MS analysis,True,False,False,True,False,False,1.0,5.0,,2025.0
+CHEMBL6185638,CHEMBL6182907,Metabolic stability in human liver microsome assessed as half life at 1 uM by LC/MS analysis,False,False,False,True,False,False,1.0,,,2025.0
+CHEMBL5329789,CHEMBL5329168,Metabolic stability in human liver microsomes assessed as half life at 1 uM preincubated with NADPH for 10 mins followed by compound addition and measured after 5 to 60 mins by LC-MS analysis,True,False,False,True,False,False,1.0,10.0,,2023.0

@@ -1,0 +1,12 @@
+The datasets, result tables and figures in this repository are released under
+the Creative Commons Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+They are derived from two public sources that require no registration:
+
+  ChEMBL release 37   https://www.ebi.ac.uk/chembl/   CC BY-SA 3.0
+  PubChem AID 1963597 https://pubchem.ncbi.nlm.nih.gov/bioassay/1963597
+                      public domain (US government work)
+
+Redistribution of the ChEMBL-derived records (data/raw/, data/HLM_v2_*.csv)
+remains subject to ChEMBL's share-alike terms.

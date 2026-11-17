@@ -1,0 +1,9 @@
+family,kind,representation,r2_random,r2_scaffold,spearman_all,auc_ceiling,r2_uncensored,bias_ln,rank_internal,rank_scaffold,rank_external,rank_shift
+SVR,classical,ecfp4,0.4978,0.3691,0.3387,0.6431,-0.0015,-0.2499,1,1,4,-3
+LGBM,classical,ecfp4,0.4822,0.343,0.2518,0.6082,-0.1184,-0.1804,2,3,7,-5
+RF,classical,ecfp4,0.4817,0.3451,0.298,0.6301,-0.0916,-0.1763,3,2,6,-3
+MLP,deep,ecfp4,0.469,0.3294,0.2988,0.6332,-0.0386,-0.2825,4,4,5,-1
+DMPNN,deep,graph,0.4327,0.2974,0.4286,0.7034,-0.0663,-0.2183,5,5,2,3
+kNN,classical,ecfp4,0.4295,0.2778,0.1277,0.557,-0.2937,-0.3147,6,6,8,-2
+ChemBERTa,deep,smiles,0.4077,0.2753,0.4565,0.7283,-0.039,-0.2557,7,7,1,6
+GCN,deep,graph,0.3927,0.2578,0.3476,0.6638,-0.2061,-0.1195,8,8,3,5

@@ -1,0 +1,10 @@
+step,criterion,removed,remaining
+N0,rows in PubChem AID 1963597,0,903
+N1,no numeric half-life,3,900
+N2,no SMILES,0,900
+N3,SMILES does not parse (RDKit),0,900
+N4,metal inside the parent fragment,0,900
+N5,parent still charged after uncharging,1,899
+N6,no canonical parent,0,899
+N7,collapse duplicate parents (mean),0,899
+N8,also present in v2_strict,5,894

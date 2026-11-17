@@ -1,0 +1,25 @@
+# Exact versions of the CPU analysis environment that produced the released
+# tables and figures. requirements.txt gives compatible floors; this file
+# records what actually ran, so a reader who wants bit-identical output can
+# reproduce the environment rather than a compatible one.
+numpy==2.4.6
+pandas==3.1.0
+scipy==1.17.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+rdkit==2026.9.1
+statsmodels==0.15.0
+python-docx==1.2.0
+#
+# The benchmark itself ran on a Google Cloud Deep Learning VM image
+# (pytorch-2-9-cu129-ubuntu-2404-nvidia-580). Its PyTorch build is recorded
+# per run in results/full-v2-strict.csv:
+#
+#   torch==2.9.1+cu129
+#   platform  Linux-7.0.0-1014-gcp-x86_64-with-glibc2.39
+#
+# lightgbm, optuna and transformers were installed on that image from PyPI at
+# run time under the floors in vm/requirements-vm.txt; their exact resolved
+# versions were not captured in the run record, so they are left unpinned here
+# rather than guessed. Re-running the benchmark is not needed to reproduce any
+# table or figure: the per-fold results and per-compound predictions ship.

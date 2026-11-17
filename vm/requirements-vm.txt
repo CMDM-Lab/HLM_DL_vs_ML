@@ -1,0 +1,26 @@
+# Extra packages for the GCP Deep Learning VM image
+#   pytorch-2-9-cu129-ubuntu-2404-nvidia-580
+#
+# PyTorch, CUDA and the NVIDIA driver ship with the image. Do NOT install or
+# upgrade torch here: pip would replace the CUDA-matched build with a generic
+# wheel and the L4 would stop being used. (google VM/CLAUDE.md section 7.)
+#
+# numpy, pandas, scipy and scikit-learn are present on the image; they are
+# listed with lower bounds only so pip leaves the existing versions alone
+# unless they are too old.
+#
+# lightgbm: the early-stopping call in src/hlm_models.py works on either the
+# old eval_set= signature or the eval_X=/eval_y= one introduced in 4.6, so any
+# 4.x is fine; the floor is only there to guarantee the callbacks API.
+
+rdkit>=2024.3.1
+lightgbm>=4.3.0
+optuna>=3.6.0
+transformers>=4.40.0
+safetensors>=0.4.0
+psutil>=5.9.0
+
+numpy>=1.24
+pandas>=2.0
+scipy>=1.11
+scikit-learn>=1.3

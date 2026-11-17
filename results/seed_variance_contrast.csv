@@ -1,0 +1,6 @@
+model_seed,deep_mean,classical_mean,contrast,top_family,chemberta_rho,chemberta_rank
+20261027,0.3807,0.2541,0.1267,ChemBERTa,0.4565,1
+20261028,0.3809,0.2673,0.1136,ChemBERTa,0.4311,1
+20261029,0.3898,0.2553,0.1345,ChemBERTa,0.4504,1
+20261030,0.3865,0.2617,0.1248,ChemBERTa,0.443,1
+20261031,0.3822,0.2699,0.1123,DMPNN,0.427,2

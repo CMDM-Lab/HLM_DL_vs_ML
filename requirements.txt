@@ -1,0 +1,13 @@
+# Analysis and figures (CPU only). Deep-model training additionally needs
+# torch; see vm/requirements-vm.txt for the GPU environment that ran the
+# benchmark.
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+matplotlib>=3.8
+rdkit>=2023.9
+lightgbm>=4.3
+optuna>=3.5
+statsmodels>=0.14
+python-docx>=1.1
