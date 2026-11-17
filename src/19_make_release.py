@@ -166,7 +166,11 @@ def pin_source_records():
         return None
     dst = REL / "data" / "raw" / "chembl37_T12_hr.json.gz"
     dst.parent.mkdir(parents=True, exist_ok=True)
-    with src.open("rb") as fi, gzip.open(dst, "wb", compresslevel=9) as fo:
+    # mtime=0 keeps the archive byte-identical between rebuilds; the default
+    # stamps the current time into the gzip header, which makes this 2.4 MB
+    # blob look modified on every run and re-upload itself on every push.
+    with src.open("rb") as fi, dst.open("wb") as raw, \
+            gzip.GzipFile(fileobj=raw, mode="wb", compresslevel=9, mtime=0) as fo:
         shutil.copyfileobj(fi, fo)
     return dst.stat().st_size
 
@@ -184,7 +188,7 @@ with learning curves, external validation and measured compute cost.
 | | Result |
 |---|---|
 | In domain (5x5 CV) | Classical ML beats deep learning by +0.047 r2 (95% CI +0.041 to +0.054) |
-| Why everything plateaus | All eight families mispredict the same compounds (mean residual r = 0.91); the best model reaches 86% of a 0.581 measurement ceiling |
+| Why everything plateaus | All eight families mispredict the same compounds (mean residual r = 0.91); the best model reaches {CEILING_PCT} of a {CEILING_R2} measurement ceiling |
 | At scale | Every family still improving at n = 4,453, but no deep family gains faster (0.0928 vs 0.0838 r2 per doubling, p = 0.24) |
 | Out of domain (NCATS) | The ranking **inverts**: deep leads by +0.129 Spearman rho; ChemBERTa goes from last to first |
 | Practical reading | A random or scaffold split ranks the families in close to the opposite order from a genuinely external set |
@@ -206,7 +210,7 @@ MANIFEST.csv path, size and SHA-256 prefix of every file here
 | File | Compounds | Purpose |
 |---|---|---|
 | `data/recurated_v2/HLM_v2_strict.csv` | 2,603 | the benchmark dataset; substrate concentration restricted to 0.1-3.0 uM |
-| `data/recurated_v2/HLM_v2_permissive.csv` | 6,959 | learning curves only; no concentration restriction |
+| `data/recurated_v2/HLM_v2_permissive.csv` | 6,959 | learning curves only; same 0.1-3.0 uM window, but a record is kept when no concentration is stated |
 | `data/HLM_ncats.csv` | 894 | external test set, PubChem AID 1963597 |
 
 Fold indices for both datasets and both split regimes are in
@@ -510,7 +514,21 @@ logs/
 
 
 def write_scaffolding():
+    # The README quotes the measurement ceiling.  It is read from the result
+    # table rather than typed in, so a re-estimate cannot leave the repository
+    # front page quoting a superseded value.
+    # NOTE step6_ceiling_v2_strict.csv holds the first, unfiltered estimate
+    # (0.581 over 106 compounds) that the revision superseded; the headline
+    # figure is the R15-filtered, duplicate-excluded one in the _ci table.
+    import csv as _csv
+    with open(RW / "results" / "step6_ceiling_v2_strict_ci.csv") as fh:
+        ceil = next(iter(_csv.DictReader(fh)))
+    subs = {"{CEILING_R2}": f"{float(ceil['ceiling_r2']):.3f}",
+            "{CEILING_PCT}": f"{float(ceil['pct_of_ceiling']):.0f}%"}
+
     for name, text in {**SCAFFOLD, **EXTRA}.items():
+        for k, v in subs.items():
+            text = text.replace(k, v)
         f = REL / name
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(text)
@@ -526,8 +544,15 @@ def main() -> int:
         if not args.force:
             print(f"{REL.relative_to(RW)} already exists; pass --force to rebuild")
             return 1
-        shutil.rmtree(REL)
-    REL.mkdir(parents=True)
+        # Once the release has been pushed, REL is a git working tree.  Wiping
+        # it wholesale would take .git with it -- and the sandbox refuses to
+        # unlink .git/config, so the delete fails half-way and leaves a
+        # mangled tree.  Clear the contents and leave the repository metadata.
+        for child in REL.iterdir():
+            if child.name == ".git":
+                continue
+            shutil.rmtree(child) if child.is_dir() else child.unlink()
+    REL.mkdir(parents=True, exist_ok=True)
 
     copied, missing = [], []
     for src, dst in FILES:
@@ -558,6 +583,9 @@ def main() -> int:
     # ---- manifest with checksums, so a download can be verified -------------
     rows = []
     for f in sorted(REL.rglob("*")):
+        # .git is the push history, not part of the release
+        if ".git" in f.relative_to(REL).parts:
+            continue
         if f.is_file():
             h = hashlib.sha256(f.read_bytes()).hexdigest()[:16]
             rows.append(dict(path=str(f.relative_to(REL)),

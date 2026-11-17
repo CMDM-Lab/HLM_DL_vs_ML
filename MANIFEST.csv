@@ -3,12 +3,12 @@ path,bytes,sha256_16
 CITATION.cff,984,3118b43dd3b09d63
 LICENSE,1131,406589276197dcfe
 LICENSE-DATA,588,0909ff74e2f971f5
-README.md,2710,a0a258ab5704b9d0
+README.md,2758,e6c125c90a0e876f
 data/HLM_ncats.csv,135654,354f76d5ae50bafb
 data/README.md,2065,fb5fbd6d930ce25f
 data/cv_splits_v2_permissive.json,3428651,4a7a520721763c6c
 data/cv_splits_v2_strict.json,1250647,f7cd3b8bb3b0c8c8
-data/raw/chembl37_T12_hr.json.gz,2409299,1fd3fe79934f35cd
+data/raw/chembl37_T12_hr.json.gz,2409299,4c1394e582413a34
 data/recurated_v2/HLM_v2_permissive.csv,2393618,556401018a9fc6fe
 data/recurated_v2/HLM_v2_strict.csv,936083,5f186c715916bb4c
 docs/assay_sources.md,4951,8f7f47bccdfd2137
@@ -499,7 +499,7 @@ src/14_analyse_leg10.py,10517,ccbdd3f100da90d2
 src/16_manuscript.py,51067,49d07b1afa84d8ea
 src/17_provenance_v2.py,5583,90522c9e82092152
 src/18_additional_file.py,27943,308a48945f4a873c
-src/19_make_release.py,25122,fbd6701910c9629d
+src/19_make_release.py,26846,83628ef0e49e906d
 src/20_figure2_benchmark.py,9479,3632ccfb1eca0b96
 src/21_residuals.py,3040,42d05752a4fb42d5
 src/25_analyse_budget10x.py,8581,2687120d30395999

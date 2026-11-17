@@ -9,7 +9,7 @@ with learning curves, external validation and measured compute cost.
 | | Result |
 |---|---|
 | In domain (5x5 CV) | Classical ML beats deep learning by +0.047 r2 (95% CI +0.041 to +0.054) |
-| Why everything plateaus | All eight families mispredict the same compounds (mean residual r = 0.91); the best model reaches 86% of a 0.581 measurement ceiling |
+| Why everything plateaus | All eight families mispredict the same compounds (mean residual r = 0.91); the best model reaches 69% of a 0.721 measurement ceiling |
 | At scale | Every family still improving at n = 4,453, but no deep family gains faster (0.0928 vs 0.0838 r2 per doubling, p = 0.24) |
 | Out of domain (NCATS) | The ranking **inverts**: deep leads by +0.129 Spearman rho; ChemBERTa goes from last to first |
 | Practical reading | A random or scaffold split ranks the families in close to the opposite order from a genuinely external set |
@@ -31,7 +31,7 @@ MANIFEST.csv path, size and SHA-256 prefix of every file here
 | File | Compounds | Purpose |
 |---|---|---|
 | `data/recurated_v2/HLM_v2_strict.csv` | 2,603 | the benchmark dataset; substrate concentration restricted to 0.1-3.0 uM |
-| `data/recurated_v2/HLM_v2_permissive.csv` | 6,959 | learning curves only; no concentration restriction |
+| `data/recurated_v2/HLM_v2_permissive.csv` | 6,959 | learning curves only; same 0.1-3.0 uM window, but a record is kept when no concentration is stated |
 | `data/HLM_ncats.csv` | 894 | external test set, PubChem AID 1963597 |
 
 Fold indices for both datasets and both split regimes are in
