@@ -26,7 +26,7 @@ figures/fig3_learning_curves.pdf,25171,abb740c6fa06cec9
 figures/fig3_learning_curves.png,184279,80c0d594841a7754
 figures/fig4_external_transfer.pdf,21797,886e121f2a23e52d
 figures/fig4_external_transfer.png,111860,a1067da50d302bc7
-manuscript/Supporting_Information.docx,56284,bc5f23d145d97ee2
+manuscript/Supporting_Information.docx,56282,783658511617f16a
 reproduce.sh,2757,49013d79e518b77d
 requirements-lock.txt,1077,6b2b3805bb45ab89
 requirements.txt,305,1e2723c47846bdf5
@@ -499,7 +499,7 @@ src/13_external_validation.py,9130,3b02a489f3115c17
 src/14_analyse_leg10.py,10517,ccbdd3f100da90d2
 src/16_manuscript.py,51067,49d07b1afa84d8ea
 src/17_provenance_v2.py,5583,90522c9e82092152
-src/18_additional_file.py,41980,420197011a0987f4
+src/18_additional_file.py,41794,ff8db6cec228a0b5
 src/19_make_release.py,27269,57f8fcb524e61d04
 src/20_figure2_benchmark.py,9479,3632ccfb1eca0b96
 src/21_residuals.py,3040,42d05752a4fb42d5

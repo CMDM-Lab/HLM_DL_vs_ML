@@ -147,6 +147,7 @@ SEC_ORDER = [
     "Residual agreement and error structure",
     "Learning curves",
     "External validation",
+    "Training cost",
     "Curation of the permissive dataset",
     "Graph-network featurization",
     "Hyperparameter search spaces",
@@ -281,8 +282,8 @@ def flush(data_ops, methods_ops):
             plan.append(("T", op[1], cap, op[3]))
     contents.extend(f"{lead.rstrip('. ')}  {text.split('. ')[0].rstrip('.')}"
                     for kind, text, lead in data_ops if kind == "P")
-    contents.append("Supplementary Methods  Passages moved from the Experimental "
-                    "Section of the main article")
+    contents.append("Supplementary Methods  Passages moved from the Methods "
+                    "section of the main article")
 
     def remap(text):
         """Rewrite body cross-references into the numbering just allocated."""
@@ -605,10 +606,7 @@ table(G15, f"Table S19. External validation repeated under "
            f"partition fixed at the published value. Seed "
            f"{int(RSEED.model_seed.min())} is the published refit, reused as a "
            f"reproduction control.")
-# Training cost has no heading of its own: the main text cites it between
-# the external-validation tables and the permissive curation funnel, so it
-# closes the external-validation section.
-H("A  External validation", 1)
+H("A  Training cost", 1)
 # The CPU column is the mean over the five folds of
 # results/step4_local_timing_summary_v2_strict.csv; the L4 column is the GPU
 # measurement recorded during the cloud run, kept as a table because the
@@ -640,7 +638,7 @@ DATA_OPS = [
 
 METHODS_OPS = [
     ("H", "Supplementary Methods", 1),
-    ("P", "Passages moved here from the Experimental Section of the main article "
+    ("P", "Passages moved here from the Methods section of the main article "
           "to keep the main text inside the length the journal calls typical. "
           "The text is unchanged.", None),
     ("P", "", "Interpreting the coefficient of determination"),
