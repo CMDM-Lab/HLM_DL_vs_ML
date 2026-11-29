@@ -58,4 +58,13 @@ PubChem (public domain); neither requires registration.
 
 ## Citation
 
-See `CITATION.cff`.
+See `CITATION.cff`. The manuscript is prepared for *Advanced Science*; the
+supporting document is `manuscript/Supporting_Information.docx` (Tables S1-S20)
+and the four supporting data files are released as Data S1-S4:
+
+| Supporting item | File |
+|---|---|
+| Data S1 | per-record removal log, strict dataset |
+| Data S2 | per-assay protocol record |
+| Data S3 | per-record removal log, permissive dataset |
+| Data S4 | cross-validation fold indices |

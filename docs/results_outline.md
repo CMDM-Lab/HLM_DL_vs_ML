@@ -1,6 +1,6 @@
 # Results outline — HLM half-life, ML vs DL
 
-*Journal of Cheminformatics, empirical research article. Every number below is
+*Advanced Science, research article. Every number below is
 read back from a saved result file; the source is named in brackets.*
 
 ---

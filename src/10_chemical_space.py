@@ -151,21 +151,29 @@ def main() -> int:
               f"below 0.4: {100*(g.nn_tanimoto < 0.4).mean():.1f} %")
 
     # ================================================================ figure
-    # 3 x 2 at 170 mm full-page width: Journal of Cheminformatics caps figure
-    # width at 170 mm, and a 2 x 3 layout forced a 10.5 in canvas whose text
-    # fell to ~4.6 pt once scaled to the column.
+    # 3 x 2 at 170 mm full-page width. Advanced Science sets no hard figure
+    # width, but 170 mm is the widest a figure is typeset at in the Advanced
+    # portfolio, and a 2 x 3 layout forced a 10.5 in canvas whose text fell to
+    # ~4.6 pt once scaled to the column.
     fig, axes = plt.subplots(3, 2, figsize=(6.69, 7.5))
 
     # (a) target distribution
     ax = axes[0, 0]
-    ax.hist(df.ln_t_half, bins=45, color="#5FA8A0", edgecolor="white", linewidth=0.3)
-    for v, lab in [(np.log(0.5), "0.5 h"), (np.log(1.0), "1 h")]:
+    counts, _, _ = ax.hist(df.ln_t_half, bins=45, color="#5FA8A0",
+                           edgecolor="white", linewidth=0.3)
+    # headroom so the threshold labels and the floor callout clear the bars
+    ax.set_ylim(top=counts.max() * 1.22)
+    top = ax.get_ylim()[1]
+    # 0.5 h sits to the LEFT of its line, 1 h to the right, so neither covers a bar
+    for v, lab, ha in [(np.log(0.5), "0.5 h", "right"), (np.log(1.0), "1 h", "left")]:
         ax.axvline(v, color=META_GREY, lw=0.7, ls="--")
-        ax.text(v, ax.get_ylim()[1] * 0.97, f" {lab}", fontsize=6, color=META_GREY, va="top")
+        ax.text(v, top * 0.99, f"{lab} " if ha == "right" else f" {lab}",
+                fontsize=6, color=META_GREY, va="top", ha=ha)
     floor = np.log(0.01667)
     n_floor = int((df.t_half_hr == 0.01667).sum())
     ax.annotate(f"assay floor, 1 min\n{n_floor} compounds ({100*n_floor/len(df):.1f} %)",
-                xy=(floor + 0.06, 110), xytext=(floor + 0.9, 98), fontsize=6,
+                xy=(floor + 0.04, counts.max() * 0.07),
+                xytext=(floor + 0.25, top * 0.90), fontsize=6,
                 color="#8C3A12", va="top",
                 arrowprops=dict(arrowstyle="->", lw=0.6, color="#8C3A12"))
     ax.set_xlabel("ln $t_{1/2}$  (h)")

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-"""Build Additional file 1 (supporting information) as a .docx.
+"""Build the Supporting Information document as a .docx.
 
-Journal of Cheminformatics requires that everything needed to reach the paper's
+Advanced Science requires that everything needed to reach the paper's
 conclusions is available without registration. This file carries the tables
 that are too long for the main text but are load-bearing for the claims:
 the full pairwise comparisons, the hyperparameter spaces actually searched,
@@ -11,8 +11,10 @@ Search spaces are recovered by introspection rather than transcribed: a
 recording stand-in for an Optuna trial captures each parameter's name, type and
 bounds as hlm_models asks for them, so the table cannot drift from the code.
 
-    python src/18_additional_file.py  ->  manuscript/Additional_file_1.docx
+    python src/18_additional_file.py  ->  manuscript/Supporting_Information.docx
 """
+import os
+import re
 from pathlib import Path
 import itertools
 import sys
@@ -24,7 +26,7 @@ from docx import Document
 from docx.shared import Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 
-RW = Path(__file__).resolve().parents[1]
+RW = Path(os.environ.get("HLM_SI_ROOT", Path(__file__).resolve().parents[1]))
 R = RW / "results"
 sys.path.insert(0, str(RW / "src"))
 
@@ -138,7 +140,54 @@ st.font.name, st.font.size = "Times New Roman", Pt(10)
 st.paragraph_format.space_after = Pt(5)
 
 
+SEC_ORDER = [
+    "Assay protocol reporting",
+    "Measurement ceiling",
+    "All pairwise comparisons, in domain",
+    "Residual agreement and error structure",
+    "Learning curves",
+    "External validation",
+    "Curation of the permissive dataset",
+    "Graph-network featurization",
+    "Hyperparameter search spaces",
+    "Error against distance to the training set",
+]
+
+_PRE, _SECS, _CUR = [], {}, None
+
+
 def H(text, level=1):
+    """A section heading opens (or re-opens) a buffered section."""
+    global _CUR
+    m = re.match(r"^A\d*\s+(.*)$", text)
+    if m:
+        _CUR = _SECS.setdefault(m.group(1), [])
+        return
+    (_CUR if _CUR is not None else _PRE).append(("H", text, level))
+
+
+def p(text, bold_lead=None):
+    (_CUR if _CUR is not None else _PRE).append(("P", text, bold_lead))
+
+
+def table(df, caption, fontsize=8):
+    (_CUR if _CUR is not None else _PRE).append(("T", df, caption, fontsize))
+
+
+def rich(runs):
+    """A paragraph whose runs carry their own italic flag: [(text, italic), ...]."""
+    (_CUR if _CUR is not None else _PRE).append(("R", runs))
+
+
+def title(text):
+    (_CUR if _CUR is not None else _PRE).append(("TT", text))
+
+
+def pagebreak():
+    (_CUR if _CUR is not None else _PRE).append(("B",))
+
+
+def _emit_H(text, level=1):
     h = doc.add_heading(text, level=level)
     for r in h.runs:
         r.font.color.rgb = RGBColor(0, 0, 0)
@@ -146,7 +195,7 @@ def H(text, level=1):
     return h
 
 
-def p(text, bold_lead=None):
+def _emit_P(text, bold_lead=None):
     q = doc.add_paragraph()
     q.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     if bold_lead:
@@ -155,8 +204,8 @@ def p(text, bold_lead=None):
     return q
 
 
-def table(df, caption, fontsize=8):
-    p(caption, bold_lead="")
+def _emit_T(df, caption, fontsize=8):
+    _emit_P(caption, bold_lead="")
     t = doc.add_table(rows=1, cols=len(df.columns))
     t.style = "Light Grid Accent 1"
     for j, c in enumerate(df.columns):
@@ -174,42 +223,95 @@ def table(df, caption, fontsize=8):
     doc.add_paragraph()
 
 
-# ===================================================================== CONTENT
-ti = doc.add_paragraph()
-r = ti.add_run("Additional file 1")
-r.bold = True
-r.font.size = Pt(14)
+def _emit_R(runs):
+    q = doc.add_paragraph()
+    q.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    for text, italic in runs:
+        q.add_run(text).italic = italic
+    return q
+
+
+def _emit_TT(text):
+    q = doc.add_paragraph()
+    r = q.add_run(text)
+    r.bold = True
+    r.font.size = Pt(14)
+    return q
+
+
+_EMIT = {"H": _emit_H, "P": _emit_P, "T": _emit_T, "R": _emit_R, "TT": _emit_TT,
+         "B": lambda: doc.add_page_break()}
+
+# Cross-references in the body text are written with the table numbers the
+# captions carry in this file; flush() rewrites both from the emitted order.
+_TBLREF = re.compile(r"Tables?\s+S\d+(?:\s*(?:and|,)\s*S\d+)*")
+
+
+def flush(data_ops, methods_ops):
+    """Write the document in Advanced Science order.
+
+    Sections come out in SEC_ORDER - the order in which the main text first
+    cites their tables, which is not the thematic order the code is written in,
+    because the Experimental Section sits after the Conclusion.  Table numbers
+    and the A-numbers of the section headings are allocated as they are emitted,
+    and the contents list is generated from the captions, so the three can never
+    drift apart.
+    """
+    missing = set(_SECS) - set(SEC_ORDER)
+    assert not missing, f"section not in SEC_ORDER: {missing}"
+    n_tbl, n_sec, contents, plan, old2new = 0, 0, [], [], {}
+    for sec in SEC_ORDER:
+        ops = _SECS.get(sec)
+        if not ops:
+            continue
+        n_sec += 1
+        plan.append(("H", f"A{n_sec}  {sec}", 1))
+        for op in ops:
+            if op[0] != "T":
+                plan.append(op)
+                continue
+            n_tbl += 1
+            m = re.match(r"^Table S(\d*)\.\s*", op[2])
+            assert m, f"caption does not start with a table label: {op[2][:60]}"
+            if m.group(1):
+                old2new[m.group(1)] = str(n_tbl)
+            cap = f"Table S{n_tbl}. {op[2][m.end():]}"
+            contents.append(f"Table S{n_tbl}  "
+                            + cap.split(". ", 1)[1].split(". ")[0].rstrip("."))
+            plan.append(("T", op[1], cap, op[3]))
+    contents.extend(f"{lead.rstrip('. ')}  {text.split('. ')[0].rstrip('.')}"
+                    for kind, text, lead in data_ops if kind == "P")
+    contents.append("Supplementary Methods  Passages moved from the Experimental "
+                    "Section of the main article")
+
+    def remap(text):
+        """Rewrite body cross-references into the numbering just allocated."""
+        return _TBLREF.sub(
+            lambda r: re.sub(r"S(\d+)",
+                             lambda t: "S" + old2new.get(t.group(1), t.group(1)),
+                             r.group(0)),
+            text)
+
+    def emit(ops):
+        for op in ops:
+            if op[0] == "P":
+                op = ("P", remap(op[1]), op[2])
+            elif op[0] == "R":
+                op = ("R", [(remap(t), i) for t, i in op[1]])
+            _EMIT[op[0]](*op[1:])
+
+    emit(_PRE)
+    _emit_H("Contents", 1)
+    for line in contents:
+        doc.add_paragraph(line, style="List Bullet")
+    emit(plan + list(data_ops) + list(methods_ops))
+title("Supporting Information")
 p("Supporting information for: Does deep learning pay off for human liver "
   "microsomal stability prediction? A benchmark of eight model families under "
   "equal tuning budgets")
 p("Pei-Hua Wang, Yue-Chen Jhong, Jia-Cheng Hong, Bo-Han Su, Yufeng Jane Tseng")
 
-H("Contents", 1)
-for line in [
-    "Table S1  Curation of the permissive dataset",
-    "Table S2  Atom and bond features for the graph networks",
-    "Table S3  Hyperparameter search spaces",
-    "Table S4  Residual correlation matrix",
-    "Table S5  Error against distance to the training set",
-    "Table S6  Error against decile of the target",
-    "Table S7  The compounds every family gets wrong",
-    "Table S8  Share of each decile that is consensus-hard",
-    "Table S9  The measurement ceiling under four inclusion rules",
-    "Table S10  Assay protocol reporting, all source assays",
-    "Table S11  All pairwise comparisons, random split",
-    "Table S12  All pairwise comparisons, scaffold split",
-    "Table S13  Learning-curve values",
-    "Table S14  External validation, per family",
-    "Table S15  All pairwise comparisons, external validation",
-    "Table S16  External ranking with the censored compounds dropped",
-    "Table S17  Naive baselines on the external set",
-    "Table S18  External performance inside and outside a Tanimoto 0.4 domain",
-    "Table S19  External validation over five model seeds",
-    "Additional files 2-5  Per-record removal logs, fold indices, per-assay protocol record",
-]:
-    doc.add_paragraph(line, style="List Bullet")
-
-H("A1  Curation of the permissive dataset", 1)
+H("A  Curation of the permissive dataset", 1)
 p("The permissive dataset keeps the same 0.1-3.0 uM substrate-concentration "
   "window but waives the requirement that a concentration be stated, so step "
   "R18 still removes compounds that fall outside it; it is used solely for the "
@@ -225,7 +327,7 @@ T["Removed"] = T["Removed"].map("{:,}".format)
 T["Remaining"] = T["Remaining"].map("{:,}".format)
 table(T, "Table S1. Curation funnel for the permissive dataset.")
 
-H("A2  Graph-network featurization", 1)
+H("A  Graph-network featurization", 1)
 p("Atom and bond feature vectors are built by src/05_featurize.py and are "
   "identical for the graph convolutional network and the directed "
   "message-passing network.")
@@ -247,7 +349,7 @@ T11 = pd.DataFrame(
     + [{"Vector": "bond", "Block": "total", "Dimensions": sum(d for _, d in _BOND)}])
 table(T11, "Table S2. Composition of the atom and bond feature vectors.")
 
-H("A3  Hyperparameter search spaces", 1)
+H("A  Hyperparameter search spaces", 1)
 p("Every family received an identical 120-second Optuna search per fold over "
   "the space below. The table is generated by introspecting the search "
   "functions in src/hlm_models.py, so it cannot drift from the code that ran. "
@@ -257,7 +359,7 @@ p("Every family received an identical 120-second Optuna search per fold over "
 table(search_spaces(), "Table S3. Hyperparameter search spaces, recovered from "
                        "the source by introspection.")
 
-H("A4  Residual agreement and error structure", 1)
+H("A  Residual agreement and error structure", 1)
 C = COR.reindex(index=ORDER, columns=ORDER).round(3).reset_index()
 C = C.rename(columns={C.columns[0]: ""})
 table(C, "Table S4. Pearson correlation of per-compound residuals between "
@@ -273,7 +375,9 @@ d.insert(0, "Decile", range(1, 11))
 d["err"] = d.err.map("{:.3f}".format)
 d["med"] = d.med.map("{:+.3f}".format)
 d.columns = ["Decile", "Mean |error| (ln units)", "Median ln t1/2"]
+H("A  Error against distance to the training set", 1)
 table(a, "Table S5. Error against distance to the training set.")
+H("A  Residual agreement and error structure", 1)
 table(d, "Table S6. Error against decile of the target.")
 
 CCON = pd.read_csv(R / "consensus_error_contrasts_v2_strict.csv")
@@ -328,7 +432,7 @@ table(D16, "Table S8. Share of each decile that is consensus-hard. Decile 1 "
            "is the fastest half-life and the least similar to the training set "
            "respectively. The target profile is U-shaped; the similarity "
            "profile declines monotonically.")
-H("A5  Measurement ceiling", 1)
+H("A  Measurement ceiling", 1)
 CSENS = pd.read_csv(R / "step6_ceiling_sensitivity_v2_strict.csv")
 _old = CSENS[CSENS.inclusion_rule == "no curation filter (as first reported)"].iloc[0]
 _r17 = CSENS[CSENS.inclusion_rule == "R15 window and R17b concordance"].iloc[0]
@@ -384,7 +488,7 @@ p(f"The {int(CEILCI.n_multi_assay_compounds)} replicated compounds are those "
   f"rest of the dataset. This ceiling is specific to this curation and must "
   f"be recomputed for any other. It is reproduced by src/31_ceiling_ci.py.")
 
-H("A6  Assay protocol reporting", 1)
+H("A  Assay protocol reporting", 1)
 p(f"The {int(PV.n_compounds):,} compounds of the strict dataset derive from "
   f"{int(PV.n_assays)} distinct ChEMBL assays described in "
   f"{int(PV.n_documents)} publications between {int(PV.year_min)} and "
@@ -415,15 +519,15 @@ ASSAY_TBL = pd.DataFrame([
          Percent=f"{100*AP.mentions_pooled.mean():.1f}%", Prefilter="\u2014"),
 ])
 table(ASSAY_TBL, "Table S10. Protocol fields recoverable from ChEMBL assay descriptions. "
-          "The per-assay table is Additional file 5.")
+          "The per-assay table is Data S2.")
 
-H("A7  All pairwise comparisons, in domain", 1)
+H("A  All pairwise comparisons, in domain", 1)
 p("Differences are paired by fold and tested with a one-sample t test on the "
   "25 per-fold differences of a regime. No multiplicity correction is applied; "
   "the 28 comparisons of a regime are reported in full so that any correction "
   "a reader prefers can be applied to the complete set.")
 table(pairwise("random"), "Table S11. Pairwise differences in test r2, random split.")
-doc.add_page_break()
+pagebreak()
 table(pairwise("scaffold"), "Table S12. Pairwise differences in test r2, scaffold split.")
 
 p(f"Multiplicity. Under Holm's step-down procedure "
@@ -431,7 +535,7 @@ p(f"Multiplicity. Under Holm's step-down procedure "
   f"and {int((RMUL[RMUL.regime=='scaffold'].p_holm < .05).sum())} of the 28 "
   f"scaffold-split pairwise comparisons in Tables S11 and S12 remain significant at "
   f"0.05; adjusted p values are in results/review_multiplicity.csv.")
-H("A8  Learning curves", 1)
+H("A  Learning curves", 1)
 G = LC.pivot_table(index="family", columns="fraction", values="r2").reindex(ORDER)
 G.columns = [f"n={int(LC[LC.fraction==c].n_train.median()):,}" for c in G.columns]
 G = G.round(3).reset_index().rename(columns={"family": "Family"})
@@ -439,7 +543,7 @@ G["r2 per doubling"] = [f"{LCS[LCS.family==f].slope.iloc[0]:.4f}" for f in ORDER
 table(G, "Table S13. Mean test r2 by training-set size over five folds, with the "
          "fitted slope per doubling of n.")
 
-H("A9  External validation", 1)
+H("A  External validation", 1)
 p(f"Metrics on {len(NC)} NCATS compounds, with 95% confidence intervals from "
   f"2,000 bootstrap resamples. One resample index is shared by all families so "
   f"that the pairwise contrasts in Table S15 are paired.")
@@ -501,18 +605,106 @@ table(G15, f"Table S19. External validation repeated under "
            f"partition fixed at the published value. Seed "
            f"{int(RSEED.model_seed.min())} is the published refit, reused as a "
            f"reproduction control.")
-H("Additional files 2-5", 1)
-p("Per-record removal log for the strict dataset, one row per excluded record "
-  "with its step and reason (gzip CSV).", bold_lead="Additional file 2. ")
-p("Per-record removal log for the permissive dataset (gzip CSV).",
-  bold_lead="Additional file 3. ")
-p("Cross-validation fold indices for both datasets and both split regimes, as "
-  "JSON lists of row indices, so that the exact partitions can be reproduced "
-  "without re-running the split code.", bold_lead="Additional file 4. ")
-p("Per-assay protocol record, one row per source assay with the parsed protocol "
-  "fields and publication year (CSV).", bold_lead="Additional file 5. ")
+# Training cost has no heading of its own: the main text cites it between
+# the external-validation tables and the permissive curation funnel, so it
+# closes the external-validation section.
+H("A  External validation", 1)
+# The CPU column is the mean over the five folds of
+# results/step4_local_timing_summary_v2_strict.csv; the L4 column is the GPU
+# measurement recorded during the cloud run, kept as a table because the
+# per-fold GPU timings in full-v2-strict.csv come from a different
+# measurement and do not reproduce it.  The assert below catches CPU drift.
+TC = pd.read_csv(R / "si_training_cost.csv")
+_TS = pd.read_csv(R / "step4_local_timing_summary_v2_strict.csv").set_index("family")
+for _, _r in TC.iterrows():
+    _k = {"D-MPNN": "DMPNN"}.get(_r["Family"], _r["Family"])
+    assert abs(float(_r["CPU fit (s)"]) - _TS.loc[_k, "fit_s_mean"]) < 0.1
+    assert abs(float(_r["CPU epochs"]) - _TS.loc[_k, "epochs_mean"]) < 0.05
+table(TC, "Table S. Training cost of the deep families, one fold of the strict "
+          "dataset. CPU is an 8-core allocation; L4 is one NVIDIA L4 on a "
+          "g2-standard-8. Speed-up tracks how well each model parallelizes "
+          "rather than its depth.")
+
+DATA_OPS = [
+    ("H", "Data S1\u2013S4", 1),
+    ("P", "Per-record removal log for the strict dataset, one row per excluded "
+          "record with its step and reason (gzip CSV).", "Data S1. "),
+    ("P", "Per-assay protocol record, one row per source assay with the parsed "
+          "protocol fields and publication year (CSV).", "Data S2. "),
+    ("P", "Per-record removal log for the permissive dataset (gzip CSV).",
+     "Data S3. "),
+    ("P", "Cross-validation fold indices for both datasets and both split "
+          "regimes, as JSON lists of row indices, so that the exact partitions "
+          "can be reproduced without re-running the split code.", "Data S4. "),
+]
+
+METHODS_OPS = [
+    ("H", "Supplementary Methods", 1),
+    ("P", "Passages moved here from the Experimental Section of the main article "
+          "to keep the main text inside the length the journal calls typical. "
+          "The text is unchanged.", None),
+    ("P", "", "Interpreting the coefficient of determination"),
+    ("R", [
+        ("It states how much of the spread in half-life inside the test set the model accounts for. An ", False),
+        ("r", True),
+        ("² of 0 means the model does no better than always predicting the fold's own mean, 1 means exact prediction, and a negative value means worse than that mean, which is why the negative external values are reported rather than suppressed. Because the denominator is the variance of the particular test set, ", False),
+        ("r", True),
+        ("² rises on a chemically diverse test set and falls on a narrow one; the values here are therefore comparable between families, which are scored on identical folds, but not against figures from other studies.", False),
+    ]),
+    ("P", "", "Rank-based metrics on the external set"),
+    ("R", [
+        ("On the external set the primary metrics are rank based, because 37.5% of its values are censored at the assay ceiling and the true half-lives behind them are unknown. Spearman's ", False),
+        ("ρ", True),
+        (" (scipy.stats.spearmanr) is the Pearson correlation of the ranks rather than the values: +1 if the model orders the compounds exactly as the assay does, 0 if the two orderings are unrelated, −1 if the order is reversed. It depends only on ordering, so ties among censored compounds cost it nothing. The area under the receiver-operating-characteristic curve (scikit-learn roc_auc_score) is computed with the censoring flag as the label and the predicted half-life as the score, and is the probability that a randomly chosen compound surviving the 120-minute incubation is given a higher predicted half-life than a randomly chosen compound that does not: 0.5 for ordering at chance, 1.0 for perfect separation.", False),
+    ]),
+    ("P", "", "Interpreting confidence intervals, p values and Cohen's d"),
+    ("R", [
+        ("A 95% confidence interval is the range of differences consistent with the data at that level; when it excludes zero the direction of the difference is established, and its width, not the point estimate alone, is what says how firm the result is. A ", False),
+        ("p", True),
+        (" value is the probability of a difference at least this large arising if the two families were in truth equally accurate; it is not the probability that they are equally accurate, and it carries no information about whether a difference of that size matters in practice. Cohen's ", False),
+        ("d", True),
+        (", used for the consensus-error subset, is the difference between two group means divided by their pooled standard deviation, so it measures a gap in units of the spread within the groups rather than in the units of the variable; values near 0.2 are conventionally called small, 0.5 medium and 0.8 large, and a d of 0.1 is a difference no reader would notice in practice even where it is statistically detectable.", False),
+    ]),
+    ("P", "", "The ECFP4 Tanimoto scale on this dataset"),
+    ("R", [
+        ("It runs from 0, when the molecules share no circular substructure of radius 2 or smaller and therefore no bit, to 1, when their bit patterns are identical. The scale is specific to the fingerprint, and for ECFP4 it sits lower than intuition suggests, so it is worth fixing with values from this dataset: two compounds drawn at random have a median similarity of 0.11 and 95% of such pairs fall below 0.19, whereas two compounds sharing a Bemis–Murcko scaffold have a median of 0.67 with 95% above 0.37 (20,000 and 5,080 pairs). Against that scale a value near 0.1 means two unrelated molecules, 0.4 and above means a shared scaffold, and 0.7 and above means a close analog. The medians reached in this work place the three settings on the same ruler: a test compound's nearest training neighbor is at 0.769 under the random split and 0.672 under the scaffold split, against 0.288 for the external set, which is why the last is described as out of domain. For the internal benchmark the pool is the union of the training and validation partitions of the fold in which the compound was tested, so the value is specific to that fold and a compound takes a different value in each repeat; for the external set the pool is the whole strict dataset.", False),
+    ]),
+    ("P", "", "Which replicate records enter the measurement ceiling"),
+    ("R", [
+        ("Which replicate records may contribute has to match the data in the denominator, which is the curated set, so two rules are applied and one is deliberately not. Step R15 bounds every record to 0.001–5.0 h and is applied per record, so every value in the curated set passed it and the replicate pool is filtered the same way. Two assay records reporting an identical value are one measurement indexed twice rather than two measurements, contribute no variance, and are dropped. Step R17b, which discards a compound whose replicates disagree by more than 15 minutes, is applied per compound and therefore only ever constrained compounds that had replicates; the 2,566 compounds resting on a single record were never required to agree with anything, so imposing R17b here would condition ", False),
+        ("σ", True),
+        ("² on an agreement the modeled data does not have. This ceiling is specific to a dataset: an earlier estimate of 0.534 computed on the 1,554-compound set used before re-curation, whose target variance was 2.004, does not transfer and is superseded by the value reported here.", False),
+    ]),
+    ("P", "", "Optuna time-out behaviour and trial-time clamping"),
+    ("R", [
+        ("Since Optuna's timeout stops new trials but cannot interrupt a running fit, a budget declared this way can be overrun by a family whose single fit is long; the number of boosting rounds for LightGBM was therefore fixed and controlled by early stopping on the validation partition rather than searched, which brought the worst-case overrun to within 3% for every family. Each trial's own time limit is clamped to the budget still remaining, so near the end of a short budget a fit can be truncated in a way it is not under a longer one; reconstructing the 120-second mark inside the 1,200-second searches reproduced the independent 120-second runs exactly for 27 of the 40 family-fold pairs, with 10 of the 13 differences falling on the two graph families.", False),
+    ]),
+    ("P", "", "Curation details"),
+    ("R", [
+        ("LargestFragmentChooser", True),
+        (" performs the desalting: counter-ions and every other smaller component of a multi-component record are dropped and the fragment count retained, so no separate salt list is used. 67 of the 2,603 share a stereochemistry-free skeleton with another entry. The 25 declared steps collapse to 19 execution labels because six are variants applied at the same point in the pipeline and are reported as R-numbers with letter suffixes in ", False),
+        ("Table 2", False),
+        (". That threshold is absolute, and on a log-distributed endpoint it is lenient at the unstable end, where a two-minute against six-minute disagreement is a three-fold error that passes, and strict at the stable end; a relative criterion would sit better with an analysis that is otherwise in log units, and the absolute rule is reported as applied. One row of ", False),
+        ("Table 2", False),
+        (" is a collapse rather than an exclusion: R17c merges the 122 surviving replicate records of a compound into a single averaged row, so those records are counted in the table's removal column but do not appear in the log, which is why the log holds 92,284 rows against a column total of 92,406.", False),
+    ]),
+    ("P", "", "The ChemBERTa checkpoint"),
+    ("R", [
+        ("The checkpoint's 199-task regression head is discarded, a single-output head is initialized on the pooled first (classification) token, and the whole encoder is fine-tuned rather than frozen.", False),
+    ]),
+    ("P", "", "Compute environment"),
+    ("R", [
+        ("All 400 benchmark combinations, the learning curves and the external validation ran on Google Cloud g2-standard-8 instances (8 vCPU, 32 GB, one NVIDIA L4) in us-central1, under a two-hour maximum run duration, with results checkpointed to Cloud Storage after every combination so that the campaign could be resumed across instances. Total cost was 14.7 GPU-hours for the main benchmark. CPU reference timings were measured on an 8-core allocation of an Apple M-series laptop. Curation and featurization ran locally under Python 3.11.17 with RDKit 2026.09.1, which reproduces the released canonical SMILES for all 2,603 compounds; model fitting ran on the Deep Learning VM image pytorch-2-9-cu129-ubuntu-2404-nvidia-580 with PyTorch 2.9.1+cu129, recorded in every row of the released results file, and the package floors given in the repository's requirements file.", False),
+    ]),
+    ("P", "", "Naive baselines on the external set"),
+    ("R", [
+        ("For the other six the negative sign reflects a 0.49 ln-unit shift between the training mean and the mean of these 559 uncensored compounds, which lie below it, so a model centered on the training distribution predicts too high; no model fitted to the former can anticipate that shift, and it is not an inability to order compounds. The shift is specific to the uncensored subset: across all 894 compounds the external mean sits 0.27 ln-units above the training mean instead. ", False),
+    ]),
+]
+
+flush(DATA_OPS, METHODS_OPS)
 
 (RW / "manuscript").mkdir(exist_ok=True)
-out = RW / "manuscript" / "Additional_file_1.docx"
+out = RW / "manuscript" / "Supporting_Information.docx"
 doc.save(out)
 print(f"[written] {out.relative_to(RW)} ({len(doc.tables)} tables)")

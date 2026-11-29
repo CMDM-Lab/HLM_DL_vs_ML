@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: If you use this dataset or code, please cite the article below.
 title: >-
-  Does deep learning pay off for human liver microsomal stability prediction?
-  A benchmark of eight model families under equal tuning budgets
+  Does Deep Learning Pay Off for Human Liver Microsomal Stability Prediction?
+  A Benchmark of Eight Model Families under Equal Tuning Budgets
 authors:
   - family-names: Wang
     given-names: Pei-Hua
@@ -24,10 +24,9 @@ keywords:
   - metabolic stability
   - human liver microsomes
   - ADME
-  - QSAR
   - deep learning
-  - benchmark
-  - applicability domain
+  - benchmarks
   - external validation
 license: MIT
-repository-code: "https://github.com/CMDM-Lab/HLM_DL_vs_ML"
+repository-code: "https://github.com/wangpeihua1231/HLM_DL_vs_ML"
+# Moves to https://github.com/CMDM-Lab/HLM_DL_vs_ML when ownership transfers.

@@ -1,0 +1,5 @@
+Family,CPU fit (s),L4 fit (s),Speed-up,CPU epochs,L4 epochs
+MLP,11.3,4.8,2.3,48.2,80
+GCN,82.9,9.9,8.4,79.6,54
+D-MPNN,217.0,10.5,20.7,87.0,76
+ChemBERTa,1064.0,26.4,40.3,33.4,34
