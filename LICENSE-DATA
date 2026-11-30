@@ -8,5 +8,5 @@ They are derived from two public sources that require no registration:
   PubChem AID 1963597 https://pubchem.ncbi.nlm.nih.gov/bioassay/1963597
                       public domain (US government work)
 
-Redistribution of the ChEMBL-derived records (data/raw/, data/HLM_v2_*.csv)
+Redistribution of the ChEMBL-derived records (data/raw/, data/curated/)
 remains subject to ChEMBL's share-alike terms.
