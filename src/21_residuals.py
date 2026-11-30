@@ -27,7 +27,7 @@ REPEATS, FOLDS = 5, 5
 
 
 def main() -> int:
-    D = pd.read_csv(RW / "data" / "recurated_v2" / f"HLM_{TAG}.csv")
+    D = pd.read_csv(RW / "data" / "curated" / f"HLM_{TAG}.csv")
     y = D.ln_t_half.to_numpy()
     splits = json.loads((RW / "data" / f"cv_splits_{TAG}.json").read_text())["splits"]
     families = sorted({f.name.split("__")[0] for f in PRED.glob("*.npy")})

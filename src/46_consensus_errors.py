@@ -58,7 +58,7 @@ def boot_d(a, b, rng):
 
 
 def main():
-    D = pd.read_csv(ROOT / "data" / "recurated_v2" / f"HLM_{TAG}.csv")
+    D = pd.read_csv(ROOT / "data" / "curated" / f"HLM_{TAG}.csv")
     y = D.ln_t_half.to_numpy()
     splits = json.loads((ROOT / "data" / f"cv_splits_{TAG}.json").read_text())["splits"]
     families = sorted({f.name.split("__")[0] for f in PRED.glob("*.npy")})

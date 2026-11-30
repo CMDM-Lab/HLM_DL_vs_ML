@@ -18,20 +18,20 @@ with learning curves, external validation and measured compute cost.
 
 ```
 data/        curated datasets, fold indices, and the pinned ChEMBL source records
-src/         curation, featurisation, benchmark, analysis and figure scripts
+src/         curation, featurisation, benchmark and analysis scripts
 vm/          scripts that ran the benchmark on Google Cloud GPU instances
 results/     every table behind every number in the paper
-figures/     Figures 1-4 as PNG and PDF
-docs/        curation protocol, split design, cloud run log, results outline
-MANIFEST.csv path, size and SHA-256 prefix of every file here
+MANIFEST.csv path, size and SHA-256 prefix of every file here (a static
+             listing; the script that built it typeset the release and is not
+             included)
 ```
 
 ## Datasets
 
 | File | Compounds | Purpose |
 |---|---|---|
-| `data/recurated_v2/HLM_v2_strict.csv` | 2,603 | the benchmark dataset; substrate concentration restricted to 0.1-3.0 uM |
-| `data/recurated_v2/HLM_v2_permissive.csv` | 6,959 | learning curves only; same 0.1-3.0 uM window, but a record is kept when no concentration is stated |
+| `data/curated/HLM_v2_strict.csv` | 2,603 | the benchmark dataset; substrate concentration restricted to 0.1-3.0 uM |
+| `data/curated/HLM_v2_permissive.csv` | 6,959 | learning curves only; same 0.1-3.0 uM window, but a record is kept when no concentration is stated |
 | `data/HLM_ncats.csv` | 894 | external test set, PubChem AID 1963597 |
 
 Fold indices for both datasets and both split regimes are in
@@ -45,10 +45,15 @@ conda env create -f environment.yml && conda activate hlm
 bash reproduce.sh            # see the file for the stage-by-stage order
 ```
 
-`reproduce.sh` regenerates every table and figure from the released results.
-Re-running the benchmark itself needs a GPU and about 15 GPU-hours; see
-`docs/cloud_run_relay.md`. Molecular graphs and fingerprints are not shipped
-because `src/05_featurize.py` rebuilds them in a few minutes.
+`reproduce.sh` regenerates every result table from the released results.
+Re-running the benchmark itself needs a GPU and about 15 GPU-hours; `vm/`
+holds the scripts that ran it. Molecular graphs and fingerprints are not
+shipped because `src/05_featurize.py` rebuilds them in a few minutes.
+
+This repository carries what is needed to reproduce the numbers, and nothing
+that only typesets them: the article, its Supporting Information and the
+figures are available from the journal, and the scripts that produced those
+documents are not included.
 
 ## Licence
 
@@ -58,13 +63,14 @@ PubChem (public domain); neither requires registration.
 
 ## Citation
 
-See `CITATION.cff`. The manuscript is prepared for *Advanced Science*; the
-supporting document is `manuscript/Supporting_Information.docx` (Tables S1-S20)
-and the four supporting data files are released as Data S1-S4:
+See `CITATION.cff`. The manuscript is prepared for *Advanced Science*. Its
+Supporting Information carries Tables S1-S20, and four supporting data files
+are released with the article as Data S1-S4; each is a copy of a file in this
+repository:
 
-| Supporting item | File |
+| Supporting item | File here |
 |---|---|
-| Data S1 | per-record removal log, strict dataset |
-| Data S2 | per-assay protocol record |
-| Data S3 | per-record removal log, permissive dataset |
-| Data S4 | cross-validation fold indices |
+| Data S1 | `results/recuration_v2_removal_log_strict.csv.gz` |
+| Data S2 | `results/step6_assay_provenance_v2_strict.csv` |
+| Data S3 | `results/recuration_v2_removal_log_permissive.csv.gz` |
+| Data S4 | `data/cv_splits_v2_strict.json` and `data/cv_splits_v2_permissive.json` |

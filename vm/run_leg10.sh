@@ -13,11 +13,11 @@
 #     ERROR: Destination URL must name an existing directory
 #     cat: /Users/.../hlm/vm/python_path: No such file or directory
 #     zsh: permission denied:            <- $(cat ...) expanded to nothing
-# poll_and_run.sh creates the VM, runs setup, launches this in tmux and
+# setup_vm.sh prepares the instance; launch this in tmux, which
 # deletes the VM afterwards:
 #
 #     RUN_SCRIPT=run_leg10.sh DONE_OBJ=results/full-v2-strict/leg10_DONE \
-#     MAX_LEGS=1 bash vm/poll_and_run.sh
+#     tmux new -d -s run 'bash vm/run_leg10.sh'
 #
 # Everything lands in the bucket; nothing is left only on the boot disk.
 

@@ -48,7 +48,7 @@ RDLogger.DisableLog("rdApp.*")
 
 RW = Path(os.environ.get("HLM_ROOT", "/Users/wangpeihua/Documents/HLM Claude Science"))
 CACHE = RW / "data" / "chembl_cache" / "rescope_T12_hr.json"
-OUTDIR = RW / "data" / "recurated_v2"
+OUTDIR = RW / "data" / "curated"
 RESULTS = RW / "results"
 
 ORGANIC = {"H", "B", "C", "N", "O", "F", "Si", "P", "S", "Cl", "Se", "Br", "I"}

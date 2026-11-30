@@ -142,16 +142,7 @@ d.to_csv("results/trial_${RUN_ID}.csv", index=False)
 print(f"merged {len(fs)} fold file(s), {len(d)} rows -> results/trial_${RUN_ID}.csv")
 PY
 
-"${PY}" src/09_trial_report.py \
-    --results "results/trial_${RUN_ID}.csv" \
-    --gpu-log "logs/gpu_${RUN_ID}.log" \
-    --started "${START}" \
-    --cpu-baseline "data/step4_local_timing_${TAG}.csv" \
-    --run-id "${RUN_ID}" --zone "${ZONE}" \
-    2>&1 | tee "results/report_${RUN_ID}.txt"
-
 gcloud storage cp "results/trial_${RUN_ID}.csv"   "${DEST}/" --quiet
-gcloud storage cp "results/report_${RUN_ID}.txt"  "${DEST}/" --quiet
 push
 
 echo

@@ -17,13 +17,13 @@
 #   -> 8 families x 5 folds = 40 fits, ~14.5 GPU-hours, ~9 legs, ~US$15
 #      (13.5 h for the search itself, +1.0 h for the budget-curve refits)
 #
-# RUN ON THE VM, not on your laptop. poll_and_run.sh launches it:
+# RUN ON THE VM, not on your laptop. Launch it in tmux after setup_vm.sh:
 #
 #   RUN_SCRIPT=run_budget10x.sh RUN_ID=budget10x-v2-strict \
-#   TOTAL=40 UNIT=fits MAX_LEGS=9 bash vm/poll_and_run.sh
+#   tmux new -d -s run 'bash vm/run_budget10x.sh'
 #
 # This is a thin wrapper around run_full.sh, which is already parameterised;
-# the wrapper exists because poll_and_run.sh starts the remote script through
+# the wrapper exists because the remote script is started through
 # ssh without forwarding environment variables.
 
 set -euo pipefail

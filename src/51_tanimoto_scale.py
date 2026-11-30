@@ -40,7 +40,7 @@ MAX_SCAFFOLD = 40
 
 
 def main():
-    D = pd.read_csv(ROOT / "data" / "recurated_v2" / "HLM_v2_strict.csv")
+    D = pd.read_csv(ROOT / "data" / "curated" / "HLM_v2_strict.csv")
     gen = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048)
     fps = [gen.GetFingerprint(Chem.MolFromSmiles(s)) for s in D.canonical_smiles]
 

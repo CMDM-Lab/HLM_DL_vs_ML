@@ -81,7 +81,7 @@ from rdkit.Chem import rdFingerprintGenerator
 RDLogger.DisableLog("rdApp.*")
 gen = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048)
 
-tr = pd.read_csv(RW / "data" / "recurated_v2" / "HLM_v2_strict.csv")
+tr = pd.read_csv(RW / "data" / "curated" / "HLM_v2_strict.csv")
 fp_tr = [gen.GetFingerprint(Chem.MolFromSmiles(s)) for s in tr.canonical_smiles]
 fp_ex = [gen.GetFingerprint(Chem.MolFromSmiles(s)) for s in ext.canonical_smiles]
 y_tr = tr.ln_t_half.to_numpy()

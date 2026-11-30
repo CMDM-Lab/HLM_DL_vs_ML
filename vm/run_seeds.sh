@@ -23,9 +23,9 @@
 # torch 2.9.1+cu129 on an L4. That device term is the same size as the seed
 # term this run exists to measure, so the two would be confounded.
 #
-# Launched from the laptop by poll_and_run.sh:
+# Launched on the instance, in tmux:
 #   RUN_SCRIPT=run_seeds.sh RUN_ID=seeds2-v2-strict \
-#   TOTAL=40 UNIT=refits MAX_LEGS=3 bash vm/poll_and_run.sh
+#   tmux new -d -s run 'bash vm/run_seeds.sh'
 
 set -euo pipefail
 

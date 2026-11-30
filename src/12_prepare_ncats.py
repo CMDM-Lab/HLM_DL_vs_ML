@@ -127,7 +127,7 @@ def main() -> int:
           f"({100*agg.censored.mean():.1f}%) - KEPT and flagged, not dropped")
 
     # ---- overlap with the training set --------------------------------------
-    tr = pd.read_csv(RW / "data" / "recurated_v2" / f"HLM_{args.train_tag}.csv")
+    tr = pd.read_csv(RW / "data" / "curated" / f"HLM_{args.train_tag}.csv")
     tr_keys = set()
     for s in tr.canonical_smiles:
         m = Chem.MolFromSmiles(s)

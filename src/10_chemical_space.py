@@ -64,11 +64,11 @@ def main() -> int:
                     help="dataset variant, e.g. v2_strict; selects features_<tag>.npz "
                          "and cv_splits_<tag>.json and suffixes every output")
     ap.add_argument("--dataset", default=None,
-                    help="compound CSV; defaults to data/recurated_v2/HLM_<tag>.csv")
+                    help="compound CSV; defaults to data/curated/HLM_<tag>.csv")
     args = ap.parse_args()
     suf = f"_{args.tag}" if args.tag else ""
     ds = Path(args.dataset) if args.dataset else (
-        RW / "data" / "recurated_v2" / f"HLM_{args.tag}.csv" if args.tag
+        RW / "data" / "curated" / f"HLM_{args.tag}.csv" if args.tag
         else RW / "data" / "HLM_clean_1554.csv")
 
     apply_figure_style()

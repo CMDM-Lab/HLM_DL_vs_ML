@@ -48,7 +48,7 @@ def _source_records():
 
 
 recs = _source_records()
-v2 = pd.read_csv(RW / "data" / "recurated_v2" / "HLM_v2_strict.csv")
+v2 = pd.read_csv(RW / "data" / "curated" / "HLM_v2_strict.csv")
 keep = set(v2.molecule_chembl_id)
 
 HLM = [r for r in recs

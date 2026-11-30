@@ -63,7 +63,7 @@ def _load_helpers():
 
 def main() -> int:
     m = _load_helpers()
-    S = pd.read_csv(RW / "data" / "recurated_v2" / "HLM_v2_strict.csv")
+    S = pd.read_csv(RW / "data" / "curated" / "HLM_v2_strict.csv")
 
     A = S.drop_duplicates("assay_chembl_id")[
         ["assay_chembl_id", "document_chembl_id", "assay_description"]].copy()
