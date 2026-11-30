@@ -1,38 +1,12 @@
 #!/usr/bin/env python
-"""
-Step 2 - Cross-validation splits.
-
-Design agreed 2026-10-24, following the protocol Reviewer 1 named. The reviewer wrote
-only "see Ash et al. ... follow the 5x5 cross validation procedure described therein";
-the work is "Practically Significant Method Comparison Protocols for Machine Learning in
-Small Molecule Drug Discovery", J Chem Inf Model 2025, 65, 9398-9411,
-doi 10.1021/acs.jcim.5c01609 (code at github.com/polaris-hub/polaris-method-comparison).
-Verified against the published PDF held at HLM/Practically Significant Method Comparison
-Protocols for Machine Learning in Small Molecule Drug Discovery.pdf.
-
-  * Repeated 5-fold cross-validation: 5 repeats x 5 folds = 25 evaluation folds.
-    No separate holdout - every compound is used for both training and testing.
-  * Two splitting regimes, run over the same 25-fold structure:
-        random    - StratifiedKFold on deciles of ln t1/2
-        scaffold  - StratifiedGroupKFold grouped on the Bemis-Murcko scaffold,
-                    so no scaffold is ever shared between train and test
-  * Inside each fold the training partition is split 80/20 into train/valid by
-    the same mechanism as the outer split. Hyperparameter search and early
-    stopping may see only `valid`; `test` is untouched until final scoring.
-
-Outputs (read-write root):
-    data/cv_splits.json      - explicit mol_id lists, the authoritative artefact
-    data/cv_splits.csv       - one column per fold, train/valid/test labels
-    results/step2_split_diagnostics.csv
-    figures/ (none; diagnostics are tabular)
-
-Usage:  python 04_make_splits.py
+"""Usage:  python 04_make_splits.py
 """
 from __future__ import annotations
 
 import argparse
 import json
 import sys
+import os
 from pathlib import Path
 
 import numpy as np
@@ -44,7 +18,7 @@ from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
 
 RDLogger.DisableLog("rdApp.*")
 
-RW = Path("/Users/wangpeihua/Documents/HLM Claude Science")
+RW = Path(os.environ.get("HLM_ROOT", Path(__file__).resolve().parents[1]))
 DEFAULT_CLEAN = RW / "data" / "HLM_clean_1554.csv"
 
 N_REPEATS, N_FOLDS, N_STRATA = 5, 5, 10
@@ -133,7 +107,7 @@ def diagnostics(df: pd.DataFrame, splits: dict) -> pd.DataFrame:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", default=str(DEFAULT_CLEAN))
-    ap.add_argument("--tag", default="", help="suffix for the output files, e.g. v2_strict")
+    ap.add_argument("--tag", default="", help="suffix for the output files, e.g. strict")
     args = ap.parse_args()
     tag = f"_{args.tag}" if args.tag else ""
     df = pd.read_csv(args.dataset)

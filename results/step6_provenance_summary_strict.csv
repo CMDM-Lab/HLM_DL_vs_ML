@@ -1,2 +1,2 @@
 dataset,n_compounds,n_assays,n_documents,year_min,year_max,years_known,n_albumin,n_protein_conc,n_incubation,pct_incubation,n_substrate,pct_substrate,pool_assays,pool_substrate,pct_pool_substrate,degenerate_assay,degenerate_n,degenerate_values
-v2_strict,2603,462,459,2005,2025,458,0,0,139,30.0866,460,99.5671,1975,799,40.4557,CHEMBL3882749,147,3
+strict,2603,462,459,2005,2025,458,0,0,139,30.0866,460,99.5671,1975,799,40.4557,CHEMBL3882749,147,3

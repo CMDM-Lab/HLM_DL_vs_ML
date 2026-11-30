@@ -19,7 +19,6 @@ with learning curves, external validation and measured compute cost.
 ```
 data/        curated datasets, fold indices, and the pinned ChEMBL source records
 src/         curation, featurisation, benchmark and analysis scripts
-vm/          scripts that ran the benchmark on Google Cloud GPU instances
 results/     every table behind every number in the paper
 MANIFEST.csv path, size and SHA-256 prefix of every file here (a static
              listing; the script that built it typeset the release and is not
@@ -30,8 +29,8 @@ MANIFEST.csv path, size and SHA-256 prefix of every file here (a static
 
 | File | Compounds | Purpose |
 |---|---|---|
-| `data/curated/HLM_v2_strict.csv` | 2,603 | the benchmark dataset; substrate concentration restricted to 0.1-3.0 uM |
-| `data/curated/HLM_v2_permissive.csv` | 6,959 | learning curves only; same 0.1-3.0 uM window, but a record is kept when no concentration is stated |
+| `data/curated/HLM_strict.csv` | 2,603 | the benchmark dataset; substrate concentration restricted to 0.1-3.0 uM |
+| `data/curated/HLM_permissive.csv` | 6,959 | learning curves only; same 0.1-3.0 uM window, but a record is kept when no concentration is stated |
 | `data/HLM_ncats.csv` | 894 | external test set, PubChem AID 1963597 |
 
 Fold indices for both datasets and both split regimes are in
@@ -46,9 +45,12 @@ bash reproduce.sh            # see the file for the stage-by-stage order
 ```
 
 `reproduce.sh` regenerates every result table from the released results.
-Re-running the benchmark itself needs a GPU and about 15 GPU-hours; `vm/`
-holds the scripts that ran it. Molecular graphs and fingerprints are not
-shipped because `src/05_featurize.py` rebuilds them in a few minutes.
+Re-running the benchmark itself needs a GPU and about 15 GPU-hours. It was
+run on Google Cloud `g2-standard-8` instances (8 vCPU, 32 GB, one NVIDIA L4)
+with the package versions in `requirements-gpu.txt`; `src/08_benchmark.py` is
+the runner, and how the work is split across instances is left to whoever
+repeats it. Molecular graphs and fingerprints are not shipped because
+`src/05_featurize.py` rebuilds them in a few minutes.
 
 This repository carries what is needed to reproduce the numbers, and nothing
 that only typesets them: the article, its Supporting Information and the
@@ -70,7 +72,7 @@ repository:
 
 | Supporting item | File here |
 |---|---|
-| Data S1 | `results/recuration_v2_removal_log_strict.csv.gz` |
-| Data S2 | `results/step6_assay_provenance_v2_strict.csv` |
-| Data S3 | `results/recuration_v2_removal_log_permissive.csv.gz` |
-| Data S4 | `data/cv_splits_v2_strict.json` and `data/cv_splits_v2_permissive.json` |
+| Data S1 | `results/curation_removal_log_strict.csv.gz` |
+| Data S2 | `results/step6_assay_provenance_strict.csv` |
+| Data S3 | `results/curation_removal_log_permissive.csv.gz` |
+| Data S4 | `data/cv_splits_strict.json` and `data/cv_splits_permissive.json` |

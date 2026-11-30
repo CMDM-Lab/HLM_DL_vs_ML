@@ -1,29 +1,5 @@
 #!/usr/bin/env python
-"""
-Step 5 - The benchmark runner.
-
-Protocol
---------
-For every (regime, repeat, fold, family) combination:
-
-  1. Hyperparameter search with Optuna TPE, bounded by an EQUAL WALL-CLOCK
-     BUDGET that is identical for every family. The search scores candidates on
-     the fold's `valid` partition only. A cheap family completes many trials in
-     the budget and an expensive one completes few; that asymmetry is the
-     measurement, not a flaw in it.
-  2. Refit with the best configuration found and score once on `test`.
-  3. Record accuracy, the cost of the search, the cost of the single final fit,
-     epochs run, and peak memory.
-
-`test` is never seen during search or early stopping, so the protocol is
-leakage-free by construction. Seeds are fixed in advance and never tuned,
-answering the two procedural errors Reviewer 1 identified.
-
-Results are appended to the output CSV after every completed combination, so an
-interrupted run (or a VM that reaches its --max-run-duration) loses at most one
-fit, and --resume picks up where it stopped.
-
-Usage
+"""Usage
 -----
     python 08_benchmark.py --budget 120 --regimes random,scaffold
     python 08_benchmark.py --budget 120 --folds 5 --families GCN --resume   # trial
@@ -41,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-RW = Path(os.environ.get("HLM_ROOT", "/Users/wangpeihua/Documents/HLM Claude Science"))
+RW = Path(os.environ.get("HLM_ROOT", Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hlm_models as M  # noqa: E402
 
@@ -152,7 +128,7 @@ def main() -> int:
                     help="stop cleanly after the combination that crosses this "
                          "elapsed time; for 2-hour GCP VMs run as a relay")
     ap.add_argument("--device", default=None)
-    ap.add_argument("--tag", default="", help="dataset variant, e.g. v2_strict")
+    ap.add_argument("--tag", default="", help="dataset variant, e.g. strict")
     ap.add_argument("--budget-marks", default="",
                     help="comma-separated tuning budgets in seconds at which to "
                          "also score the best-so-far configuration, e.g. "

@@ -1,32 +1,5 @@
 #!/usr/bin/env python
-"""
-Step 0 - Scoping query: what would the thesis criteria yield from ChEMBL_37 today?
-
-The thesis dataset was extracted on 12 March 2021 (ChEMBL ~v28) and the criteria
-are recorded in prose in data_searching_protocol.docx. This script reimplements
-that funnel programmatically against the current release and reports the survivor
-count at every stage, so the decision to re-curate or not rests on a number
-rather than a guess.
-
-It is a COUNT, not a dataset build. Nothing downstream consumes its output; the
-point is to learn the yield before committing to a rebuild.
-
-The thesis funnel, as recorded in the protocol document:
-    human liver microsomes activity          359,595
-    t1/2 filter                                9,129
-    - wrong species                            8,579
-    - non-liver                                6,337
-    - t1/2 value not determined                5,590
-    - incorrect t1/2 unit label                5,583
-    - phase 2 (glucuronidation, UDPGA)         5,504
-    - human liver supersomes                   5,484
-    - measured without NADPH                   5,458
-    - in the presence of inhibitor             5,230
-    - duplicates (same SMILES and value)       4,920
-    then: concentration curation, 0.1-3 uM window, outlier and macrocycle
-    removal, ion stripping, metal exclusion  ->  1,557 compounds
-
-Usage:  python 00_rescope_chembl.py [--refresh]
+"""Usage:  python 00_rescope_chembl.py [--refresh]
 """
 from __future__ import annotations
 
@@ -43,7 +16,7 @@ import pandas as pd
 import socksio  # noqa: F401
 import urllib.request as urlreq
 
-RW = Path(os.environ.get("HLM_ROOT", "/Users/wangpeihua/Documents/HLM Claude Science"))
+RW = Path(os.environ.get("HLM_ROOT", Path(__file__).resolve().parents[1]))
 CACHE = RW / "data" / "chembl_cache" / "rescope_T12_hr.json"
 BASE = "https://www.ebi.ac.uk/chembl/api/data"
 

@@ -1,16 +1,7 @@
 #!/usr/bin/env python3
-"""Seed robustness of the external ranking inversion.
+"""Usage:
 
-Answers the review point that the published external refit used one seed, so
-its bootstrap intervals cover resampling of the 894 test compounds but not the
-stochasticity of training. Five model seeds share one fixed validation split,
-so the only varying term is initialisation and batch order.
-
-Input   results/seeds/seeds2-v2-strict.csv     (8 families x 5 seeds)
-        or a path given as argv[1]
-        results/external_validation_ncats.csv  (the published single refit)
-Output  results/seed_variance_summary.csv
-        results/seed_variance_contrast.csv
+    python src/34_seed_variance.py
 """
 from __future__ import annotations
 import pathlib
@@ -22,7 +13,7 @@ RW = pathlib.Path(__file__).resolve().parents[1]
 R = RW / "results"
 import sys
 SRC = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else \
-    R / "seeds" / "seeds2-v2-strict.csv"
+    R / "seeds" / "seeds2-strict.csv"
 PUB_SEED = 20261027
 
 S = pd.read_csv(SRC)

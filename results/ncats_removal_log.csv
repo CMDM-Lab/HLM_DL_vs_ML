@@ -3,8 +3,8 @@ N1,no numeric half-life,,,
 N1,no numeric half-life,,,
 N1,no numeric half-life,,,
 N5,parent still charged after uncharging,6099.0,CN(C)C1=CC2=C(C=C1)N=C3C=CC(=[N+](C)C)C=C3S2.[Cl-],120.0
-N8,also present in v2_strict,56929801.0,Cc1noc(C)c1-c1cc(O)cc(C(O)c2ccccc2)c1,46.16
-N8,also present in v2_strict,24826799.0,Cc1ccc(C(=O)Nc2ccc(CN3CCN(C)CC3)c(C(F)(F)F)c2)cc1C#Cc1cnc2cccnn12,120.0
-N8,also present in v2_strict,468595.0,CC[C@@H]([C@H](C)O)n1ncn(-c2ccc(N3CCN(c4ccc(OC[C@@H]5CO[C@@](Cn6cncn6)(c6ccc(F)cc6F)C5)cc4)CC3)cc2)c1=O,120.0
-N8,also present in v2_strict,4594.0,COc1ccc2nc([S+]([O-])Cc3ncc(C)c(OC)c3C)[nH]c2c1,120.0
-N8,also present in v2_strict,2722.0,Oc1c(Cl)cc(Cl)c2cccnc12,25.19
+N8,also present in the strict dataset,56929801.0,Cc1noc(C)c1-c1cc(O)cc(C(O)c2ccccc2)c1,46.16
+N8,also present in the strict dataset,24826799.0,Cc1ccc(C(=O)Nc2ccc(CN3CCN(C)CC3)c(C(F)(F)F)c2)cc1C#Cc1cnc2cccnn12,120.0
+N8,also present in the strict dataset,468595.0,CC[C@@H]([C@H](C)O)n1ncn(-c2ccc(N3CCN(c4ccc(OC[C@@H]5CO[C@@](Cn6cncn6)(c6ccc(F)cc6F)C5)cc4)CC3)cc2)c1=O,120.0
+N8,also present in the strict dataset,4594.0,COc1ccc2nc([S+]([O-])Cc3ncc(C)c(OC)c3C)[nH]c2c1,120.0
+N8,also present in the strict dataset,2722.0,Oc1c(Cl)cc(Cl)c2cccnc12,25.19

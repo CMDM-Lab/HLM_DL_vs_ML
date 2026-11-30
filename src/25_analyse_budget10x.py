@@ -1,16 +1,7 @@
 #!/usr/bin/env python3
-"""Analyse the 10x tuning-budget robustness run (RUN_ID=budget10x-v2-strict).
+"""Usage:
 
-Compares the 1,200 s tuning budget against the 120 s budget used for the main
-benchmark, fold-paired, and reconstructs the budget-response curve from the
-ten marks (120, 240, ..., 1200 s) recorded inside each 1,200 s search.
-
-Inputs  : results/full-v2-strict.csv              (main benchmark, 120 s)
-          results/budget10x/budget10x-v2-strict.csv
-          results/budget10x/curve_budget10x-v2-strict.csv
-Outputs : results/budget10x_consistency.csv
-          results/budget10x_paired.csv
-          results/budget10x_curve_summary.csv
+    python src/25_analyse_budget10x.py
 """
 from __future__ import annotations
 import pathlib
@@ -25,9 +16,9 @@ FAM_ORDER = ["SVR", "LGBM", "RF", "MLP", "DMPNN", "kNN", "ChemBERTa", "GCN"]
 KIND = {"SVR": "classical", "LGBM": "classical", "RF": "classical", "kNN": "classical",
         "MLP": "deep", "DMPNN": "deep", "ChemBERTa": "deep", "GCN": "deep"}
 
-main = pd.read_csv(RES / "full-v2-strict.csv")
-b10 = pd.read_csv(B10 / "budget10x-v2-strict.csv")
-curve = pd.read_csv(B10 / "curve_budget10x-v2-strict.csv")
+main = pd.read_csv(RES / "full-strict.csv")
+b10 = pd.read_csv(B10 / "budget10x-strict.csv")
+curve = pd.read_csv(B10 / "curve_budget10x-strict.csv")
 
 done = sorted(b10["fold"].unique())
 main120 = main[(main["regime"] == "random") & (main["fold"].isin(done))].copy()

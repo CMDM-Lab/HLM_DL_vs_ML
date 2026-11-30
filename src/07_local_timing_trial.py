@@ -1,21 +1,5 @@
 #!/usr/bin/env python
-"""
-Step 4c - Local five-fold timing trial.
-
-Purpose is BUDGET PLANNING, not publication. It measures what one tuned fit of
-each family costs on this machine, over five folds, so that the GCP run can be
-sized before the billing meter starts. The timings that go into the manuscript
-must come from the VM, on one fixed machine, because CPU and GPU numbers are
-only comparable when they come from the same host.
-
-Each family is fitted once per fold with a fixed, reasonable configuration - no
-hyperparameter search - so the number measured is the cost of a single fit.
-Early stopping on the validation partition decides the epoch count for the deep
-families, which is why epochs are reported alongside seconds.
-
-Outputs: results/step4_local_timing.csv, results/step4_local_timing_summary.csv
-
-Usage:  python 07_local_timing_trial.py [--families RF,LGBM,...] [--folds 5]
+"""Usage:  python 07_local_timing_trial.py [--families RF,LGBM,...] [--folds 5]
 """
 from __future__ import annotations
 
@@ -31,7 +15,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-RW = Path(os.environ.get("HLM_ROOT", "/Users/wangpeihua/Documents/HLM Claude Science"))
+RW = Path(os.environ.get("HLM_ROOT", Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(RW / "src"))
 import hlm_models as M  # noqa: E402
 
@@ -71,7 +55,7 @@ def main() -> int:
     ap.add_argument("--out", default="",
                     help="output CSV path; default results/step4_local_timing<tag>.csv")
     ap.add_argument("--regime", default="random")
-    ap.add_argument("--tag", default="", help="dataset variant, e.g. v2_strict")
+    ap.add_argument("--tag", default="", help="dataset variant, e.g. strict")
     ap.add_argument("--ceiling", type=float, default=None,
                     help="override the per-fit ceiling, seconds")
     args = ap.parse_args()

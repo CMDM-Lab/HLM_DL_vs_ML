@@ -1,24 +1,7 @@
 #!/usr/bin/env python
-"""Analyse leg 10: the learning curve and the NCATS external validation.
+"""Usage:
 
-Two questions the main benchmark could not answer:
-
-  1. Would more data change the verdict? The learning curve runs every family
-     at five training-set sizes with its configuration FROZEN from the main
-     run, so the only thing varying is n. If a deep family had a steeper slope,
-     "deep learning wins at scale" would be a live hypothesis.
-
-  2. Does the in-distribution ranking survive a move to a different chemical
-     region? The NCATS set sits almost entirely outside the training set's
-     ECFP4 neighbourhood (median nearest-neighbour Tanimoto 0.288), so this
-     is extrapolation rather than a harder split.
-
-Outputs
-    results/leg10_learning_curve_summary.csv
-    results/leg10_external_bootstrap.csv
-    results/leg10_internal_vs_external.csv
-    figures/fig3_learning_curves.{png,pdf}
-    figures/fig4_external_transfer.{png,pdf}
+    python src/14_analyse_leg10.py
 """
 from pathlib import Path
 import sys
@@ -41,7 +24,7 @@ SEED = 20261029
 
 # ---------------------------------------------------------------- learning curve
 def learning_curve():
-    d = pd.read_csv(RW / "results" / "learning_curve_v2_permissive.csv")
+    d = pd.read_csv(RW / "results" / "learning_curve_permissive.csv")
     d["log2n"] = np.log2(d.n_train)
     rows = []
     for f in ORDER:
@@ -211,7 +194,7 @@ def main():
     K.round(6).to_csv(RW / "results" / "leg10_external_contrasts.csv", index=False)
 
     E = pd.read_csv(RW / "results" / "external_validation_ncats.csv")
-    B = pd.read_csv(RW / "results" / "benchmark_summary_v2_strict.csv")
+    B = pd.read_csv(RW / "results" / "benchmark_summary_strict.csv")
     M = B[["family", "kind", "representation", "r2_random", "r2_scaffold"]].merge(
         E[["family", "spearman_all", "auc_ceiling", "r2_uncensored", "bias_ln"]], on="family")
     M["rank_internal"] = M.r2_random.rank(ascending=False).astype(int)

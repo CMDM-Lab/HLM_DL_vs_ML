@@ -1,24 +1,5 @@
 #!/usr/bin/env python
-"""
-Step 6a - Chemical space, scaffold diversity and applicability domain.
-
-Answers Reviewer 2 directly:
-
-    "No chemical space analysis is provided: scaffold diversity, physicochemical
-     property distributions, and applicability domain are absent. PCA analysis or
-     other details would give interesting insights into the dataset."
-
-Needs no benchmark results, so it can be completed independently of the VM run.
-
-Outputs
-    results/step6_properties.csv              per-compound physicochemical properties
-    results/step6_property_summary.csv        distribution summary for Methods
-    results/step6_property_target_corr.csv    Spearman of each property with ln t1/2
-    results/step6_scaffold_coverage.csv       cumulative scaffold coverage curve
-    results/step6_applicability_domain.csv    per-fold nearest-neighbour similarity
-    figures/fig1_dataset_characterisation.png/.pdf
-
-Usage:  python 10_chemical_space.py
+"""Usage:  python 10_chemical_space.py
 """
 from __future__ import annotations
 
@@ -37,7 +18,7 @@ from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
 from statsmodels.stats.multitest import multipletests
 
-RW = Path(os.environ.get("HLM_ROOT", "/Users/wangpeihua/Documents/HLM Claude Science"))
+RW = Path(os.environ.get("HLM_ROOT", Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from figstyle import apply_figure_style, META_GREY  # noqa: E402
 
@@ -61,7 +42,7 @@ def main() -> int:
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", default="",
-                    help="dataset variant, e.g. v2_strict; selects features_<tag>.npz "
+                    help="dataset variant, e.g. strict; selects features_<tag>.npz "
                          "and cv_splits_<tag>.json and suffixes every output")
     ap.add_argument("--dataset", default=None,
                     help="compound CSV; defaults to data/curated/HLM_<tag>.csv")

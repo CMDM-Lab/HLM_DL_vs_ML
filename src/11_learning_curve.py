@@ -1,33 +1,8 @@
 #!/usr/bin/env python
-"""
-Step 6b - Learning curves: does deep learning catch up as the dataset grows?
-
-This is the data-regime arm of the study and the reason the permissive dataset
-(6,959 compounds) exists. "Deep learning needs more data" is the most plausible
-reason a GNN might overtake gradient boosting on this endpoint, and it cannot be
-tested on 1,400 compounds because the curve runs out before the interesting range.
-
-Protocol
---------
-For each fold, the validation and test partitions are held BYTE-IDENTICAL while
-the training partition is subsampled to a series of fractions. Only the amount of
-training data changes, so the curve isolates the data-regime effect from every
-other source of variation.
-
-Hyperparameters are NOT re-tuned at each point. Each family uses one
-configuration, taken from the tuned result on the full training pool, and frozen
-across all sizes. Re-tuning at every point would multiply the cost by the tuning
-budget and would confound "more data helps" with "more data makes tuning easier".
-This is declared rather than hidden: the curve measures the effect of training-set
-size at a fixed model configuration.
-
-Subsampling is stratified on the ln t1/2 decile, so each reduced training set
-keeps the full target distribution.
-
-Usage
+"""Usage
 -----
-    python 11_learning_curve.py --tag v2_permissive --families RF,LGBM,MLP,GCN
-    python 11_learning_curve.py --tag v2_permissive --params results/benchmark_classical_v2_strict.csv
+    python 11_learning_curve.py --tag permissive --families RF,LGBM,MLP,GCN
+    python 11_learning_curve.py --tag permissive --params results/benchmark_classical_strict.csv
 """
 from __future__ import annotations
 
@@ -41,7 +16,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-RW = Path(os.environ.get("HLM_ROOT", "/Users/wangpeihua/Documents/HLM Claude Science"))
+RW = Path(os.environ.get("HLM_ROOT", Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hlm_models as M  # noqa: E402
 
@@ -123,7 +98,7 @@ def metrics(pred, obs) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tag", default="v2_permissive")
+    ap.add_argument("--tag", default="permissive")
     ap.add_argument("--families", default="RF,LGBM,MLP,GCN")
     ap.add_argument("--folds", type=int, default=5)
     ap.add_argument("--regime", default="random")

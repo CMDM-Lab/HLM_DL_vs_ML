@@ -1,9 +1,4 @@
-"""
-Publication figure mechanics for the HLM benchmark.
-
-Sets the role-mapped font ladder, outward ticks, frameless legends, 300 dpi
-output and Type-42 embedded fonts that Advanced Science (and most publishers)
-expect. Mechanics only - no house palette.
+"""Usage:
 
     from figstyle import apply_figure_style, FOCAL, CLASSICAL, DEEP
     apply_figure_style()

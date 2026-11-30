@@ -1,5 +1,5 @@
 # Analysis and figures (CPU only). Deep-model training additionally needs
-# torch; see vm/requirements-vm.txt for the GPU environment that ran the
+# torch; see requirements-gpu.txt for the GPU environment that ran the
 # benchmark.
 numpy>=1.26
 pandas>=2.1

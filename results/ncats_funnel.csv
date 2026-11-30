@@ -7,4 +7,4 @@ N4,metal inside the parent fragment,0,900
 N5,parent still charged after uncharging,1,899
 N6,no canonical parent,0,899
 N7,collapse duplicate parents (mean),0,899
-N8,also present in v2_strict,5,894
+N8,also present in the strict dataset,5,894

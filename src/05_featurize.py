@@ -1,34 +1,5 @@
 #!/usr/bin/env python
-"""
-Step 4a - Molecular representations, with featurisation cost measured.
-
-Feature-extraction time is reported separately from training time in this study,
-because for classical models on a dataset this small it is a large fraction of the
-total, and because it is the one cost a graph model and a fingerprint model do not
-share. Every representation is therefore timed here and the timings are written
-alongside the features.
-
-Representations
-    ecfp4     Morgan radius 2, 2048 bits, binary      -> RF, LightGBM, SVR, kNN, MLP
-    rdkit2d   all RDKit 2D descriptors, cleaned       -> classical families
-    maccs     MACCS keys, 167 bits                    -> classical families
-    graph     (atom features [n,79], edge index[2,2m]) -> GCN, D-MPNN
-    smiles    canonical SMILES strings                -> ChemBERTa
-
-The atom featurisation is byte-identical to the previously validated PyTorch graph
-model in HLM/new_codes/code/gnn.py -- same 44 atom types, same one-hot blocks -- so
-graph results remain comparable with the archived DeepChem fold results.
-
-Note on the dimension: that file's comment reads "# = 75", but 44 atom types + 11
-degree + 11 implicit valence + 2 scalars + 5 hybridisations + 1 aromatic + 5 total-H
-is 79, and the stored arrays are 79 wide. DeepChem's own ConvMolFeaturizer is 75-dim
-because it uses 40 atom types; this reimplementation extended the list and the comment
-was not updated. 79 is correct here and the two implementations still agree with each
-other, which is what comparability requires.
-
-Outputs:  data/features.npz, data/graphs.pkl, results/step4_featurisation_times.csv
-
-Usage:  python 05_featurize.py
+"""Usage:  python 05_featurize.py
 """
 from __future__ import annotations
 
@@ -36,6 +7,7 @@ import argparse
 import pickle
 import sys
 import time
+import os
 from pathlib import Path
 
 import numpy as np
@@ -45,7 +17,7 @@ from rdkit.Chem import Descriptors, MACCSkeys, rdFingerprintGenerator
 
 RDLogger.DisableLog("rdApp.*")
 
-RW = Path("/Users/wangpeihua/Documents/HLM Claude Science")
+RW = Path(os.environ.get("HLM_ROOT", Path(__file__).resolve().parents[1]))
 DEFAULT_CLEAN = RW / "data" / "HLM_clean_1554.csv"
 
 # --- atom featurisation, identical to new_codes/code/gnn.py -----------------

@@ -1,18 +1,5 @@
 #!/usr/bin/env python
-"""
-Step 4b - Model zoo: eight families behind one interface.
-
-    classical (CPU)            representation
-        RF        random forest            ecfp4
-        LGBM      LightGBM                 ecfp4
-        SVR       support vector, RBF      ecfp4
-        kNN       k nearest neighbours     ecfp4 (Jaccard metric)
-
-    deep (GPU where available)
-        MLP       deep net on fingerprints ecfp4
-        GCN       graph convolution        graph
-        DMPNN     directed message passing graph
-        ChemBERTa pretrained transformer   smiles
+"""Usage:
 
 Every family exposes the same two entry points:
 
@@ -47,7 +34,7 @@ import torch.nn.functional as F
 # GCP VM (or anywhere else) to point the same code at a different checkout.
 import os
 
-RW = Path(os.environ.get("HLM_ROOT", "/Users/wangpeihua/Documents/HLM Claude Science"))
+RW = Path(os.environ.get("HLM_ROOT", Path(__file__).resolve().parents[1]))
 
 # Local, self-contained copy prepared by src/prepare_chemberta.py from
 # DeepChem/ChemBERTa-77M-MTR. "77M" names the pretraining corpus (77 million
@@ -71,7 +58,7 @@ class Data:
 
 def load_data(tag: str = "") -> Data:
     """Load the cached representations. `tag` selects the dataset variant,
-    e.g. load_data("v2_strict") reads features_v2_strict.npz."""
+    e.g. load_data("strict") reads features_strict.npz."""
     import pandas as pd
     suf = f"_{tag}" if tag else ""
     f = np.load(RW / "data" / f"features{suf}.npz")

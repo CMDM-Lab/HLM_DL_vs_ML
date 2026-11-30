@@ -1,30 +1,6 @@
 #!/usr/bin/env python
-"""
-Step 7a - Prepare the NCATS HLM set (PubChem AID 1963597) as an external set.
-
-WHY THIS IS NOT ORDINARY EXTERNAL VALIDATION
---------------------------------------------
-Measured against our v2_strict training set, the NCATS compounds have a median
-nearest-neighbour Tanimoto of 0.288, with 89.6% below the 0.4 out-of-domain
-threshold. Our own random-split test folds sit at 0.776 and scaffold folds at
-0.689. NCATS is therefore not "a harder split" but a different region of
-chemical space, and predicting it is extrapolation. Expect every family to do
-badly; the informative question is whether the RANKING of families survives.
-
-Two further properties shape the evaluation, and both are handled here rather
-than hidden:
-  * 37.7% of the values sit at exactly 120.00 min, the assay ceiling. These are
-    right-censored, not measurements. They are KEPT and flagged, because
-    dropping them would remove every stable compound and leave a set that can
-    only probe the unstable half.
-  * The distribution is shifted: NCATS median 54 min against our 29 min, and
-    the censored block falls at the 89th percentile of our training targets.
-
-Standardisation reuses dissect() from 02_recurate_protocol_v2.py verbatim, so
-the external molecules pass through exactly the pipeline the training set did.
-
-Usage:
-    python 12_prepare_ncats.py [--train-tag v2_strict] [--ceiling-min 120]
+"""Usage:
+    python 12_prepare_ncats.py [--train-tag strict] [--ceiling-min 120]
     python 05_featurize.py --dataset data/HLM_ncats.csv --tag ncats
 """
 from __future__ import annotations
@@ -41,8 +17,9 @@ from rdkit import Chem, RDLogger
 from rdkit.Chem import DataStructs, rdFingerprintGenerator
 
 RDLogger.DisableLog("rdApp.*")
-RW = Path(os.environ.get("HLM_ROOT", "/Users/wangpeihua/Documents/HLM Claude Science"))
-RO_NEW = Path("/Users/wangpeihua/Documents/HLM model (new)/related models")
+RW = Path(os.environ.get("HLM_ROOT", Path(__file__).resolve().parents[1]))
+# The PubChem export is not redistributed here; point --source at your copy.
+RO_NEW = Path(os.environ.get("NCATS_SOURCE_DIR", "."))
 SRC = Path(__file__).resolve().parent
 
 
@@ -56,15 +33,15 @@ def _load(stem: str):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--train-tag", default="v2_strict")
+    ap.add_argument("--train-tag", default="strict")
     ap.add_argument("--ceiling-min", type=float, default=120.0,
                     help="assay ceiling in minutes; values here are right-censored")
     ap.add_argument("--source", default=str(RO_NEW / "AID_1963597_datatable_all.csv"))
     ap.add_argument("--metal-policy", default="parent", choices=["parent", "strict"])
     args = ap.parse_args()
 
-    v2 = _load("02_recurate_protocol_v2.py")
-    dissect = v2.dissect
+    cur = _load("02_curate_protocol.py")
+    dissect = cur.dissect
 
     log, funnel = [], []
 
@@ -94,7 +71,7 @@ def main() -> int:
     d = drop(d, d.hl_min.isna(), "N1", "no numeric half-life")
     d = drop(d, d.smiles_raw.isna(), "N2", "no SMILES")
 
-    # ---- standardisation, identical to protocol v2 ---------------------------
+    # ---- standardisation, identical to the curation protocol ---------------------------
     info = pd.DataFrame([dissect(s) for s in d.smiles_raw], index=d.index)
     d = pd.concat([d, info], axis=1)
     d = drop(d, ~d.parse_ok, "N3", "SMILES does not parse (RDKit)")

@@ -1,7 +1,7 @@
 {
  "protocol": "repeated 5x5 cross-validation, no holdout",
  "reference": "Ash JR, Wognum C, Rodriguez-Perez R, Aldeghi M, Cheng AC, Clevert D-A, Engkvist O, Fang C, Price DJ, Hughes-Oliver JM, Walters WP. J Chem Inf Model 2025, 65, 9398-9411. doi 10.1021/acs.jcim.5c01609",
- "dataset": "data/recurated_v2/HLM_v2_strict.csv",
+ "dataset": "data/curated/HLM_strict.csv",
  "n_compounds": 2603,
  "n_repeats": 5,
  "n_folds": 5,

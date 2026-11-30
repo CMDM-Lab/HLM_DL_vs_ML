@@ -2,7 +2,7 @@
 
 ## Columns
 
-`HLM_v2_strict.csv`, `HLM_v2_permissive.csv`
+`HLM_strict.csv`, `HLM_permissive.csv`
 
 | Column | Meaning |
 |---|---|
@@ -25,12 +25,12 @@
 |---|---|
 | `censored` | `True` when the measurement hit the 120-minute assay ceiling (335 of 894) |
 | `spread_min` | spread between replicate measurements, in minutes |
-| `nn_tanimoto` | ECFP4 Tanimoto to the nearest compound in `HLM_v2_strict.csv` |
+| `nn_tanimoto` | ECFP4 Tanimoto to the nearest compound in `HLM_strict.csv` |
 | `cid` | PubChem compound identifier |
 
 ## Fold indices
 
-`cv_splits_v2_strict.json` and `cv_splits_v2_permissive.json` hold, under
+`cv_splits_strict.json` and `cv_splits_permissive.json` hold, under
 `splits`, one entry per `<regime>_r<repeat>_f<fold>` with `train`, `valid` and
 `test` lists of `mol_id` values. Five repeats of five folds for each of the
 `random` and `scaffold` regimes. Every compound appears in exactly one test
@@ -40,5 +40,5 @@ fold per repeat and regime; no compounds are held out.
 
 `raw/chembl37_T12_hr.json.gz` is the ChEMBL_37 response for all T1/2 activity
 records in hour units, as retrieved on 2026-10-25. It is the input to
-`src/02_recurate_protocol_v2.py` and is shipped so the curation can be replayed
+`src/02_curate_protocol.py` and is shipped so the curation can be replayed
 without querying ChEMBL, whose contents change between releases.

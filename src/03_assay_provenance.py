@@ -1,32 +1,5 @@
 #!/usr/bin/env python
-"""
-Step 1c - Assay provenance and inter-assay heterogeneity.
-
-Answers the data-provenance objections raised by both reviewers of the v3
-submission:
-
-  Reviewer 2: "the dataset aggregates ChEMBL data from multiple publications and
-               assay protocols, but the number of contributing publications,
-               distinct assay variants, and inter-assay variability are not
-               discussed, e.g. are data from assays with and without albumin
-               mixed?"
-  Reviewer 1: "As shown by Landrum and Riniker, combining data from different
-               sources in ChEMBL can be a source of significant systematic
-               error."
-
-Retrieves, for the curated compound set:
-  * every ChEMBL T1/2 activity record, to find compounds measured more than once
-  * the full assay record for each contributing assay (protocol description,
-    organism, tissue, BAO format, confidence score, source document)
-  * the document record for each contributing publication (journal, year, DOI)
-
-and then quantifies protocol heterogeneity and, where compounds are measured
-repeatedly, the observed inter-assay spread.
-
-All HTTP responses are cached under data/chembl_cache/ so the script is
-re-runnable offline and the retrieval is reproducible at a fixed date.
-
-Usage:  python 03_assay_provenance.py [--refresh]
+"""Usage:  python 03_assay_provenance.py [--refresh]
 """
 from __future__ import annotations
 
@@ -35,13 +8,14 @@ import json
 import re
 import sys
 import time
+import os
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import requests
 
-RW_ROOT = Path("/Users/wangpeihua/Documents/HLM Claude Science")
+RW_ROOT = Path(os.environ.get("HLM_ROOT", Path(__file__).resolve().parents[1]))
 CLEAN = RW_ROOT / "data" / "HLM_clean_1554.csv"
 CACHE = RW_ROOT / "data" / "chembl_cache"
 RESULTS = RW_ROOT / "results"

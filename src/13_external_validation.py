@@ -1,37 +1,6 @@
 #!/usr/bin/env python
-"""
-Step 7b - External validation on the NCATS set (PubChem AID 1963597).
-
-WHAT IS MEASURED, AND WHY NOT r2
---------------------------------
-The external set is out of domain (median nearest-neighbour Tanimoto 0.288,
-90% below 0.4) and 37.6% of its values are right-censored at the 120 min assay
-ceiling. Two consequences decide the metrics:
-
-  * Censoring creates a third of the set as ties at one value. Rank statistics
-    absorb that; squared error does not.
-  * The distribution is shifted (NCATS median 54 min, training 29 min), so a
-    systematic offset would destroy r2 while leaving ranking intact. Reporting
-    both separates "ranks compounds correctly" from "predicts the right
-    number", and that separation is itself a result.
-
-PRIMARY    Spearman rho over all compounds; AUC for "reaches the ceiling",
-           which uses the censoring as a label instead of fighting it.
-SECONDARY  r2 and RMSE on the uncensored subset only, reported WITH the
-           selection bias stated: discarding the censored block discards every
-           stable compound, so that subset probes only the unstable half.
-
-PROTOCOL
-Each family is refitted ONCE on the whole training set using the configuration
-frozen from the benchmark (median-performing fold, not the best - picking the
-minimum of 25 validation RMSEs is a winner's-curse selection). Deep families
-need a validation signal for early stopping, so a fixed 20% stratified slice of
-the training set is held out for that purpose only; it is identical across
-families so no family gets more data than another.
-
-Usage:
-    python 13_external_validation.py --train-tag v2_strict \
-        --params results/full-v2-strict.csv
+"""Usage:
+    python 13_external_validation.py --train-tag strict         --params results/full-strict.csv
 """
 from __future__ import annotations
 
@@ -46,7 +15,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-RW = Path(os.environ.get("HLM_ROOT", "/Users/wangpeihua/Documents/HLM Claude Science"))
+RW = Path(os.environ.get("HLM_ROOT", Path(__file__).resolve().parents[1]))
 SRC = Path(__file__).resolve().parent
 sys.path.insert(0, str(SRC))
 import hlm_models as M  # noqa: E402
@@ -74,7 +43,7 @@ def concat_data(A, B):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--train-tag", default="v2_strict")
+    ap.add_argument("--train-tag", default="strict")
     ap.add_argument("--ext-tag", default="ncats")
     ap.add_argument("--params", default=None,
                     help="completed benchmark CSV supplying the frozen configurations")

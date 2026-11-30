@@ -1,32 +1,7 @@
 #!/usr/bin/env python
-"""
-Step 1 (protocol v2) - Re-curation with the two reordering changes agreed 2026-10-26.
-
-Changes relative to src/01_recurate_chembl.py, both motivated in docs/10_protocol_v2.md:
-
-  CHANGE 1  The metal test now runs BEFORE counter-ion stripping, and is location-aware:
-            a metal in a SEPARATE FRAGMENT (a counter-ion) is stripped and the organic
-            parent kept; a metal INSIDE THE PARENT is grounds to discard the whole
-            molecule. The original order (strip ions, then look for metals) left the
-            metal step unable to see any metal that arrived as a counter-ion, which is
-            nearly all of them.
-            `--metal-policy strict` restores the literal swap, discarding any record whose
-            raw structure contains a metal anywhere. On ChEMBL_37 that costs 4 compounds,
-            all ordinary sodium salts, and gains nothing - the pool has no organometallics.
-
-  CHANGE 2  Standardisation (desalting, neutralisation) now runs BEFORE de-duplication.
-            Previously a hydrobromide, a hydrochloride and a free base of one compound
-            were three distinct strings and so three distinct "compounds". 25 parents in
-            the pool are represented by more than one raw form, and 9 of those have raw
-            forms disagreeing by more than 15 minutes - conflicts that the divergence rule
-            can only catch once the structures have been standardised.
-
-Steps are numbered R1-R19 in execution order; each carries the originating letter from
-data_searching_protocol.docx so the mapping to the published protocol stays auditable.
-
-Usage:
-    python 02_recurate_protocol_v2.py                        # both windows
-    python 02_recurate_protocol_v2.py --window strict --metal-policy strict
+"""Usage:
+    python 02_curate_protocol.py                        # both windows
+    python 02_curate_protocol.py --window strict --metal-policy strict
 """
 from __future__ import annotations
 
@@ -46,7 +21,7 @@ from rdkit.Chem.Scaffolds import MurckoScaffold
 
 RDLogger.DisableLog("rdApp.*")
 
-RW = Path(os.environ.get("HLM_ROOT", "/Users/wangpeihua/Documents/HLM Claude Science"))
+RW = Path(os.environ.get("HLM_ROOT", Path(__file__).resolve().parents[1]))
 CACHE = RW / "data" / "chembl_cache" / "rescope_T12_hr.json"
 OUTDIR = RW / "data" / "curated"
 RESULTS = RW / "results"
@@ -145,7 +120,7 @@ def dissect(smiles: str) -> dict:
 
 def run(window: str, metal_policy: str) -> dict:
     print("=" * 84)
-    print(f"PROTOCOL v2  --  concentration window: {window.upper()}  "
+    print(f"CURATION PROTOCOL  --  concentration window: {window.upper()}  "
           f"|  metal policy: {metal_policy.upper()}")
     print("=" * 84)
     A = pd.DataFrame(json.loads(CACHE.read_text()))
@@ -273,13 +248,13 @@ def run(window: str, metal_policy: str) -> dict:
 
     tag = window if metal_policy == "parent" else f"{window}_metalstrict"
     OUTDIR.mkdir(parents=True, exist_ok=True)
-    out = OUTDIR / f"HLM_v2_{tag}.csv"
+    out = OUTDIR / f"HLM_{tag}.csv"
     clean.to_csv(out, index=False)
 
     funnel = pd.DataFrame(F.steps + G.steps)
     funnel.insert(0, "window", window)
     funnel.insert(1, "metal_policy", metal_policy)
-    funnel.to_csv(RESULTS / f"recuration_v2_funnel_{tag}.csv", index=False)
+    funnel.to_csv(RESULTS / f"curation_funnel_{tag}.csv", index=False)
 
     rem = pd.concat(F.removed + G.removed, ignore_index=True)
     cols = [c for c in ["record_id", "molecule_chembl_id", "assay_chembl_id",
@@ -288,7 +263,7 @@ def run(window: str, metal_policy: str) -> dict:
                         "n_fragments", "raw_has_metal", "parent_has_metal",
                         "assay_description", "removal_step", "removal_origin_letter",
                         "removal_reason"] if c in rem.columns]
-    rem[cols].to_csv(RESULTS / f"recuration_v2_removal_log_{tag}.csv.gz",
+    rem[cols].to_csv(RESULTS / f"curation_removal_log_{tag}.csv.gz",
                      index=False, compression="gzip")
 
     print(f"\nFINAL: {len(clean)} compounds")
@@ -298,8 +273,8 @@ def run(window: str, metal_policy: str) -> dict:
           f"{clean.assay_chembl_id.nunique()} | documents {clean.document_chembl_id.nunique()}")
     print(f"   class balance {clean.class_3.value_counts().to_dict()}")
     print(f"[written] {out}")
-    print(f"[written] results/recuration_v2_funnel_{tag}.csv ({len(funnel)} steps)")
-    print(f"[written] results/recuration_v2_removal_log_{tag}.csv.gz ({len(rem)} rows)")
+    print(f"[written] results/curation_funnel_{tag}.csv ({len(funnel)} steps)")
+    print(f"[written] results/curation_removal_log_{tag}.csv.gz ({len(rem)} rows)")
     return {"window": window, "metal_policy": metal_policy, "n": len(clean), "path": str(out)}
 
 

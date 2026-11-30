@@ -1,14 +1,5 @@
 #!/usr/bin/env python
-"""Derive the per-compound residual tables from the saved predictions.
-
-These two tables carry the paper's strongest claim - that every model family
-mispredicts the same compounds - and they were originally produced in an
-interactive session, leaving no script a reader could run. Everything here is
-recomputed from the released prediction arrays, the fold indices and the
-dataset.
-
-    results/benchmark_residual_correlation_v2_strict.csv   8 x 8 matrix
-    results/benchmark_per_compound_error_v2_strict.csv     one row per compound
+"""Usage:
 
     python src/21_residuals.py
 """
@@ -21,8 +12,8 @@ import pandas as pd
 
 RW = Path(Path(__file__).resolve().parents[1])
 R = RW / "results"
-PRED = R / "predictions_full_v2_strict"
-TAG = "v2_strict"
+PRED = R / "predictions_full_strict"
+TAG = "strict"
 REPEATS, FOLDS = 5, 5
 
 

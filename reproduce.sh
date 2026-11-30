@@ -11,33 +11,33 @@ set -euo pipefail
 export HLM_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo "--- 1. curation (ChEMBL records -> curated datasets)"
-# python src/02_recurate_protocol_v2.py --window both
+# python src/02_curate_protocol.py --window both
 
 echo "--- 2. splits"
-# python src/04_make_splits.py --dataset data/curated/HLM_v2_strict.csv --tag v2_strict
-# python src/04_make_splits.py --dataset data/curated/HLM_v2_permissive.csv --tag v2_permissive
+# python src/04_make_splits.py --dataset data/curated/HLM_strict.csv --tag strict
+# python src/04_make_splits.py --dataset data/curated/HLM_permissive.csv --tag permissive
 
 echo "--- 3. featurisation (rebuilds the graphs and fingerprints not shipped)"
-# python src/05_featurize.py --dataset data/curated/HLM_v2_strict.csv --tag v2_strict
-# python src/05_featurize.py --dataset data/curated/HLM_v2_permissive.csv --tag v2_permissive
+# python src/05_featurize.py --dataset data/curated/HLM_strict.csv --tag strict
+# python src/05_featurize.py --dataset data/curated/HLM_permissive.csv --tag permissive
 # python src/12_prepare_ncats.py
 
-echo "--- 4. benchmark   (GPU, ~15 h; see vm/run_full.sh)"
-# python src/08_benchmark.py --tag v2_strict --budget 120 \
+echo "--- 4. benchmark   (GPU, ~15 h; see requirements-gpu.txt)"
+# python src/08_benchmark.py --tag strict --budget 120 \
 #     --regimes random,scaffold --repeats 5 --folds 5
 
 echo "--- 5. learning curve and external validation  (GPU, ~1 h)"
-# python src/11_learning_curve.py --tag v2_permissive \
+# python src/11_learning_curve.py --tag permissive \
 #     --families RF,LGBM,SVR,kNN,MLP,GCN,DMPNN,ChemBERTa --folds 5 \
 #     --params results/benchmark/benchmark_per_fold.csv
-# python src/13_external_validation.py --train-tag v2_strict --ext-tag ncats \
+# python src/13_external_validation.py --train-tag strict --ext-tag ncats \
 #     --params results/benchmark/benchmark_per_fold.csv
 
 echo "--- 6. dataset characterisation and Figure 1"
-python src/10_chemical_space.py --tag v2_strict
+python src/10_chemical_space.py --tag strict
 
 echo "--- 7. where the assays came from"
-python src/17_provenance_v2.py
+python src/17_provenance.py
 
 echo "--- 7b. Tanimoto reference scale quoted in Methods"
 python src/51_tanimoto_scale.py

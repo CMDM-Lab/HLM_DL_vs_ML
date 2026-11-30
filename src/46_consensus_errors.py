@@ -1,28 +1,10 @@
 #!/usr/bin/env python3
-"""
-46_consensus_errors.py
-
-The manuscript reports that the eight families mispredict the same compounds
-(mean off-diagonal residual correlation 0.91) but never says which compounds
-those are.  This characterizes them.
-
-Per-family signed residuals are rebuilt from the saved prediction arrays
-exactly as src/21_residuals.py does: each compound sits in one test fold per
-repeat, so averaging its residual over the five repeats of the random split
-gives one value per compound per family.
-
-  consensus-hard = worst decile by mean absolute residual over the 8 families
-
-Reported: how many families independently rank each hard compound in their own
-worst decile, the signed direction of the error, and how the subset differs
-from the rest in target value, applicability-domain proximity, replicate
-support and twelve physicochemical properties.  Differences are quoted as
-Cohen's d with a 10,000-sample bootstrap interval.
+"""Usage:
 
     python src/46_consensus_errors.py
 
-Writes results/consensus_error_subset_v2_strict.csv (one row per compound) and
-results/consensus_error_contrasts_v2_strict.csv (one row per variable).
+Writes results/consensus_error_subset_strict.csv (one row per compound) and
+results/consensus_error_contrasts_strict.csv (one row per variable).
 """
 import json
 from pathlib import Path
@@ -32,8 +14,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 R = ROOT / "results"
-PRED = R / "predictions_full_v2_strict"
-TAG = "v2_strict"
+PRED = R / "predictions_full_strict"
+TAG = "strict"
 REPEATS, FOLDS = 5, 5
 DECILE = 0.90
 N_BOOT = 10_000

@@ -1,20 +1,7 @@
 #!/usr/bin/env python
-"""Assay provenance for the dataset actually benchmarked (v2_strict).
+"""Usage:
 
-The earlier audit (results/step1c_*.csv, docs/02_assay_provenance_report.md)
-was computed on the superseded 1,554-compound curation and reported 216 assays
-and 209 documents. v2_strict is a different set and must be described by its
-own numbers.
-
-One field needs care. The strict window keeps only records whose substrate
-concentration is stated and lies in 0.1-3.0 uM, so "substrate concentration is
-reported" is true for v2_strict almost by construction and says nothing about
-the literature. It is therefore reported for the pre-filter record pool as
-well, which is the population the curation drew from.
-
-Outputs
-    results/step6_assay_provenance_v2_strict.csv   one row per assay
-    results/step6_provenance_summary_v2_strict.csv one row, the headline counts
+    python src/17_provenance.py
 """
 from pathlib import Path
 import gzip
@@ -63,7 +50,7 @@ def _load_helpers():
 
 def main() -> int:
     m = _load_helpers()
-    S = pd.read_csv(RW / "data" / "curated" / "HLM_v2_strict.csv")
+    S = pd.read_csv(RW / "data" / "curated" / "HLM_strict.csv")
 
     A = S.drop_duplicates("assay_chembl_id")[
         ["assay_chembl_id", "document_chembl_id", "assay_description"]].copy()
@@ -80,13 +67,13 @@ def main() -> int:
     missing = [d for d in docs if d not in have or pd.isna(have.get(d))]
     if missing:
         print(f"fetching {len(missing)} document records from ChEMBL ...")
-        recs = m.cached("documents_v2_strict",
+        recs = m.cached("documents_strict",
                         lambda: m.fetch_many("document", missing))
         for r in recs:
             have[r["document_chembl_id"]] = r.get("year")
     A["year"] = A.document_chembl_id.map(have)
 
-    A.to_csv(R / "step6_assay_provenance_v2_strict.csv", index=False)
+    A.to_csv(R / "step6_assay_provenance_strict.csv", index=False)
 
     yrs = pd.to_numeric(pd.Series([have.get(d) for d in docs]), errors="coerce").dropna()
     n_assay, n_doc = len(A), len(docs)
@@ -117,7 +104,7 @@ def main() -> int:
             deg["degenerate_values"] = int(q.standard_value.nunique())
 
     out = pd.DataFrame([dict(
-        dataset="v2_strict",
+        dataset="strict",
         n_compounds=len(S), n_assays=n_assay, n_documents=n_doc,
         year_min=int(yrs.min()) if len(yrs) else None,
         year_max=int(yrs.max()) if len(yrs) else None,
@@ -132,7 +119,7 @@ def main() -> int:
         pct_pool_substrate=(100 * pool_sub / pool_n) if pool_n else None,
         **deg,
     )])
-    out.round(4).to_csv(R / "step6_provenance_summary_v2_strict.csv", index=False)
+    out.round(4).to_csv(R / "step6_provenance_summary_strict.csv", index=False)
     print(out.T.to_string(header=False))
     return 0
 

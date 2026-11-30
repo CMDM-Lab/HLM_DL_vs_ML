@@ -1,23 +1,11 @@
 #!/usr/bin/env python
-"""
-Prepare the pretrained ChemBERTa checkpoint as a self-contained local directory.
-
-Two problems make this necessary:
-
-  1. DeepChem/ChemBERTa-77M-MTR ships only `pytorch_model.bin`, and transformers 5.x
-     refuses to load the legacy pickle format - it requires safetensors.
-  2. The GCP VM should not depend on reaching huggingface.co mid-run. Converting
-     once and uploading the directory to the bucket makes the benchmark
-     reproducible and removes a network failure mode from a billing machine.
-
-Run once locally, then upload data/chemberta/ to the bucket alongside the data.
-
-Usage:  python prepare_chemberta.py
+"""Usage:  python prepare_chemberta.py
 """
 from __future__ import annotations
 
 import shutil
 import sys
+import os
 from pathlib import Path
 
 import socksio  # noqa: F401  - registers SOCKS support for huggingface_hub's httpx client
@@ -26,7 +14,7 @@ from huggingface_hub import hf_hub_download
 from safetensors.torch import save_file
 
 REPO = "DeepChem/ChemBERTa-77M-MTR"
-OUT = Path("/Users/wangpeihua/Documents/HLM Claude Science/data/chemberta")
+OUT = Path(os.environ.get("HLM_ROOT", Path(__file__).resolve().parents[1])) / "data" / "chemberta"
 PLAIN = ["config.json", "merges.txt", "vocab.json", "tokenizer.json",
          "tokenizer_config.json", "special_tokens_map.json", "added_tokens.json"]
 

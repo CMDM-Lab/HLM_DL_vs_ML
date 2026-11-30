@@ -1,16 +1,7 @@
 #!/usr/bin/env python3
-"""Analyses requested in peer review, all from saved predictions - no refits.
+"""Usage:
 
-  A  censoring sensitivity: does the external ranking inversion survive when
-     the 335 right-censored compounds are dropped?
-  B  naive baselines: mean predictor and 1-nearest-neighbour by Tanimoto,
-     in domain and on the external set
-  C  a deployable applicability-domain threshold: external performance inside
-     and outside Tanimoto 0.4 to the training set
-  D  multiplicity: Holm and Benjamini-Hochberg adjusted p-values for the 28
-     pairwise comparisons of each split regime
-
-Outputs results/review_{censoring,baselines,ad_threshold,multiplicity}.csv
+    python src/32_review_analyses.py
 """
 from __future__ import annotations
 import pathlib
@@ -81,7 +72,7 @@ from rdkit.Chem import rdFingerprintGenerator
 RDLogger.DisableLog("rdApp.*")
 gen = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048)
 
-tr = pd.read_csv(RW / "data" / "curated" / "HLM_v2_strict.csv")
+tr = pd.read_csv(RW / "data" / "curated" / "HLM_strict.csv")
 fp_tr = [gen.GetFingerprint(Chem.MolFromSmiles(s)) for s in tr.canonical_smiles]
 fp_ex = [gen.GetFingerprint(Chem.MolFromSmiles(s)) for s in ext.canonical_smiles]
 y_tr = tr.ln_t_half.to_numpy()
@@ -131,7 +122,7 @@ print(C[["family", "kind", "spearman_in", "spearman_out", "mae_in", "mae_out"]]
       .round(3).to_string(index=False))
 
 # ---------------------------------------------------------------- D multiplicity
-FULL = pd.read_csv(R / "full-v2-strict.csv")
+FULL = pd.read_csv(R / "full-strict.csv")
 rows = []
 for regime in ("random", "scaffold"):
     W = FULL[FULL.regime == regime].pivot_table(index="fold", columns="family", values="r2")

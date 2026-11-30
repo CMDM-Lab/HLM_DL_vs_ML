@@ -1,23 +1,7 @@
 #!/usr/bin/env python3
-"""Reproduce the measurement ceiling and add a bootstrap confidence interval.
+"""Usage:
 
-The ceiling was originally computed interactively, which left the paper's key
-interpretive benchmark without a script.  This reproduces it exactly and adds
-the uncertainty quantification asked for in review.
-
-Model.  A reading of compound i in assay a is y_ia = mu_i + e_ia with
-Var(e) = sigma^2.  For a compound measured in k independent assays the sample
-variance of its ln readings is an unbiased estimate of sigma^2, so the mean of
-those within-compound variances estimates sigma^2 directly.  The best possible
-predictor is mu_i, giving
-
-    ceiling r2 = 1 - sigma^2 / Var(y)
-
-where Var(y) is the variance of the modelled target over the curated set.
-(Equivalently 1 - sigma_diff^2 / (2 Var(y)) when sigma_diff is the SD of
-pairwise between-assay differences; sigma_diff = sqrt(2) * sigma.)
-
-Outputs results/step6_ceiling_v2_strict_ci.csv
+    python src/31_ceiling_ci.py
 """
 from __future__ import annotations
 import collections, json, pathlib
@@ -48,8 +32,8 @@ def _source_records():
 
 
 recs = _source_records()
-v2 = pd.read_csv(RW / "data" / "curated" / "HLM_v2_strict.csv")
-keep = set(v2.molecule_chembl_id)
+cur = pd.read_csv(RW / "data" / "curated" / "HLM_strict.csv")
+keep = set(cur.molecule_chembl_id)
 
 HLM = [r for r in recs
        if r["molecule_chembl_id"] in keep
@@ -70,8 +54,8 @@ for r in HLM:
     if v > 0:
         by[r["molecule_chembl_id"]][r["assay_chembl_id"]] = v
 
-var_y = v2.ln_t_half.var(ddof=1)
-best = (pd.read_csv(RW / "results" / "full-v2-strict.csv")
+var_y = cur.ln_t_half.var(ddof=1)
+best = (pd.read_csv(RW / "results" / "full-strict.csv")
         .query("regime == 'random'").groupby("family").r2.mean().max())
 
 # ---------------------------------------------------------------------------
@@ -150,7 +134,7 @@ HEADLINE = "R15 window, duplicate reports dropped"
 
 rows = [summarise(n, p, np.random.default_rng(SEED)) for n, p in POOLS]
 S = pd.DataFrame(rows)
-S.to_csv(RW / "results" / "step6_ceiling_sensitivity_v2_strict.csv", index=False)
+S.to_csv(RW / "results" / "step6_ceiling_sensitivity_strict.csv", index=False)
 
 print(f"target variance Var(y) = {var_y:.4f};  best observed r2 = {best:.4f}\n")
 print(f"{'inclusion rule':40s} {'n':>4s} {'sigma':>6s} {'ceiling':>8s} "
@@ -163,7 +147,7 @@ for r in rows:
           f"{r['pct_of_ceiling']:7.0f}%{mark}")
 
 h = S[S.inclusion_rule == HEADLINE].drop(columns=["inclusion_rule"])
-h.to_csv(RW / "results" / "step6_ceiling_v2_strict_ci.csv", index=False)
+h.to_csv(RW / "results" / "step6_ceiling_strict_ci.csv", index=False)
 hr = h.iloc[0]
 print(f"\nheadline: sigma {hr.sigma_ln:.3f} on {int(hr.n_multi_assay_compounds)} "
       f"compounds, ceiling {hr.ceiling_r2:.3f} "
@@ -172,5 +156,5 @@ print(f"\nheadline: sigma {hr.sigma_ln:.3f} on {int(hr.n_multi_assay_compounds)}
       f"{hr.pct_of_ceiling_hi95:.0f}%] of it")
 print(f"median replicate fold-difference {hr.median_fold_diff:.2f}x; "
       f"{hr.pct_over_3fold:.0f}% differ by more than three-fold")
-print("\n[written] results/step6_ceiling_sensitivity_v2_strict.csv")
-print("[written] results/step6_ceiling_v2_strict_ci.csv  (headline row)")
+print("\n[written] results/step6_ceiling_sensitivity_strict.csv")
+print("[written] results/step6_ceiling_strict_ci.csv  (headline row)")
