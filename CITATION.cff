@@ -28,5 +28,4 @@ keywords:
   - benchmarks
   - external validation
 license: MIT
-repository-code: "https://github.com/wangpeihua1231/HLM_DL_vs_ML"
-# Moves to https://github.com/CMDM-Lab/HLM_DL_vs_ML when ownership transfers.
+repository-code: "https://github.com/CMDM-Lab/HLM_DL_vs_ML"
