@@ -1,7 +1,0 @@
-metric,contrast,diff,lo,hi,p
-spearman,deep mean - classical mean,0.128807,0.090243,0.16564,0.0
-auc,deep mean - classical mean,0.072534,0.048369,0.096475,0.0
-spearman,ChemBERTa - SVR,0.117763,0.060189,0.174541,0.0
-auc,ChemBERTa - SVR,0.085211,0.049267,0.1207,0.0
-spearman,DMPNN - SVR,0.089896,0.031943,0.146841,0.001
-auc,DMPNN - SVR,0.060273,0.024062,0.0952,0.0

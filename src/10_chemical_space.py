@@ -233,6 +233,7 @@ def main() -> int:
 
     fig.tight_layout(w_pad=1.4, h_pad=1.4)
     for ext in ("png", "pdf"):
+        (RW / "figures").mkdir(exist_ok=True)
         fig.savefig(RW / "figures" / f"fig1_dataset_characterisation{suf}.{ext}")
     print(f"\n[written] figures/fig1_dataset_characterisation.png / .pdf")
     print(f"[written] 5 tables under results/step6_*.csv")

@@ -19,7 +19,10 @@ with learning curves, external validation and measured compute cost.
 ```
 data/        curated datasets, fold indices, and the pinned ChEMBL source records
 src/         curation, featurisation, benchmark and analysis scripts
-results/     every table behind every number in the paper
+results/     the curation record, and what the benchmark ran: per-fold
+             results, prediction arrays, learning curve, external validation,
+             budget curve, seed repeats. Tables derived from these are
+             recomputed by reproduce.sh rather than shipped
 MANIFEST.csv path, size and SHA-256 prefix of every file here (a static
              listing; the script that built it typeset the release and is not
              included)
@@ -44,7 +47,12 @@ conda env create -f environment.yml && conda activate hlm
 bash reproduce.sh            # see the file for the stage-by-stage order
 ```
 
-`reproduce.sh` regenerates every result table from the released results.
+`reproduce.sh` recomputes every derived analysis table from the released run
+outputs; it rebuilds the fingerprints first, which takes a few minutes. Use
+the pinned versions in `requirements-lock.txt` for output identical to ours:
+RDKit changed its Lipinski acceptor count between releases, which moves the
+`HBA` column of `step6_properties_*.csv` and the two summaries that read it.
+Everything else reproduces across versions.
 Re-running the benchmark itself needs a GPU and about 15 GPU-hours. It was
 run on Google Cloud `g2-standard-8` instances (8 vCPU, 32 GB, one NVIDIA L4)
 with the package versions in `requirements-gpu.txt`; `src/08_benchmark.py` is

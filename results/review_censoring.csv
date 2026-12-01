@@ -1,9 +1,0 @@
-family,kind,n_all,n_uncensored,spearman_all,spearman_uncensored,unc_lo95,unc_hi95,rank_all,rank_uncensored
-SVR,classical,894,559,0.3387,0.327,0.2465,0.4025,4,3
-LGBM,classical,894,559,0.2518,0.235,0.1516,0.3141,7,7
-RF,classical,894,559,0.298,0.2683,0.1892,0.3459,6,5
-MLP,deep,894,559,0.2988,0.2654,0.1827,0.3412,5,6
-DMPNN,deep,894,559,0.4286,0.3547,0.2753,0.4305,2,1
-kNN,classical,894,559,0.1277,0.1133,0.0291,0.1963,8,8
-ChemBERTa,deep,894,559,0.4565,0.3368,0.2557,0.411,1,2
-GCN,deep,894,559,0.3476,0.2942,0.2145,0.3684,3,4
