@@ -14,7 +14,7 @@ data/cv_splits_permissive.json,3428643,29690f5e4535ba03
 data/cv_splits_strict.json,1250639,c533166e286a108a
 data/raw/chembl37_T12_hr.json.gz,2409299,4c1394e582413a34
 environment.yml,305,28f79ae6ae6b6500
-reproduce.sh,5981,b1f4beb29c7c4d2c
+reproduce.sh,6091,8e7d808cd3265afd
 requirements-gpu.txt,892,70fa0066e2118461
 requirements-lock.txt,1072,bbaf5ebd4b0ae8ce
 requirements.txt,467,e9dbd891f33c4ebf
@@ -27,6 +27,7 @@ results/curation_funnel_strict.csv,1989,dcbf860bb9f1ebf4
 results/curation_removal_log_permissive.csv.gz,2331472,4cf75ef000037dd9
 results/curation_removal_log_strict.csv.gz,2415912,c6ccc895a2e0a7a8
 results/e1-sweep-strict.csv,61656,6b8d9acc54a6b3cf
+results/e2-convergence-strict.csv,185184,e73c66ffb01967e9
 results/e3-nested5-strict.csv,18874,c427b1b52efa5bd3
 results/external_validation_biogen.csv,1785,3f54c3593439291c
 results/external_validation_ncats.csv,1644,f9304d389a175706
@@ -488,6 +489,7 @@ src/75_analogue_overlap.py,3615,be7f2290545754d4
 src/76_biogen_external_candidate.py,8652,da686209c66dcec1
 src/77_split_diagnostics_summary.py,4067,7980ddd2d006011c
 src/78_ensemble_subsets.py,5390,1c8bf11ed265786f
+src/79_convergence_budget.py,3688,5ca98de689f79f42
 src/80_benchmark_budget_modes.py,18493,72c5708725c076c0
 src/81_nested_cv.py,11282,0448fa744620c0fe
 src/82_prepare_biogen.py,3480,c6e6b3301af66ab1
