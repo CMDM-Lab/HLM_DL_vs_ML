@@ -21,7 +21,8 @@ data/        curated datasets, fold indices, and the pinned ChEMBL source record
 src/         curation, featurisation, benchmark and analysis scripts
 results/     the curation record, and what the benchmark ran: per-fold
              results, prediction arrays, learning curve, external validation,
-             budget curve, seed repeats. Tables derived from these are
+             budget curve, seed repeats, budget sweep, nested
+             cross-validation. Tables derived from these are
              recomputed by reproduce.sh rather than shipped
 MANIFEST.csv path, size and SHA-256 prefix of every file here (a static
              listing; the script that built it typeset the release and is not
@@ -35,10 +36,13 @@ MANIFEST.csv path, size and SHA-256 prefix of every file here (a static
 | `data/curated/HLM_strict.csv` | 2,603 | the benchmark dataset; substrate concentration restricted to 0.1-3.0 uM |
 | `data/curated/HLM_permissive.csv` | 6,959 | learning curves only; same 0.1-3.0 uM window, but a record is kept when no concentration is stated |
 | `data/HLM_ncats.csv` | 894 | external test set, PubChem AID 1963597 |
+| `data/HLM_biogen.csv` | 3,078 | second external test set, Biogen ADME (MIT); **ranking only** - see `data/README.md` |
 
 Fold indices for both datasets and both split regimes are in
 `data/cv_splits_*.json`, so the exact partitions can be reproduced without
-re-running the split code.
+re-running the split code. `data/cv_splits_nested5_strict.json`
+holds the inner folds of the nested cross-validation added in revision, so the
+tuning partitions can be inspected without refitting anything.
 
 ## Reproducing
 

@@ -28,6 +28,26 @@
 | `nn_tanimoto` | ECFP4 Tanimoto to the nearest compound in `HLM_strict.csv` |
 | `cid` | PubChem compound identifier |
 
+`HLM_biogen.csv` is the second external set, 3,078 compounds curated from
+`ADME_public_set_3521.csv` of the Biogen ADME release (MIT licence; Fang et
+al., J. Chem. Inf. Model. 2023, 63, 3263-3274).
+
+**Its target is a ranking surrogate, not a half-life.** Biogen reports
+LOG HLM_CLint in mL/min/kg. `ln_t_half` here is `-ln(10) x log_hlm_clint`,
+which inverts and rescales that quantity but cannot restore the microsomal
+protein concentration and liver-weight scaling Biogen does not publish. The
+column is therefore on an arbitrary additive offset from the training target.
+Only rank statistics are meaningful on this set - Spearman, Kendall, AUC.
+r-squared, RMSE, MAE and bias computed against this column are not
+interpretable and are not reported anywhere in the study.
+
+| Column | Meaning |
+|---|---|
+| `log_hlm_clint` | Biogen's published value, LOG HLM_CLint in mL/min/kg |
+| `ln_t_half` | the rank surrogate above; **offset is arbitrary** |
+| `censored` | `True` when the source value sat at the assay limit |
+| `nn_tanimoto` | ECFP4 Tanimoto to the nearest compound in `HLM_strict.csv` |
+
 ## Fold indices
 
 `cv_splits_strict.json` and `cv_splits_permissive.json` hold, under
@@ -35,6 +55,14 @@
 `test` lists of `mol_id` values. Five repeats of five folds for each of the
 `random` and `scaffold` regimes. Every compound appears in exactly one test
 fold per repeat and regime; no compounds are held out.
+
+`cv_splits_nested5_strict.json` holds the inner folds used by the nested
+cross-validation. Under `inner_folds`, one entry per outer fold and model
+family gives the validation `mol_id` values of each of the five inner folds.
+Each family has its own inner partition, because the seed that drives the
+inner split carries the family's index; `src/94_nested_fold_indices.py`
+re-derives these from the outer splits and re-checks that no outer test
+compound reaches an inner fold.
 
 ## Pinned source records
 

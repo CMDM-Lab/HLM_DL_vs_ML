@@ -2,11 +2,16 @@ The datasets, result tables and figures in this repository are released under
 the Creative Commons Attribution 4.0 International licence (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/
 
-They are derived from two public sources that require no registration:
+They are derived from three public sources that require no registration:
 
   ChEMBL release 37   https://www.ebi.ac.uk/chembl/   CC BY-SA 3.0
   PubChem AID 1963597 https://pubchem.ncbi.nlm.nih.gov/bioassay/1963597
                       public domain (US government work)
+  Biogen ADME set     https://github.com/molecularinformatics/Computational-ADME
+                      MIT licence; ADME_public_set_3521.csv, released with
+                      Fang et al., J. Chem. Inf. Model. 2023, 63, 3263-3274,
+                      doi:10.1021/acs.jcim.3c00160
 
 Redistribution of the ChEMBL-derived records (data/raw/, data/curated/)
-remains subject to ChEMBL's share-alike terms.
+remains subject to ChEMBL's share-alike terms. data/HLM_biogen.csv is a
+curated subset of the Biogen file above and carries that file's MIT terms.

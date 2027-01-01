@@ -73,4 +73,61 @@ python src/34_seed_variance.py
 echo "--- 14. the compounds every family gets wrong"
 python src/46_consensus_errors.py
 
+
+# ---------------------------------------------------------------------------
+# Revision 1. Stages 15-25 run on a laptop in minutes, like 6-14 above.
+# The GPU runs and the Biogen curation are commented out for the same reason
+# as stages 1-5: what they produce is shipped.
+# ---------------------------------------------------------------------------
+
+echo "--- 15. dependence-aware intervals (Nadeau-Bengio) for every contrast"
+python src/70_dependence_aware_intervals.py
+
+echo "--- 16. internal and external compared on one metric"
+python src/71_matched_metric_external.py
+
+echo "--- 17. external metrics and the eight-family ensemble"
+python src/72_external_metrics_ensembles.py
+
+echo "--- 18. provenance of the reproducibility bound"
+python src/73_reproducibility_bound_provenance.py
+
+echo "--- 19. what the consensus-error compounds have in common"
+python src/74_consensus_error_causes.py
+
+echo "--- 20. analogue overlap between training and test folds"
+python src/75_analogue_overlap.py
+
+echo "--- 21. split diagnostics"
+python src/77_split_diagnostics_summary.py
+
+echo "--- 22. functional-group screen over the consensus-error set"
+python src/86_functional_group_screen.py
+
+echo "--- 23. budget sweep summarised (Figure 3f,g and Table S8)"
+python src/88_sweep_summary.py
+
+echo "--- 24. second external set: transfer, and error against distance"
+python src/84_analyse_biogen_external.py
+python src/89_biogen_distance_strata.py
+
+echo "--- 25. inner folds of the nested cross-validation, re-derived and re-checked"
+# Reads the outer splits and the seed rule; refits nothing, needs no GPU.
+python src/94_nested_fold_indices.py --tag strict
+
+# --- revision GPU runs; results/e1-sweep-strict.csv and e3-nested5-strict.csv
+# python src/80_benchmark_budget_modes.py --mode trials --tag strict \
+#     --regimes random,scaffold --repeats 5 --folds 5
+# python src/81_nested_cv.py --tag strict --regimes random,scaffold \
+#     --repeats 5 --folds 5 --inner-folds 5
+# python src/85_derive_n.py          # equal-evaluation budgets from that sweep
+
+# --- Biogen external set; shipped curated as data/HLM_biogen.csv
+# python src/76_biogen_external_candidate.py   # reads the public Biogen file
+# python src/82_prepare_biogen.py
+# python src/05_featurize.py --dataset data/HLM_biogen.csv --tag biogen
+# python src/13_external_validation.py --train-tag strict --ext-tag biogen \
+#     --params results/full-strict.csv
+
+
 echo "done"
