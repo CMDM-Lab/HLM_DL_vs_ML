@@ -22,3 +22,11 @@ data/smiles_*.csv
 results/revision/
 results/step4_featurisation_times_*.csv
 results/step6_*.csv
+results/tanimoto_reference_scale_*.csv
+results/benchmark_residual_correlation_*.csv
+results/benchmark_per_compound_error_*.csv
+results/review_*.csv
+results/budget10x_*.csv
+results/leg10_*.csv
+results/seed_variance_*.csv
+results/consensus_error_*.csv

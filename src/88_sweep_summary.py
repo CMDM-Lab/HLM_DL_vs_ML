@@ -32,9 +32,12 @@ from revision_common import CLASSICAL, nb_interval      # noqa: E402
 
 
 def main() -> int:
-    src = RW / "results" / "e1-sweep.csv"
-    if not src.exists():
-        raise SystemExit(f"missing {src}; run the sweep with vm/run_derive_n.sh first")
+    # e1-sweep-strict.csv in a clone; the working tree keeps it untagged.
+    cands = [RW / "results" / "e1-sweep-strict.csv", RW / "results" / "e1-sweep.csv"]
+    src = next((c for c in cands if c.exists()), None)
+    if src is None:
+        raise SystemExit(f"missing {cands[0]}; it is shipped with this repository, "
+                         f"and src/80_benchmark_budget_modes.py regenerates it on a GPU")
     sw = pd.read_csv(src)
     budgets = sorted(sw["n_budget"].unique())
     print(f"{len(sw)} refits, {sw['family'].nunique()} families, budgets {budgets}")

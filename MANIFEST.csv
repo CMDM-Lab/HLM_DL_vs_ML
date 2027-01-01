@@ -1,5 +1,5 @@
 path,bytes,sha256_16
-.gitignore,644,0340310eb2dead80
+.gitignore,894,b61c7fc5d18c552f
 CITATION.cff,857,3cd1b4949cdb5dcf
 LICENSE,1115,b07714f80e39f157
 LICENSE-DATA,970,591e45ed16a4ead7
@@ -14,7 +14,7 @@ data/cv_splits_permissive.json,3428643,29690f5e4535ba03
 data/cv_splits_strict.json,1250639,c533166e286a108a
 data/raw/chembl37_T12_hr.json.gz,2409299,4c1394e582413a34
 environment.yml,305,28f79ae6ae6b6500
-reproduce.sh,5704,66c878c7b7e0348a
+reproduce.sh,5887,8b38a8dcc50203be
 requirements-gpu.txt,892,70fa0066e2118461
 requirements-lock.txt,1072,bbaf5ebd4b0ae8ce
 requirements.txt,467,e9dbd891f33c4ebf
@@ -453,6 +453,7 @@ results/predictions_full_strict/kNN__scaffold_r4_f4.npy,4280,25351bdd38319a4a
 results/seeds/seeds2-strict.csv,8399,5d31047267004c56
 results/si_training_cost.csv,176,81528741c165343e
 results/step1c_documents.csv,8741,1bbc3873f5dd1594
+results/step2_split_diagnostics_strict.csv,7247,c922801ac39797c0
 results/step4_local_timing_strict.csv,4479,3374defe97e417ac
 results/step4_local_timing_summary_strict.csv,686,e088b2ae28aac0b2
 results/step6_assay_provenance_strict.csv,85381,734b50b8cf7be8be
@@ -489,10 +490,11 @@ src/77_split_diagnostics_summary.py,4067,7980ddd2d006011c
 src/80_benchmark_budget_modes.py,18493,72c5708725c076c0
 src/81_nested_cv.py,11282,0448fa744620c0fe
 src/82_prepare_biogen.py,3480,c6e6b3301af66ab1
+src/83_nested_cv_summary.py,3318,b0c3b9058d5ebc04
 src/84_analyse_biogen_external.py,5229,f97aae794a2e5237
 src/85_derive_n.py,8305,cd85a13dd7dc797f
 src/86_functional_group_screen.py,15323,e138f987a2c8f0a7
-src/88_sweep_summary.py,3256,87881c38baa6ff8e
+src/88_sweep_summary.py,3511,3f2d33221329725f
 src/89_biogen_distance_strata.py,3781,840e21db87fa2672
 src/94_nested_fold_indices.py,6570,dd04a34ddec21663
 src/figstyle.py,2756,c0c2227c974342d1

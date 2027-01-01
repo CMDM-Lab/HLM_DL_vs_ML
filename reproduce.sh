@@ -111,7 +111,10 @@ echo "--- 24. second external set: transfer, and error against distance"
 python src/84_analyse_biogen_external.py
 python src/89_biogen_distance_strata.py
 
-echo "--- 25. inner folds of the nested cross-validation, re-derived and re-checked"
+echo "--- 25. nested cross-validation against the published protocol"
+python src/83_nested_cv_summary.py
+
+echo "--- 26. inner folds of the nested cross-validation, re-derived and re-checked"
 # Reads the outer splits and the seed rule; refits nothing, needs no GPU.
 python src/94_nested_fold_indices.py --tag strict
 
@@ -121,6 +124,7 @@ python src/94_nested_fold_indices.py --tag strict
 # python src/81_nested_cv.py --tag strict --regimes random,scaffold \
 #     --repeats 5 --folds 5 --inner-folds 5
 # python src/85_derive_n.py          # equal-evaluation budgets from that sweep
+#   results/e3-nested5-strict.csv is what src/83 reduces to the cited table.
 
 # --- Biogen external set; shipped curated as data/HLM_biogen.csv
 # python src/76_biogen_external_candidate.py   # reads the public Biogen file
