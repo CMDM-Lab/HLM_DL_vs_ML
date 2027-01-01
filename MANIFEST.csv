@@ -1,5 +1,5 @@
 path,bytes,sha256_16
-.gitignore,894,b61c7fc5d18c552f
+.gitignore,917,a7b54486f5cf7307
 CITATION.cff,857,3cd1b4949cdb5dcf
 LICENSE,1115,b07714f80e39f157
 LICENSE-DATA,970,591e45ed16a4ead7
@@ -9,7 +9,7 @@ data/HLM_ncats.csv,135654,354f76d5ae50bafb
 data/README.md,3617,d8f9d4411fe7ce68
 data/curated/HLM_permissive.csv,2393618,556401018a9fc6fe
 data/curated/HLM_strict.csv,936083,5f186c715916bb4c
-data/cv_splits_nested5_strict.json,465653,b13000e249ef66e1
+data/cv_splits_nested5_strict.json,465650,0090ee3c3e938c16
 data/cv_splits_permissive.json,3428643,29690f5e4535ba03
 data/cv_splits_strict.json,1250639,c533166e286a108a
 data/raw/chembl37_T12_hr.json.gz,2409299,4c1394e582413a34

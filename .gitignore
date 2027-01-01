@@ -30,3 +30,4 @@ results/budget10x_*.csv
 results/leg10_*.csv
 results/seed_variance_*.csv
 results/consensus_error_*.csv
+results/e1_sweep_*.csv
