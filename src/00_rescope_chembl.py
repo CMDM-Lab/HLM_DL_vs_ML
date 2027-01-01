@@ -13,7 +13,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import socksio  # noqa: F401
 import urllib.request as urlreq
 
 RW = Path(os.environ.get("HLM_ROOT", Path(__file__).resolve().parents[1]))

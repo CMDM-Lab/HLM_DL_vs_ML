@@ -8,7 +8,6 @@ import sys
 import os
 from pathlib import Path
 
-import socksio  # noqa: F401  - registers SOCKS support for huggingface_hub's httpx client
 import torch
 from huggingface_hub import hf_hub_download
 from safetensors.torch import save_file

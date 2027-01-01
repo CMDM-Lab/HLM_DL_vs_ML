@@ -1,5 +1,5 @@
 path,bytes,sha256_16
-.gitignore,268,2b6bdbcef42bed85
+.gitignore,644,0340310eb2dead80
 CITATION.cff,857,3cd1b4949cdb5dcf
 LICENSE,1115,b07714f80e39f157
 LICENSE-DATA,970,591e45ed16a4ead7
@@ -13,11 +13,11 @@ data/cv_splits_nested5_strict.json,465653,b13000e249ef66e1
 data/cv_splits_permissive.json,3428643,29690f5e4535ba03
 data/cv_splits_strict.json,1250639,c533166e286a108a
 data/raw/chembl37_T12_hr.json.gz,2409299,4c1394e582413a34
-environment.yml,272,abb04f8470ee3316
+environment.yml,305,28f79ae6ae6b6500
 reproduce.sh,5704,66c878c7b7e0348a
 requirements-gpu.txt,892,70fa0066e2118461
 requirements-lock.txt,1072,bbaf5ebd4b0ae8ce
-requirements.txt,303,ea1dc2394c08df69
+requirements.txt,467,e9dbd891f33c4ebf
 results/benchmark_paired_strict.csv,757,9946897c411e8970
 results/benchmark_summary_strict.csv,1451,9bb4bde7aada3315
 results/budget10x/budget10x-strict.csv,19055,e28c0bd9d832895d
@@ -452,14 +452,15 @@ results/predictions_full_strict/kNN__scaffold_r4_f3.npy,4296,cad76d69e549462d
 results/predictions_full_strict/kNN__scaffold_r4_f4.npy,4280,25351bdd38319a4a
 results/seeds/seeds2-strict.csv,8399,5d31047267004c56
 results/si_training_cost.csv,176,81528741c165343e
+results/step1c_documents.csv,8741,1bbc3873f5dd1594
 results/step4_local_timing_strict.csv,4479,3374defe97e417ac
 results/step4_local_timing_summary_strict.csv,686,e088b2ae28aac0b2
 results/step6_assay_provenance_strict.csv,85381,734b50b8cf7be8be
 results/step6_provenance_summary_strict.csv,343,2e29be4e1516448e
 results/vm_trial_gpu_vs_cpu.csv,433,798de9bfd038af64
-src/00_rescope_chembl.py,6441,43216f2907f70c08
+src/00_rescope_chembl.py,6412,fe45e8ee2ad21b76
 src/02_curate_protocol.py,15091,4f15d913925ef58a
-src/03_assay_provenance.py,13495,a8dad9cbb7bfd98e
+src/03_assay_provenance.py,13929,173548688f46bc09
 src/04_make_splits.py,8136,3e4fc2125ebdb00f
 src/05_featurize.py,6764,e80801ce37297d77
 src/07_local_timing_trial.py,7311,caf6c2a965f5d8dd
@@ -469,7 +470,7 @@ src/11_learning_curve.py,8615,fbd55342bd63905d
 src/12_prepare_ncats.py,7300,5ed6a363096fe390
 src/13_external_validation.py,7542,c7ade1f9a0e529de
 src/14_analyse_leg10.py,9629,853fd87a65e96259
-src/17_provenance.py,4769,0b28be9599181ebc
+src/17_provenance.py,5278,c7aa14013db4f505
 src/21_residuals.py,2504,b42db45f101d7a79
 src/25_analyse_budget10x.py,8004,d16dd4e4941f6582
 src/31_ceiling_ci.py,6748,14780df88006c3af
@@ -496,5 +497,5 @@ src/89_biogen_distance_strata.py,3781,840e21db87fa2672
 src/94_nested_fold_indices.py,6570,dd04a34ddec21663
 src/figstyle.py,2756,c0c2227c974342d1
 src/hlm_models.py,21475,76dab1fb80cd0e7e
-src/prepare_chemberta.py,2112,b64418a6aacb5a8b
+src/prepare_chemberta.py,2021,0f683ac3f7a016b9
 src/revision_common.py,3709,2a67574e27b378ab

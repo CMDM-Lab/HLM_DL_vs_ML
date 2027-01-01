@@ -66,11 +66,19 @@ def main() -> int:
         have = dict(zip(d.document_chembl_id, d.year))
     missing = [d for d in docs if d not in have or pd.isna(have.get(d))]
     if missing:
-        print(f"fetching {len(missing)} document records from ChEMBL ...")
-        recs = m.cached("documents_strict",
-                        lambda: m.fetch_many("document", missing))
-        for r in recs:
-            have[r["document_chembl_id"]] = r.get("year")
+        # results/step1c_documents.csv covers every document of the shipped
+        # dataset, so a fresh clone reaches here only for records ChEMBL has
+        # no year for. Fetching needs requests and the network; without either
+        # the year stays empty, which is what the released table holds anyway.
+        try:
+            print(f"fetching {len(missing)} document record(s) from ChEMBL ...")
+            recs = m.cached("documents_strict",
+                            lambda: m.fetch_many("document", missing))
+            for r in recs:
+                have[r["document_chembl_id"]] = r.get("year")
+        except Exception as exc:
+            print(f"  not fetched ({type(exc).__name__}: {exc});"
+                  f" {len(missing)} row(s) keep an empty year")
     A["year"] = A.document_chembl_id.map(have)
 
     A.to_csv(R / "step6_assay_provenance_strict.csv", index=False)

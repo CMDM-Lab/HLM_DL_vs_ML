@@ -13,7 +13,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import requests
 
 RW_ROOT = Path(os.environ.get("HLM_ROOT", Path(__file__).resolve().parents[1]))
 CLEAN = RW_ROOT / "data" / "HLM_clean_1554.csv"
@@ -21,17 +20,32 @@ CACHE = RW_ROOT / "data" / "chembl_cache"
 RESULTS = RW_ROOT / "results"
 
 BASE = "https://www.ebi.ac.uk/chembl/api/data"
-SESSION = requests.Session()
-SESSION.headers["Accept"] = "application/json"
+_SESSION = None
+
+
+def _session():
+    """Built on first use, so this module imports without requests installed.
+
+    Only the functions that query ChEMBL need it. 17_provenance.py reuses
+    parse_protocol from here and must import cleanly in a fresh clone, where
+    the shipped caches mean nothing is fetched.
+    """
+    global _SESSION
+    if _SESSION is None:
+        import requests
+        _SESSION = requests.Session()
+        _SESSION.headers["Accept"] = "application/json"
+    return _SESSION
 
 
 # --------------------------------------------------------------------------
 # cached HTTP
 # --------------------------------------------------------------------------
 def _get(url: str, params: dict | None = None, tries: int = 4) -> dict:
+    import requests
     for attempt in range(tries):
         try:
-            r = SESSION.get(url, params=params, timeout=90)
+            r = _session().get(url, params=params, timeout=90)
             if r.status_code == 200:
                 return r.json()
             if r.status_code in (429, 500, 502, 503, 504):

@@ -11,3 +11,7 @@ lightgbm>=4.3
 optuna>=3.5
 statsmodels>=0.14
 python-docx>=1.1
+# Only for re-querying ChEMBL (src/03); the shipped caches avoid it.
+requests
+# Only for fetching the ChemBERTa weights (src/prepare_chemberta.py).
+huggingface_hub
