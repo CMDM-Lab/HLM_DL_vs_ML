@@ -111,10 +111,13 @@ echo "--- 24. second external set: transfer, and error against distance"
 python src/84_analyse_biogen_external.py
 python src/89_biogen_distance_strata.py
 
-echo "--- 25. nested cross-validation against the published protocol"
+echo "--- 25. every ensemble subset of the eight families"
+python src/78_ensemble_subsets.py
+
+echo "--- 26. nested cross-validation against the published protocol"
 python src/83_nested_cv_summary.py
 
-echo "--- 26. inner folds of the nested cross-validation, re-derived and re-checked"
+echo "--- 27. inner folds of the nested cross-validation, re-derived and re-checked"
 # Reads the outer splits and the seed rule; refits nothing, needs no GPU.
 python src/94_nested_fold_indices.py --tag strict
 

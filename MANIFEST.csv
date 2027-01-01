@@ -14,7 +14,7 @@ data/cv_splits_permissive.json,3428643,29690f5e4535ba03
 data/cv_splits_strict.json,1250639,c533166e286a108a
 data/raw/chembl37_T12_hr.json.gz,2409299,4c1394e582413a34
 environment.yml,305,28f79ae6ae6b6500
-reproduce.sh,5887,8b38a8dcc50203be
+reproduce.sh,5981,b1f4beb29c7c4d2c
 requirements-gpu.txt,892,70fa0066e2118461
 requirements-lock.txt,1072,bbaf5ebd4b0ae8ce
 requirements.txt,467,e9dbd891f33c4ebf
@@ -487,6 +487,7 @@ src/74_consensus_error_causes.py,9543,97ef4d57f8100401
 src/75_analogue_overlap.py,3615,be7f2290545754d4
 src/76_biogen_external_candidate.py,8652,da686209c66dcec1
 src/77_split_diagnostics_summary.py,4067,7980ddd2d006011c
+src/78_ensemble_subsets.py,5390,1c8bf11ed265786f
 src/80_benchmark_budget_modes.py,18493,72c5708725c076c0
 src/81_nested_cv.py,11282,0448fa744620c0fe
 src/82_prepare_biogen.py,3480,c6e6b3301af66ab1
